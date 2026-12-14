@@ -1,0 +1,52 @@
+<?php
+/** @noinspection PhpFullyQualifiedNameUsageInspection */
+declare(strict_types=1);
+
+use Jp\Tasklog\Application\Controllers\IndexController;
+use Jp\Tasklog\Application\Middleware\MiddlewareGroups;
+use Jp\Tasklog\Presentation\IndexView;
+
+// Common route parameter definitions.
+$projectIdentifier = '{projectIdentifier:[-\w]+}';
+
+// Route definitions.
+return [
+    ['GET', '/', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'home',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+
+    ['GET', '/error', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'error',
+        'middlewareClasses' => MiddlewareGroups::ERROR,
+    ]],
+
+    ['GET', '/login', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'login',
+        'middlewareClasses' => MiddlewareGroups::HTML,
+    ]],
+    ['POST', '/login', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\LoginController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\LoginView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::JSON,
+    ]],
+
+    ['GET', '/logout', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\LogoutController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\LogoutView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::HTML,
+    ]],
+];

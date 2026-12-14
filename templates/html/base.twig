@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tasklog</title>
+
+        <link href="/css/normalize.css" rel="stylesheet">
+        <link href="/css/main.css" rel="stylesheet">
+        {% block styles %}
+        {% endblock %}
+    </head>
+    <body>
+        <header>
+            {% block header %}
+            {% endblock %}
+        </header>
+        {% block main %}
+        {% endblock %}
+        <footer>
+            {% block footer %}
+                <div>Tasklog</div>
+            {% endblock %}
+        </footer>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.47/vue.global.prod.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.16.1/sweetalert2.all.min.js"></script>
+        {% block scripts %}
+        {% endblock %}
+    </body>
+</html>

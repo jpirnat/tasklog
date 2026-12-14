@@ -1,0 +1,44 @@
+<?php
+declare(strict_types=1);
+
+namespace Jp\Tasklog\Presentation;
+
+use Laminas\Diactoros\Response\HtmlResponse;
+use Psr\Http\Message\ResponseInterface;
+
+final readonly class IndexView
+{
+    public function __construct(
+        private RendererInterface $renderer,
+    ) {}
+
+    /**
+     * Show the home page.
+     */
+    public function home(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/home.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
+     * Show the error page.
+     */
+    public function error(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/error.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
+     * Show the login page.
+     */
+    public function login(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/login.twig');
+
+        return new HtmlResponse($content);
+    }
+}

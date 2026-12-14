@@ -1,0 +1,25 @@
+{% extends "html/base.twig" %}
+
+{% block styles %}
+    <link href="/css/login.css" rel="stylesheet">
+{% endblock %}
+
+{% block main %}
+{% verbatim %}
+<main id="app" class="main--padded" v-cloak>
+    <form class="login__form">
+        <input type="email" name="emailAddress" placeholder="Email Address" v-model="emailAddress"
+            autocomplete="email"
+        />
+        <input type="password" name="password" placeholder="Password" v-model="password"
+            autocomplete="current-password"
+        />
+        <button type="button" class="login__button" @click="login" :disabled="loading">Login</button>
+    </form>
+</main>
+{% endverbatim %}
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="/js/login.js"></script>
+{% endblock %}

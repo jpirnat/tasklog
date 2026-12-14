@@ -1,0 +1,88 @@
+:root {
+    box-sizing: border-box;
+    --color-tasklog-blue: #016E85;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: Helvetica, sans-serif;
+}
+
+header {
+    background-color: var(--color-tasklog-blue);
+    display: flex;
+}
+
+.header-link {
+    padding: 1rem;
+    text-decoration: none;
+}
+.header-link,
+.header-link:visited {
+    color: white;
+}
+.header-link:hover {
+    background: black;
+}
+
+.header-space {
+    flex: 1;
+}
+
+main {
+    flex: 1;
+}
+main:has(.tasklog-loader) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main--padded {
+    padding: 1rem;
+}
+.main--padded-top {
+    padding: 1rem 0;
+}
+
+[v-cloak] {
+    display: none;
+}
+
+/* Loading spinner from https://cssloaders.github.io/ */
+.tasklog-loader {
+    --color-1: var(--color-tasklog-blue);
+    --size: 1px;
+    width: calc(48 * var(--size));
+    height: calc(48 * var(--size));
+    border: calc(5 * var(--size)) solid var(--color-1);
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+footer {
+    padding: 1rem;
+    background-color: var(--color-tasklog-blue);
+    display: flex;
+    justify-content: center;
+    color: white;
+}
