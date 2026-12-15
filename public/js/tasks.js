@@ -12,8 +12,6 @@ const app = createApp({
         };
     },
     async created() {
-        const url = new URL(window.location);
-
         const response = await fetch('/data/tasks', {
             credentials: 'same-origin',
         })

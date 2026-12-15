@@ -1,11 +1,19 @@
 {% extends "html/base-logged-in.twig" %}
 
+{% block styles %}
+    <link rel="stylesheet" href="/css/sprints.css">
+{% endblock %}
+
 {% block main %}
 {% verbatim %}
 <main id="app" class="main--padded" v-cloak>
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
-    <template v-if="isFirstLoadComplete">
+    <div class="sprints" v-if="isFirstLoadComplete">
+        <button type="button" class="tasklog-button" @click="showAddSprintModal">
+            Add Sprint
+        </button>
+
         <table class="tasklog-table">
             <thead>
                 <tr>
@@ -65,7 +73,11 @@
                 </tr>
             </tbody>
         </table>
-    </template>
+
+        <add-sprint-modal
+            ref="addSprintModal"
+        ></add-sprint-modal>
+    </div>
 </main>
 {% endverbatim %}
 {% endblock %}

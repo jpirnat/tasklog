@@ -20,6 +20,8 @@ final readonly class SprintsView
     {
         return new JsonResponse(['data' => [
             'sprints' => $this->model->sprints,
+            'defaultBegin' => $this->model->defaultBegin,
+            'defaultEnd' => $this->model->defaultEnd,
         ]]);
     }
 }

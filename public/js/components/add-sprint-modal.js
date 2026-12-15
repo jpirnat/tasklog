@@ -1,0 +1,85 @@
+export default {
+    name: 'add-sprint-modal',
+    data() {
+        return {
+            sprint: {
+                begin: '',
+                end: '',
+                notesBefore: '',
+            },
+        };
+    },
+    computed: {
+        isSaveDisabled() {
+            return !this.sprint.begin || !this.sprint.end;
+        },
+    },
+    template: `
+        <dialog class="tasklog-dialog">
+            <div class="tasklog-dialog__title">Add Sprint</div>
+            <div class="tasklog-dialog__content">
+                <label class="add-sprint__block">
+                    <span class="add-sprint__label">Begin:</span>
+                    <input type="date" name="begin" v-model="sprint.begin" />
+                </label>
+
+                <label class="add-sprint__block">
+                    <span class="add-sprint__label">End:</span>
+                    <input type="date" name="end" v-model="sprint.end" />
+                </label>
+
+                <label class="add-sprint__block--notes">
+                    <span>Notes:</span>
+                    <textarea class="add-sprint__input--notes" name="notesBefore"
+                        v-model="sprint.notesBefore"
+                    ></textarea>
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
+    methods: {
+        showModal(defaultBegin, defaultEnd) {
+            this.sprint = {
+                begin: defaultBegin,
+                end: defaultEnd,
+                notesBefore: '',
+            };
+
+            this.$el.showModal();
+        },
+
+        async save() {
+            if (this.isSaveDisabled) {
+                return;
+            }
+
+            this.loading = true;
+            await fetch('/sprints/add', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    begin: this.sprint.begin,
+                    end: this.sprint.end,
+                    notesBefore: this.sprint.notesBefore,
+                }),
+            });
+
+            window.location.reload();
+        },
+
+        cancel() {
+            this.$el.close();
+        },
+    }
+};

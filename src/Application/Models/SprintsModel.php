@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Jp\Tasklog\Application\Models;
 
+use DateTimeImmutable;
 use Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface;
 
 final class SprintsModel
 {
     private(set) array $sprints = [];
+    private(set) string $defaultBegin = '';
+    private(set) string $defaultEnd = '';
 
     public function __construct(
         private readonly SprintRepositoryInterface $sprintRepository,
@@ -20,8 +23,12 @@ final class SprintsModel
     public function setData(): void
     {
         $this->sprints = [];
+        $this->defaultBegin = '';
+        $this->defaultEnd = '';
 
         $sprints = $this->sprintRepository->getAll();
+        $defaultBegin = new DateTimeImmutable('today');
+
         foreach ($sprints as $sprint) {
             $this->sprints[] = [
                 'id' => $sprint->id->value,
@@ -34,6 +41,15 @@ final class SprintsModel
                 'notesBefore' => $sprint->notesBefore,
                 'notesAfter' => $sprint->notesAfter,
             ];
+
+            if ($defaultBegin < $sprint->end->modify('+1 day')) {
+                $defaultBegin = $sprint->end->modify('+1 day');
+            }
         }
+
+        $this->defaultBegin = $defaultBegin->format('Y-m-d');
+
+        $defaultEnd = $defaultBegin->modify('+13 days');
+        $this->defaultEnd = $defaultEnd->format('Y-m-d');
     }
 }

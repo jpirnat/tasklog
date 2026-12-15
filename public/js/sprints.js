@@ -1,19 +1,24 @@
 const { createApp } = Vue;
 
+import AddSprintModal from './components/add-sprint-modal.js';
+
 const app = createApp({
+    components: {
+        AddSprintModal,
+    },
     data() {
         return {
             isFirstLoadComplete: false,
 
             sprints: [],
+            defaultBegin: '',
+            defaultEnd: '',
 
             sortColumn: 'id',
             sortDirection: 'desc',
         };
     },
     async created() {
-        const url = new URL(window.location);
-
         const response = await fetch('/data/sprints', {
             credentials: 'same-origin',
         })
@@ -28,6 +33,8 @@ const app = createApp({
         const data = response.data;
 
         this.sprints = data.sprints;
+        this.defaultBegin = data.defaultBegin;
+        this.defaultEnd = data.defaultEnd;
     },
     methods: {
         sortBy(column, defaultDirection, sortValueCallback) {
@@ -51,6 +58,13 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
+        },
+
+        showAddSprintModal() {
+            this.$refs.addSprintModal.showModal(
+                this.defaultBegin,
+                this.defaultEnd,
+            );
         },
     },
 });
