@@ -1,0 +1,45 @@
+.tasks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.add-task__block {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.add-task__block--name,
+.add-task__block--notes {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.add-task__label {
+    width: 5rem;
+}
+
+.add-task__input {
+    flex: 1;
+}
+
+.add-task__points {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.add-task__input--points {
+    width: 3rem;
+}
+
+.add-task__input--name,
+.add-task__input--notes {
+    height: 4rem;
+    width: 20rem;
+    padding: 0.25rem;
+}

@@ -1,11 +1,19 @@
 {% extends "html/base-logged-in.twig" %}
 
+{% block styles %}
+    <link rel="stylesheet" href="/css/tasks.css">
+{% endblock %}
+
 {% block main %}
 {% verbatim %}
 <main id="app" class="main--padded" v-cloak>
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
-    <template v-if="isFirstLoadComplete">
+    <div class="tasks" v-if="isFirstLoadComplete">
+        <button type="button" class="tasklog-button" @click="showAddTaskModal">
+            Add Task
+        </button>
+
         <table class="tasklog-table">
             <thead>
                 <tr>
@@ -68,7 +76,11 @@
                 </tr>
             </tbody>
         </table>
-    </template>
+    </div>
+
+    <add-task-modal
+        ref="addTaskModal"
+    ></add-task-modal>
 </main>
 {% endverbatim %}
 {% endblock %}

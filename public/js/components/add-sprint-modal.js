@@ -31,7 +31,7 @@ export default {
                 <label class="add-sprint__block--notes">
                     <span>Notes:</span>
                     <textarea class="add-sprint__input--notes" name="notesBefore"
-                        v-model="sprint.notesBefore"
+                        v-model.trim="sprint.notesBefore"
                     ></textarea>
                 </label>
             </div>

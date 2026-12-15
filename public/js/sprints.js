@@ -37,6 +37,13 @@ const app = createApp({
         this.defaultEnd = data.defaultEnd;
     },
     methods: {
+        showAddSprintModal() {
+            this.$refs.addSprintModal.showModal(
+                this.defaultBegin,
+                this.defaultEnd,
+            );
+        },
+
         sortBy(column, defaultDirection, sortValueCallback) {
             if (this.sortColumn !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
@@ -58,13 +65,6 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        },
-
-        showAddSprintModal() {
-            this.$refs.addSprintModal.showModal(
-                this.defaultBegin,
-                this.defaultEnd,
-            );
         },
     },
 });

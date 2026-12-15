@@ -1,6 +1,11 @@
 const { createApp } = Vue;
 
+import AddTaskModal from './components/add-task-modal.js';
+
 const app = createApp({
+    components: {
+        AddTaskModal,
+    },
     data() {
         return {
             isFirstLoadComplete: false,
@@ -28,6 +33,10 @@ const app = createApp({
         this.tasks = data.tasks;
     },
     methods: {
+        showAddTaskModal() {
+            this.$refs.addTaskModal.showModal();
+        },
+
         sortBy(column, defaultDirection, sortValueCallback) {
             if (this.sortColumn !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
