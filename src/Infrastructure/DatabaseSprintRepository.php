@@ -53,6 +53,30 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
     }
 
     /**
+     * Get all sprints.
+     *
+     * @return Sprint[] Indexed by id. Ordered by begin desc.
+     */
+    public function getAll(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `sprints`
+            ORDER BY `begin` DESC'
+        );
+        $stmt->execute();
+
+        $sprints = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $sprints[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $sprints;
+    }
+
+    /**
      * Save a sprint.
      */
     public function save(Sprint $sprint): void

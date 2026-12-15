@@ -1,0 +1,45 @@
+{% extends "html/base-logged-in.twig" %}
+
+{% block main %}
+{% verbatim %}
+<main id="app" class="main--padded" v-cloak>
+    <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
+
+    <template v-if="isFirstLoadComplete">
+        <table class="tasklog-table">
+            <thead>
+                <tr>
+                    <th colspan="3"></th>
+                    <th colspan="2">Points</th>
+                    <th colspan="2">Notes</th>
+                </tr>
+                <tr>
+                    <th scope="col" class="tasklog-table__number">Sprint #</th>
+                    <th scope="col">Begin</th>
+                    <th scope="col">End</th>
+                    <th scope="col" class="tasklog-table__number">Estimated</th>
+                    <th scope="col" class="tasklog-table__number">Earned</th>
+                    <th scope="col">Notes (Before)</th>
+                    <th scope="col">Notes (After)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="s in sprints" :key="s.id">
+                    <td class="tasklog-table__number">{{ s.id }}</td>
+                    <td>{{ s.begin }}</td>
+                    <td>{{ s.end }}</td>
+                    <td class="tasklog-table__number">{{ s.pointsEstimated }}</td>
+                    <td class="tasklog-table__number">{{ s.pointsEarned }}</td>
+                    <td>{{ s.notesBefore }}</td>
+                    <td>{{ s.notesAfter }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+</main>
+{% endverbatim %}
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="/js/sprints.js"></script>
+{% endblock %}

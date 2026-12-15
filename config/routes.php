@@ -50,6 +50,21 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
     ]],
 
+    ['GET', '/sprints', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'sprints',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', '/data/sprints', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\SprintsController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\SprintsView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/tasks', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
