@@ -86,3 +86,17 @@ footer {
     justify-content: center;
     color: white;
 }
+
+
+.tasklog-table {
+    border-collapse: collapse;
+}
+.tasklog-table th,
+.tasklog-table td {
+    border: 1px solid black;
+    padding: 0.25rem;
+}
+
+.tasklog-table__number {
+    text-align: right;
+}

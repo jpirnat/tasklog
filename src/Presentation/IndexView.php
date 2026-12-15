@@ -41,4 +41,14 @@ final readonly class IndexView
 
         return new HtmlResponse($content);
     }
+
+    /**
+     * Show the tasks page.
+     */
+    public function tasks(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/tasks.twig');
+
+        return new HtmlResponse($content);
+    }
 }

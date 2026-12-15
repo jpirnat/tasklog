@@ -61,6 +61,32 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
     }
 
     /**
+     * Get all tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date added desc.
+     */
+    public function getAll(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `tasks`
+            ORDER BY
+                `date_added` DESC,
+                `id`'
+        );
+        $stmt->execute();
+
+        $tasks = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $tasks[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $tasks;
+    }
+
+    /**
      * Save a task.
      */
     public function save(Task $task): void

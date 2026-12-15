@@ -47,6 +47,21 @@ return [
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\LogoutView::class,
         'viewMethod' => 'getData',
-        'middlewareClasses' => MiddlewareGroups::HTML,
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+
+    ['GET', '/tasks', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'tasks',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', '/data/tasks', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\TasksController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\TasksView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 ];

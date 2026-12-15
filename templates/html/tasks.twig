@@ -1,0 +1,42 @@
+{% extends "html/base-logged-in.twig" %}
+
+{% block main %}
+{% verbatim %}
+<main id="app" class="main--padded" v-cloak>
+    <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
+
+    <template v-if="isFirstLoadComplete">
+        <table class="tasklog-table">
+            <thead>
+                <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Task</th>
+                    <th scope="col">Points</th>
+                    <th scope="col">Notes</th>
+                    <th scope="col">Date Added</th>
+                    <th scope="col">Date Completed</th>
+                    <th scope="col">Date Rejected</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="t in tasks" :key="t.id">
+                    <td>{{ t.project }}</td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.name }}</td>
+                    <td class="tasklog-table__number">{{ t.pointsEstimated }}</td>
+                    <td>{{ t.notes }}</td>
+                    <td>{{ t.dateAdded }}</td>
+                    <td>{{ t.dateCompleted }}</td>
+                    <td>{{ t.dateRejected }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+</main>
+{% endverbatim %}
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="/js/tasks.js"></script>
+{% endblock %}
