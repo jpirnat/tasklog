@@ -25,8 +25,10 @@ final class SprintsModel
         foreach ($sprints as $sprint) {
             $this->sprints[] = [
                 'id' => $sprint->id->value,
-                'begin' => $sprint->begin->format('F j, Y'),
-                'end' => $sprint->end->format('F j, Y'),
+                'beginValue' => $sprint->begin->format('Y-m-d'),
+                'beginText' => $sprint->begin->format('F j, Y'),
+                'endValue' => $sprint->end->format('Y-m-d'),
+                'endText' => $sprint->end->format('F j, Y'),
                 'pointsEstimated' => 0,
                 'pointsEarned' => 0,
                 'notesBefore' => $sprint->notesBefore,

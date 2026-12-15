@@ -30,9 +30,12 @@ final class TasksModel
                 'name' => $task->name,
                 'pointsEstimated' => $task->pointsEstimated,
                 'notes' => $task->notes,
-                'dateAdded' => $task->dateAdded->format('F j, Y'),
-                'dateCompleted' => $task->dateCompleted?->format('F j, Y') ?? '',
-                'dateRejected' => $task->dateRejected?->format('F j, Y') ?? '',
+                'dateAddedValue' => $task->dateAdded->format('Y-m-d'),
+                'dateAddedText' => $task->dateAdded->format('F j, Y'),
+                'dateCompletedValue' => $task->dateCompleted?->format('Y-m-d') ?? '',
+                'dateCompletedText' => $task->dateCompleted?->format('F j, Y') ?? '',
+                'dateRejectedValue' => $task->dateRejected?->format('Y-m-d') ?? '',
+                'dateRejectedText' => $task->dateRejected?->format('F j, Y') ?? '',
             ];
         }
     }

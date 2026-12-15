@@ -14,11 +14,41 @@
                     <th colspan="2">Notes</th>
                 </tr>
                 <tr>
-                    <th scope="col" class="tasklog-table__number">Sprint #</th>
-                    <th scope="col">Begin</th>
-                    <th scope="col">End</th>
-                    <th scope="col" class="tasklog-table__number">Estimated</th>
-                    <th scope="col" class="tasklog-table__number">Earned</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('id', 'desc', s => s.id)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'id' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'id' && sortDirection === 'desc',
+                        }"
+                    >Sprint #</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('beginValue', 'desc', s => s.beginValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'beginValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'beginValue' && sortDirection === 'desc',
+                        }"
+                    >Begin</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('endValue', 'desc', s => s.endValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'endValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'endValue' && sortDirection === 'desc',
+                        }"
+                    >End</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEstimated', 'desc', s => s.pointsEstimated)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEstimated' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEstimated' && sortDirection === 'desc',
+                        }"
+                    >Estimated</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEarned', 'desc', s => s.pointsEarned)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEarned' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEarned' && sortDirection === 'desc',
+                        }"
+                    >Earned</th>
                     <th scope="col">Notes (Before)</th>
                     <th scope="col">Notes (After)</th>
                 </tr>
@@ -26,8 +56,8 @@
             <tbody>
                 <tr v-for="s in sprints" :key="s.id">
                     <td class="tasklog-table__number">{{ s.id }}</td>
-                    <td>{{ s.begin }}</td>
-                    <td>{{ s.end }}</td>
+                    <td>{{ s.beginText }}</td>
+                    <td>{{ s.endText }}</td>
                     <td class="tasklog-table__number">{{ s.pointsEstimated }}</td>
                     <td class="tasklog-table__number">{{ s.pointsEarned }}</td>
                     <td>{{ s.notesBefore }}</td>

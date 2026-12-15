@@ -9,14 +9,50 @@
         <table class="tasklog-table">
             <thead>
                 <tr>
-                    <th scope="col">Project</th>
-                    <th scope="col">Category</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('project', 'asc', t => t.project)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'project' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'project' && sortDirection === 'desc',
+                        }"
+                    >Project</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('category', 'asc', t => t.category)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
+                        }"
+                    >Category</th>
                     <th scope="col">Task</th>
-                    <th scope="col" class="tasklog-table__number">Points</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEstimated', 'desc', t => t.pointsEstimated)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEstimated' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEstimated' && sortDirection === 'desc',
+                        }"
+                    >Points</th>
                     <th scope="col">Notes</th>
-                    <th scope="col">Date Added</th>
-                    <th scope="col">Date Completed</th>
-                    <th scope="col">Date Rejected</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('dateAddedValue', 'desc', t => t.dateCompletedValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'dateAddedValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'dateAddedValue' && sortDirection === 'desc',
+                        }"
+                    >Date Added</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('dateCompletedValue', 'desc', t => t.dateCompletedValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'dateCompletedValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'dateCompletedValue' && sortDirection === 'desc',
+                        }"
+                    >Date Completed</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('dateRejectedValue', 'desc', t => t.dateRejectedValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'dateRejectedValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'dateRejectedValue' && sortDirection === 'desc',
+                        }"
+                    >Date Rejected</th>
                 </tr>
             </thead>
             <tbody>
@@ -26,9 +62,9 @@
                     <td>{{ t.name }}</td>
                     <td class="tasklog-table__number">{{ t.pointsEstimated }}</td>
                     <td>{{ t.notes }}</td>
-                    <td>{{ t.dateAdded }}</td>
-                    <td>{{ t.dateCompleted }}</td>
-                    <td>{{ t.dateRejected }}</td>
+                    <td>{{ t.dateAddedText }}</td>
+                    <td>{{ t.dateCompletedText }}</td>
+                    <td>{{ t.dateRejectedText }}</td>
                 </tr>
             </tbody>
         </table>
