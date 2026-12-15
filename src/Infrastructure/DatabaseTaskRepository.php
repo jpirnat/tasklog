@@ -1,0 +1,139 @@
+<?php
+declare(strict_types=1);
+
+namespace Jp\Tasklog\Infrastructure;
+
+use DateTimeImmutable;
+use Jp\Tasklog\Domain\Tasks\Task;
+use Jp\Tasklog\Domain\Tasks\TaskId;
+use Jp\Tasklog\Domain\Tasks\TaskNotFoundException;
+use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
+use PDO;
+
+final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
+{
+    public function __construct(
+        private PDO $db,
+    ) {}
+
+    private function fromRecord(array $result): Task
+    {
+        return new Task(
+            new TaskId($result['id']),
+            $result['project'],
+            $result['category'],
+            $result['name'],
+            $result['points_estimated'],
+            $result['notes'],
+            new DateTimeImmutable($result['date_added']),
+            $result['date_completed'] !== null
+                ? new DateTimeImmutable($result['date_completed'])
+                : null,
+            $result['date_rejected'] !== null
+                ? new DateTimeImmutable($result['date_rejected'])
+                : null,
+        );
+    }
+
+    /**
+     * Get a task by its id.
+     *
+     * @throws TaskNotFoundException if no task exists with this id.
+     */
+    public function getById(TaskId $taskId): Task
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `tasks`
+            WHERE `id` = :task_id
+            LIMIT 1'
+        );
+        $stmt->bindValue('task_id', $taskId->value, PDO::PARAM_INT);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) {
+            throw new TaskNotFoundException("No task exists with id $taskId->value.");
+        }
+
+        return $this->fromRecord($result);
+    }
+
+    /**
+     * Save a task.
+     */
+    public function save(Task $task): void
+    {
+        if ($task->id->isNew) {
+            $this->create($task);
+        } else {
+            $this->update($task);
+        }
+    }
+
+    private function create(Task $task): void
+    {
+        $stmt = $this->db->prepare(
+            'INSERT INTO `tasks` (
+                `project`,
+                `category`,
+                `name`,
+                `points_estimated`,
+                `notes`,
+                `date_added`,
+                `date_completed`,
+                `date_rejected`
+            ) VALUES (
+                :project,
+                :category,
+                :name,
+                :points_estimated,
+                :notes,
+                :date_added,
+                :date_completed,
+                :date_rejected
+            )'
+        );
+        $stmt->bindValue(':project', $task->project);
+        $stmt->bindValue(':category', $task->category);
+        $stmt->bindValue(':name', $task->name);
+        $stmt->bindValue(':points_estimated', $task->pointsEstimated, PDO::PARAM_INT);
+        $stmt->bindValue(':notes', $task->notes);
+        $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
+        $stmt->bindValue(':date_completed', $task->dateCompleted?->format('Y-m-d'));
+        $stmt->bindValue(':date_rejected', $task->dateRejected->format('Y-m-d'));
+        $stmt->execute();
+
+        /** @noinspection PhpUnhandledExceptionInspection */
+        $task->id->set(
+            (int) $this->db->lastInsertId()
+        );
+    }
+
+    private function update(Task $task): void
+    {
+        $stmt = $this->db->prepare(
+            'UPDATE `tasks` SET
+                `project` = :project,
+                `category` = :category,
+                `name` = :name,
+                `points_estimated` = :points_estimated,
+                `notes` = :notes,
+                `date_added` = :date_added,
+                `date_completed` = :date_completed,
+                `date_rejected` = :date_rejected
+            WHERE `id` = :task_id'
+        );
+        $stmt->bindValue(':project', $task->project);
+        $stmt->bindValue(':category', $task->category);
+        $stmt->bindValue(':name', $task->name);
+        $stmt->bindValue(':points_estimated', $task->pointsEstimated, PDO::PARAM_INT);
+        $stmt->bindValue(':notes', $task->notes);
+        $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
+        $stmt->bindValue(':date_completed', $task->dateCompleted?->format('Y-m-d'));
+        $stmt->bindValue(':date_rejected', $task->dateRejected->format('Y-m-d'));
+        $stmt->bindValue(':task_id', $task->id->value, PDO::PARAM_INT);
+        $stmt->execute();
+    }
+}

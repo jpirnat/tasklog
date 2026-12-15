@@ -53,8 +53,13 @@ final readonly class LoginPasswordAuthenticator
         }
 
         // Get the user's data.
-        /** @noinspection PhpUnhandledExceptionInspection */
-        $user = $this->userRepository->getByEmailAddress($emailAddress);
+        try {
+            $user = $this->userRepository->getByEmailAddress($emailAddress);
+        } catch (UserNotFoundException) {
+            throw new InvalidEmailAddressException(
+                "Invalid email address: $emailAddress."
+            );
+        }
 
         // If the user's password hash needs to be updated, do so now.
         if (password_needs_rehash($hash, PASSWORD_DEFAULT)) {

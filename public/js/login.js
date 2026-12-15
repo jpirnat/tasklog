@@ -11,10 +11,8 @@ const app = createApp({
     },
     methods: {
         async login() {
-            const url = new URL(window.location);
-
             this.isLoading = true;
-            const response = await fetch(url.pathname, {
+            const response = await fetch('/login', {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {

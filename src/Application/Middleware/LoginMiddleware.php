@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Jp\Tasklog\Application\Middleware;
 
-use DateTimeImmutable;
 use DateTimeInterface;
 use Dflydev\FigCookies\FigResponseCookies;
 use Dflydev\FigCookies\SetCookie;

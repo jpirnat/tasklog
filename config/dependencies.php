@@ -93,6 +93,18 @@ return function(ContainerConfigurator $configurator) {
         \Jp\Tasklog\Infrastructure\DatabasePasswordHashRepository::class
     );
     $services->alias(
+        \Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseSprintRepository::class
+    );
+    $services->alias(
+        \Jp\Tasklog\Domain\SprintTasks\SprintTaskRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseSprintTaskRepository::class
+    );
+    $services->alias(
+        \Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseTaskRepository::class
+    );
+    $services->alias(
         \Jp\Tasklog\Domain\Users\UserRepositoryInterface::class,
         \Jp\Tasklog\Infrastructure\DatabaseUserRepository::class
     );
