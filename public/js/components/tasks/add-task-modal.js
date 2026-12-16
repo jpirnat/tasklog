@@ -5,7 +5,7 @@ export default {
             task: {
                 project: '',
                 category: '',
-                name: '',
+                description: '',
                 pointsEstimated: 0,
                 notes: '',
             },
@@ -13,39 +13,39 @@ export default {
     },
     computed: {
         isSaveDisabled() {
-            return !this.task.name;
+            return !this.task.description;
         },
     },
     template: `
         <dialog class="tasklog-dialog">
             <div class="tasklog-dialog__title">Add Task</div>
             <div class="tasklog-dialog__content">
-                <label class="add-task__block">
-                    <span class="add-task__label">Project:</span>
-                    <input type="text" class="add-task__input" name="project"
+                <label class="edit-task__block">
+                    <span class="edit-task__label">Project:</span>
+                    <input type="text" class="edit-task__input" name="project"
                         v-model.trim="task.project"
                     />
                 </label>
 
-                <label class="add-task__block">
-                    <span class="add-task__label">Category:</span>
-                    <input type="text" class="add-task__input" name="category"
+                <label class="edit-task__block">
+                    <span class="edit-task__label">Category:</span>
+                    <input type="text" class="edit-task__input" name="category"
                         v-model.trim="task.category"
                     />
                 </label>
 
-                <label class="add-task__block--name">
-                    <span>Task:</span>
-                    <textarea class="add-task__input--name" name="name"
-                        v-model.trim="task.name"
+                <label class="edit-task__block--description">
+                    <span>Description:</span>
+                    <textarea class="edit-task__input--description" name="description"
+                        v-model.trim="task.description"
                         autocomplete="off"
                     ></textarea>
                 </label>
 
-                <label class="add-task__block">
-                    <span class="add-task__label">Points:</span>
-                    <div class="add-task__points">
-                        <input type="number" class="add-task__input--points" name="pointsEstimated"
+                <label class="edit-task__block">
+                    <span class="edit-task__label">Points:</span>
+                    <div class="edit-task__points">
+                        <input type="number" class="edit-task__input--points" name="pointsEstimated"
                             min="0" step="1" max="255"
                             v-model.number="task.pointsEstimated"
                         />
@@ -55,9 +55,9 @@ export default {
                     </div>
                 </label>
 
-                <label class="add-task__block--notes">
+                <label class="edit-task__block--notes">
                     <span>Notes:</span>
-                    <textarea class="add-task__input--notes" name="notes"
+                    <textarea class="edit-task__input--notes" name="notes"
                         v-model.trim="task.notes"
                     ></textarea>
                 </label>
@@ -77,7 +77,7 @@ export default {
             this.task = {
                 project: '',
                 category: '',
-                name: '',
+                description: '',
                 pointsEstimated: 0,
                 notes: '',
             };
@@ -94,7 +94,6 @@ export default {
                 return;
             }
 
-            this.loading = true;
             const response = await fetch('/tasks/add', {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -104,7 +103,7 @@ export default {
                 body: JSON.stringify({
                     project: this.task.project,
                     category: this.task.category,
-                    name: this.task.name,
+                    description: this.task.description,
                     pointsEstimated: this.task.pointsEstimated,
                     notes: this.task.notes,
                 }),

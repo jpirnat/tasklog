@@ -31,7 +31,7 @@
                             'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
                         }"
                     >Category</th>
-                    <th scope="col">Task</th>
+                    <th scope="col">Description</th>
                     <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
                         @click="sortBy('pointsEstimated', 'desc', t => t.pointsEstimated)"
                         :class="{
@@ -67,7 +67,7 @@
                 <tr v-for="t in tasks" :key="t.id">
                     <td>{{ t.project }}</td>
                     <td>{{ t.category }}</td>
-                    <td>{{ t.name }}</td>
+                    <td>{{ t.description }}</td>
                     <td class="tasklog-table__number">{{ t.pointsEstimated }}</td>
                     <td>{{ t.notes }}</td>
                     <td>{{ t.dateAddedText }}</td>

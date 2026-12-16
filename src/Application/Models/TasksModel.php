@@ -27,7 +27,7 @@ final class TasksModel
                 'id' => $task->id->value,
                 'project' => $task->project,
                 'category' => $task->category,
-                'name' => $task->name,
+                'description' => $task->description,
                 'pointsEstimated' => $task->pointsEstimated,
                 'notes' => $task->notes,
                 'dateAddedValue' => $task->dateAdded->format('Y-m-d'),

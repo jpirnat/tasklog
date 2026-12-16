@@ -6,6 +6,8 @@ namespace Jp\Tasklog\Domain\SprintTasks;
 use DateTimeImmutable;
 use Jp\Tasklog\Domain\Sprints\SprintId;
 use Jp\Tasklog\Domain\Tasks\TaskId;
+use function max;
+use function min;
 
 final class SprintTask
 {

@@ -22,14 +22,14 @@ final readonly class AddTaskController
 
         $project = (string) ($data['project'] ?? '');
         $category = (string) ($data['category'] ?? '');
-        $name = (string) ($data['name'] ?? '');
+        $description = (string) ($data['description'] ?? '');
         $pointsEstimated = (int) ($data['pointsEstimated'] ?? 0);
         $notes = (string) ($data['notes'] ?? '');
 
         $this->model->setData(
             $project,
             $category,
-            $name,
+            $description,
             $pointsEstimated,
             $notes,
         );

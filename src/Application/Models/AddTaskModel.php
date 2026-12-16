@@ -24,14 +24,14 @@ final class AddTaskModel
     public function setData(
         string $project,
         string $category,
-        string $name,
+        string $description,
         int $pointsEstimated,
         string $notes,
     ): void {
         $this->message = '';
         $this->redirect = '';
 
-        if (!$name) {
+        if (!$description) {
             $this->message = 'Please enter the task description.';
             return;
         }
@@ -40,7 +40,7 @@ final class AddTaskModel
             new TaskId(),
             $project,
             $category,
-            $name,
+            $description,
             $pointsEstimated,
             $notes,
             new DateTimeImmutable('today'),

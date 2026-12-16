@@ -61,7 +61,6 @@ export default {
                 return;
             }
 
-            this.loading = true;
             const response = await fetch('/sprints/add', {
                 method: 'POST',
                 credentials: 'same-origin',

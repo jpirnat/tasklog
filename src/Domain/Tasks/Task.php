@@ -4,21 +4,25 @@ declare(strict_types=1);
 namespace Jp\Tasklog\Domain\Tasks;
 
 use DateTimeImmutable;
+use function max;
+use function mb_substr;
+use function mb_trim;
+use function min;
 
 final class Task
 {
     private(set) readonly TaskId $id;
 
     private(set) string $project {
-        set(string $project) => mb_substr($project, 0, 255);
+        set(string $project) => mb_substr(mb_trim($project), 0, 255);
     }
 
     private(set) string $category {
-        set(string $category) => mb_substr($category, 0, 255);
+        set(string $category) => mb_substr(mb_trim($category), 0, 255);
     }
 
-    private(set) string $name {
-        set(string $name) => mb_substr($name, 0, 255);
+    private(set) string $description {
+        set(string $description) => mb_substr(mb_trim($description), 0, 255);
     }
 
     private(set) int $pointsEstimated {
@@ -34,7 +38,7 @@ final class Task
         TaskId $id,
         string $project,
         string $category,
-        string $name,
+        string $description,
         int $pointsEstimated,
         string $notes,
         DateTimeImmutable $dateAdded,
@@ -44,7 +48,7 @@ final class Task
         $this->id = $id;
         $this->project = $project;
         $this->category = $category;
-        $this->name = $name;
+        $this->description = $description;
         $this->pointsEstimated = $pointsEstimated;
         $this->notes = $notes;
         $this->dateAdded = $dateAdded;

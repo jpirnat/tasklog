@@ -22,7 +22,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
             new TaskId($result['id']),
             $result['project'],
             $result['category'],
-            $result['name'],
+            $result['description'],
             $result['points_estimated'],
             $result['notes'],
             new DateTimeImmutable($result['date_added']),
@@ -104,7 +104,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
             'INSERT INTO `tasks` (
                 `project`,
                 `category`,
-                `name`,
+                `description`,
                 `points_estimated`,
                 `notes`,
                 `date_added`,
@@ -113,7 +113,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
             ) VALUES (
                 :project,
                 :category,
-                :name,
+                :description,
                 :points_estimated,
                 :notes,
                 :date_added,
@@ -123,7 +123,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         );
         $stmt->bindValue(':project', $task->project);
         $stmt->bindValue(':category', $task->category);
-        $stmt->bindValue(':name', $task->name);
+        $stmt->bindValue(':description', $task->description);
         $stmt->bindValue(':points_estimated', $task->pointsEstimated, PDO::PARAM_INT);
         $stmt->bindValue(':notes', $task->notes);
         $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
@@ -143,7 +143,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
             'UPDATE `tasks` SET
                 `project` = :project,
                 `category` = :category,
-                `name` = :name,
+                `description` = :description,
                 `points_estimated` = :points_estimated,
                 `notes` = :notes,
                 `date_added` = :date_added,
@@ -153,7 +153,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         );
         $stmt->bindValue(':project', $task->project);
         $stmt->bindValue(':category', $task->category);
-        $stmt->bindValue(':name', $task->name);
+        $stmt->bindValue(':description', $task->description);
         $stmt->bindValue(':points_estimated', $task->pointsEstimated, PDO::PARAM_INT);
         $stmt->bindValue(':notes', $task->notes);
         $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));

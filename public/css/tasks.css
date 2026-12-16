@@ -5,40 +5,40 @@
     gap: 1rem;
 }
 
-.add-task__block {
+.edit-task__block {
     display: flex;
     align-items: center;
     cursor: pointer;
 }
 
-.add-task__block--name,
-.add-task__block--notes {
+.edit-task__block--description,
+.edit-task__block--notes {
     display: flex;
     flex-direction: column;
     cursor: pointer;
 }
 
-.add-task__label {
+.edit-task__label {
     width: 5rem;
 }
 
-.add-task__input {
+.edit-task__input {
     flex: 1;
 }
 
-.add-task__points {
+.edit-task__points {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.add-task__input--points {
+.edit-task__input--points {
     width: 3rem;
 }
 
-.add-task__input--name,
-.add-task__input--notes {
+.edit-task__input--description,
+.edit-task__input--notes {
     height: 4rem;
     width: 20rem;
     padding: 0.25rem;
