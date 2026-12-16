@@ -23,18 +23,20 @@
 }
 
 .edit-task__input {
-    flex: 1;
+    width: 15rem;
+    padding: 0.25rem;
 }
 
 .edit-task__points {
-    flex: 1;
+    width: 15rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 .edit-task__input--points {
-    width: 3rem;
+    width: 4rem;
+    padding: 0.25rem;
 }
 
 .edit-task__input--description,

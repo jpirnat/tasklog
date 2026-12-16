@@ -23,6 +23,7 @@ export default {
                 <label class="edit-task__block">
                     <span class="edit-task__label">Project:</span>
                     <input type="text" class="edit-task__input" name="project"
+                        maxlength="255"
                         v-model.trim="task.project"
                     />
                 </label>
@@ -30,6 +31,7 @@ export default {
                 <label class="edit-task__block">
                     <span class="edit-task__label">Category:</span>
                     <input type="text" class="edit-task__input" name="category"
+                        maxlength="255"
                         v-model.trim="task.category"
                     />
                 </label>
@@ -37,6 +39,7 @@ export default {
                 <label class="edit-task__block--description">
                     <span>Description:</span>
                     <textarea class="edit-task__input--description" name="description"
+                        maxlength="255"
                         v-model.trim="task.description"
                         autocomplete="off"
                     ></textarea>

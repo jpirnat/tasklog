@@ -63,13 +63,27 @@
             </thead>
             <tbody>
                 <tr v-for="s in sprints" :key="s.id">
-                    <td class="tasklog-table__number">{{ s.id }}</td>
-                    <td class="tasklog-table__editable" @click="showEditDatesModal(s)">{{ s.beginText }}</td>
-                    <td class="tasklog-table__editable" @click="showEditDatesModal(s)">{{ s.endText }}</td>
-                    <td class="tasklog-table__number">{{ s.pointsEstimated }}</td>
-                    <td class="tasklog-table__number">{{ s.pointsEarned }}</td>
-                    <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(s)">{{ s.notesBefore }}</td>
-                    <td class="tasklog-table__editable" @click="showEditNotesAfterModal(s)">{{ s.notesAfter }}</td>
+                    <td class="tasklog-table__number">
+                        {{ s.id }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDatesModal(s)">
+                        {{ s.beginText }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDatesModal(s)">
+                        {{ s.endText }}
+                    </td>
+                    <td class="tasklog-table__number">
+                        {{ s.pointsEstimated }}
+                    </td>
+                    <td class="tasklog-table__number">
+                        {{ s.pointsEarned }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(s)">
+                        {{ s.notesBefore }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditNotesAfterModal(s)">
+                        {{ s.notesAfter }}
+                    </td>
                 </tr>
             </tbody>
         </table>

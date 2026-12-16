@@ -1,10 +1,20 @@
 const { createApp } = Vue;
 
 import AddTaskModal from './components/tasks/add-task-modal.js';
+import EditProjectModal from './components/tasks/edit-project-modal.js';
+import EditCategoryModal from './components/tasks/edit-category-modal.js';
+import EditDescriptionModal from './components/tasks/edit-description-modal.js';
+import EditPointsEstimatedModal from './components/tasks/edit-points-estimated-modal.js';
+import EditNotesModal from './components/tasks/edit-notes-modal.js';
 
 const app = createApp({
     components: {
         AddTaskModal,
+        EditProjectModal,
+        EditCategoryModal,
+        EditDescriptionModal,
+        EditPointsEstimatedModal,
+        EditNotesModal,
     },
     data() {
         return {
@@ -57,6 +67,41 @@ const app = createApp({
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
+            });
+        },
+
+        showEditProjectModal(task) {
+            this.$refs.editProjectModal.showModal({
+                id: task.id,
+                project: task.project,
+            });
+        },
+
+        showEditCategoryModal(task) {
+            this.$refs.editCategoryModal.showModal({
+                id: task.id,
+                category: task.category,
+            });
+        },
+
+        showEditDescriptionModal(task) {
+            this.$refs.editDescriptionModal.showModal({
+                id: task.id,
+                description: task.description,
+            });
+        },
+
+        showEditPointsEstimatedModal(task) {
+            this.$refs.editPointsEstimatedModal.showModal({
+                id: task.id,
+                pointsEstimated: task.pointsEstimated,
+            });
+        },
+
+        showEditNotesModal(task) {
+            this.$refs.editNotesModal.showModal({
+                id: task.id,
+                notes: task.notes,
             });
         },
     },

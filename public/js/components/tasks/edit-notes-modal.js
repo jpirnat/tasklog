@@ -1,0 +1,76 @@
+export default {
+    name: 'edit-notes-modal',
+    data() {
+        return {
+            task: {
+                id: 0,
+                notes: '',
+            },
+        };
+    },
+    template: `
+        <dialog class="tasklog-dialog">
+            <div class="tasklog-dialog__title">Edit Task</div>
+            <div class="tasklog-dialog__content">
+                <label class="edit-task__block--notes">
+                    <span>Notes:</span>
+                    <textarea class="edit-task__input--notes" name="notes"
+                        v-model.trim="task.notes"
+                    ></textarea>
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
+    methods: {
+        showModal(task) {
+            this.task = {
+                id: task.id,
+                notes: task.notes,
+            };
+
+            this.$el.showModal();
+        },
+
+        async save() {
+            const response = await fetch(`/tasks/${this.task.id}/edit-notes`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    notes: this.task.notes,
+                }),
+            })
+            .then(response => response.json());
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
+        },
+
+        cancel() {
+            this.$el.close();
+        },
+    }
+};

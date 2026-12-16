@@ -18,7 +18,11 @@
 }
 
 .edit-sprint__label {
-    width: 3rem;
+    width: 3.5rem;
+}
+
+.edit-sprint__input--date {
+    padding: 0.25rem;
 }
 
 .edit-sprint__input--notes {
