@@ -13,23 +13,23 @@ final class Task
 {
     private(set) readonly TaskId $id;
 
-    private(set) string $project {
+    public string $project {
         set(string $project) => mb_substr(mb_trim($project), 0, 255);
     }
 
-    private(set) string $category {
+    public string $category {
         set(string $category) => mb_substr(mb_trim($category), 0, 255);
     }
 
-    private(set) string $description {
+    public string $description {
         set(string $description) => mb_substr(mb_trim($description), 0, 255);
     }
 
-    private(set) int $pointsEstimated {
+    public int $pointsEstimated {
         set(int $pointsEstimated) => max(0, min($pointsEstimated, 255));
     }
 
-    private(set) string $notes;
+    public string $notes;
     private(set) readonly DateTimeImmutable $dateAdded;
     private(set) ?DateTimeImmutable $dateCompleted;
     private(set) ?DateTimeImmutable $dateRejected;

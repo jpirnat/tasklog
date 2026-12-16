@@ -81,18 +81,18 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
-    ['POST', "/sprints/$id/edit-notes-before", [
-        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesBeforeController::class,
-        'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesBeforeView::class,
-        'viewMethod' => 'getData',
-        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
-    ]],
-
     ['POST', "/sprints/$id/edit-notes-after", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesAfterController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesAfterView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/sprints/$id/edit-notes-before", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesBeforeController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesBeforeView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
@@ -116,6 +116,46 @@ return [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\AddTaskController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\AddTaskView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/tasks/$id/edit-category", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskCategoryController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskCategoryView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/tasks/$id/edit-description", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskDescriptionController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskDescriptionView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/tasks/$id/edit-notes", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskNotesController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskNotesView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/tasks/$id/edit-points-estimated", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskPointsEstimatedController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskPointsEstimatedView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/tasks/$id/edit-project", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskProjectController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskProjectView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
