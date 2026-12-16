@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Jp\Tasklog\Application\Models;
@@ -31,7 +30,7 @@ final class AddSprintModel
         $this->redirect = '';
 
         if (!$begin) {
-            $this->message = 'Please enter the begin date.';
+            $this->message = 'Please enter a begin date.';
             return;
         }
         try {
@@ -42,7 +41,7 @@ final class AddSprintModel
         }
 
         if (!$end) {
-            $this->message = 'Please enter the end date.';
+            $this->message = 'Please enter an end date.';
             return;
         }
         try {

@@ -7,7 +7,7 @@ use Jp\Tasklog\Application\Middleware\MiddlewareGroups;
 use Jp\Tasklog\Presentation\IndexView;
 
 // Common route parameter definitions.
-$projectIdentifier = '{projectIdentifier:[-\w]+}';
+$id = '{id:\d+}';
 
 // Route definitions.
 return [
@@ -73,6 +73,13 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', "/sprints/$id/edit-dates", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintDatesController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintDatesView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
     ['GET', '/tasks', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',

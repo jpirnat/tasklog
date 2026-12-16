@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Jp\Tasklog\Application\Models;
@@ -32,7 +31,7 @@ final class AddTaskModel
         $this->redirect = '';
 
         if (!$description) {
-            $this->message = 'Please enter the task description.';
+            $this->message = 'Please enter a task description.';
             return;
         }
 

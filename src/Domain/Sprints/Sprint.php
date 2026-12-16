@@ -8,10 +8,10 @@ use DateTimeImmutable;
 final class Sprint
 {
     private(set) readonly SprintId $id;
-    private(set) DateTimeImmutable $begin;
-    private(set) DateTimeImmutable $end;
-    private(set) string $notesBefore;
-    private(set) string $notesAfter;
+    public DateTimeImmutable $begin;
+    public DateTimeImmutable $end;
+    public string $notesBefore;
+    public string $notesAfter;
 
     public function __construct(
         SprintId $id,
