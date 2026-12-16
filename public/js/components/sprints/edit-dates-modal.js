@@ -1,11 +1,11 @@
 export default {
-    name: 'add-sprint-modal',
+    name: 'edit-dates-modal',
     data() {
         return {
             sprint: {
+                id: 0,
                 begin: '',
                 end: '',
-                notesBefore: '',
             },
         };
     },
@@ -16,23 +16,16 @@ export default {
     },
     template: `
         <dialog class="tasklog-dialog">
-            <div class="tasklog-dialog__title">Add Sprint</div>
+            <div class="tasklog-dialog__title">Edit Sprint</div>
             <div class="tasklog-dialog__content">
-                <label class="add-sprint__block">
-                    <span class="add-sprint__label">Begin:</span>
+                <label class="edit-sprint__block">
+                    <span class="edit-sprint__label">Begin:</span>
                     <input type="date" name="begin" v-model="sprint.begin" />
                 </label>
 
-                <label class="add-sprint__block">
-                    <span class="add-sprint__label">End:</span>
+                <label class="edit-sprint__block">
+                    <span class="edit-sprint__label">End:</span>
                     <input type="date" name="end" v-model="sprint.end" />
-                </label>
-
-                <label class="add-sprint__block--notes">
-                    <span>Notes:</span>
-                    <textarea class="add-sprint__input--notes" name="notesBefore"
-                        v-model.trim="sprint.notesBefore"
-                    ></textarea>
                 </label>
             </div>
             <div class="tasklog-dialog__actions">
@@ -46,11 +39,11 @@ export default {
         </dialog>
     `,
     methods: {
-        showModal(defaultBegin, defaultEnd) {
+        showModal(sprint) {
             this.sprint = {
-                begin: defaultBegin,
-                end: defaultEnd,
-                notesBefore: '',
+                id: sprint.id,
+                begin: sprint.begin,
+                end: sprint.end,
             };
 
             this.$el.showModal();
@@ -62,7 +55,7 @@ export default {
             }
 
             this.loading = true;
-            await fetch('/sprints/add', {
+            const response = await fetch(`/sprints/${this.sprint.id}/edit-dates`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
@@ -71,11 +64,25 @@ export default {
                 body: JSON.stringify({
                     begin: this.sprint.begin,
                     end: this.sprint.end,
-                    notesBefore: this.sprint.notesBefore,
                 }),
-            });
+            })
+            .then(response => response.json());
 
-            window.location.reload();
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
         },
 
         cancel() {

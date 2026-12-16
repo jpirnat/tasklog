@@ -64,12 +64,12 @@
             <tbody>
                 <tr v-for="s in sprints" :key="s.id">
                     <td class="tasklog-table__number">{{ s.id }}</td>
-                    <td>{{ s.beginText }}</td>
-                    <td>{{ s.endText }}</td>
+                    <td class="tasklog-table__editable" @click="showEditDatesModal(s)">{{ s.beginText }}</td>
+                    <td class="tasklog-table__editable" @click="showEditDatesModal(s)">{{ s.endText }}</td>
                     <td class="tasklog-table__number">{{ s.pointsEstimated }}</td>
                     <td class="tasklog-table__number">{{ s.pointsEarned }}</td>
-                    <td>{{ s.notesBefore }}</td>
-                    <td>{{ s.notesAfter }}</td>
+                    <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(s)">{{ s.notesBefore }}</td>
+                    <td class="tasklog-table__editable" @click="showEditNotesAfterModal(s)">{{ s.notesAfter }}</td>
                 </tr>
             </tbody>
         </table>
@@ -78,6 +78,18 @@
     <add-sprint-modal
         ref="addSprintModal"
     ></add-sprint-modal>
+
+    <edit-dates-modal
+        ref="editDatesModal"
+    ></edit-dates-modal>
+
+    <edit-notes-before-modal
+        ref="editNotesBeforeModal"
+    ></edit-notes-before-modal>
+
+    <edit-notes-after-modal
+        ref="editNotesAfterModal"
+    ></edit-notes-after-modal>
 </main>
 {% endverbatim %}
 {% endblock %}

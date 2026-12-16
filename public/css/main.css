@@ -120,6 +120,10 @@ footer {
     content: "▼";
 }
 
+.tasklog-table__editable {
+    cursor: pointer;
+}
+
 
 .tasklog-dialog {
     margin: auto;

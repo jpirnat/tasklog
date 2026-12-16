@@ -1,6 +1,6 @@
 const { createApp } = Vue;
 
-import AddTaskModal from './components/add-task-modal.js';
+import AddTaskModal from './components/tasks/add-task-modal.js';
 
 const app = createApp({
     components: {

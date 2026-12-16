@@ -7,7 +7,7 @@ export default {
                 category: '',
                 name: '',
                 pointsEstimated: 0,
-                notesBefore: '',
+                notes: '',
             },
         };
     },
@@ -57,8 +57,8 @@ export default {
 
                 <label class="add-task__block--notes">
                     <span>Notes:</span>
-                    <textarea class="add-task__input--notes" name="notesBefore"
-                        v-model.trim="task.notesBefore"
+                    <textarea class="add-task__input--notes" name="notes"
+                        v-model.trim="task.notes"
                     ></textarea>
                 </label>
             </div>
@@ -79,7 +79,7 @@ export default {
                 category: '',
                 name: '',
                 pointsEstimated: 0,
-                notesBefore: '',
+                notes: '',
             };
 
             this.$el.showModal();
@@ -95,7 +95,7 @@ export default {
             }
 
             this.loading = true;
-            await fetch('/tasks/add', {
+            const response = await fetch('/tasks/add', {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
@@ -106,11 +106,26 @@ export default {
                     category: this.task.category,
                     name: this.task.name,
                     pointsEstimated: this.task.pointsEstimated,
-                    notesBefore: this.task.notesBefore,
+                    notes: this.task.notes,
                 }),
-            });
+            })
+            .then(response => response.json());
 
-            window.location.reload();
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
         },
 
         cancel() {

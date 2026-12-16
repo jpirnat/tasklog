@@ -1,10 +1,16 @@
 const { createApp } = Vue;
 
-import AddSprintModal from './components/add-sprint-modal.js';
+import AddSprintModal from './components/sprints/add-sprint-modal.js';
+import EditDatesModal from './components/sprints/edit-dates-modal.js';
+import EditNotesBeforeModal from './components/sprints/edit-notes-before-modal.js';
+import EditNotesAfterModal from './components/sprints/edit-notes-after-modal.js';
 
 const app = createApp({
     components: {
         AddSprintModal,
+        EditDatesModal,
+        EditNotesBeforeModal,
+        EditNotesAfterModal,
     },
     data() {
         return {
@@ -64,6 +70,28 @@ const app = createApp({
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
+            });
+        },
+
+        showEditDatesModal(sprint) {
+            this.$refs.editDatesModal.showModal({
+                id: sprint.id,
+                begin: sprint.beginValue,
+                end: sprint.endValue,
+            });
+        },
+
+        showEditNotesBeforeModal(sprint) {
+            this.$refs.editNotesBeforeModal.showModal({
+                id: sprint.id,
+                notesBefore: sprint.notesBefore,
+            });
+        },
+
+        showEditNotesAfterModal(sprint) {
+            this.$refs.editNotesAfterModal.showModal({
+                id: sprint.id,
+                notesAfter: sprint.notesAfter,
             });
         },
     },
