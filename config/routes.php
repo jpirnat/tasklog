@@ -80,6 +80,23 @@ return [
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
+
+    ['POST', "/sprints/$id/edit-notes-before", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesBeforeController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesBeforeView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/sprints/$id/edit-notes-after", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesAfterController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesAfterView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/tasks', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
