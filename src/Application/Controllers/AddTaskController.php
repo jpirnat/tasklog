@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+
+namespace Jp\Tasklog\Application\Controllers;
+
+use Jp\Tasklog\Application\Models\AddTaskModel;
+use Psr\Http\Message\ServerRequestInterface;
+
+final readonly class AddTaskController
+{
+    public function __construct(
+        private AddTaskModel $model,
+    ) {}
+
+    /**
+     * Add a task.
+     */
+    public function setData(ServerRequestInterface $request): void
+    {
+        $body = $request->getBody()->getContents();
+        $data = json_decode($body, true);
+
+        $project = (string) ($data['project'] ?? '');
+        $category = (string) ($data['category'] ?? '');
+        $name = (string) ($data['name'] ?? '');
+        $pointsEstimated = (int) ($data['pointsEstimated'] ?? 0);
+        $notes = (string) ($data['notes'] ?? '');
+
+        $this->model->setData(
+            $project,
+            $category,
+            $name,
+            $pointsEstimated,
+            $notes,
+        );
+    }
+}

@@ -65,6 +65,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', '/sprints/add', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\AddSprintController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\AddSprintView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/tasks', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
@@ -76,6 +84,14 @@ return [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\TasksController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\TasksView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', '/tasks/add', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\AddTaskController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\AddTaskView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],

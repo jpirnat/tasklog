@@ -128,7 +128,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         $stmt->bindValue(':notes', $task->notes);
         $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
         $stmt->bindValue(':date_completed', $task->dateCompleted?->format('Y-m-d'));
-        $stmt->bindValue(':date_rejected', $task->dateRejected->format('Y-m-d'));
+        $stmt->bindValue(':date_rejected', $task->dateRejected?->format('Y-m-d'));
         $stmt->execute();
 
         /** @noinspection PhpUnhandledExceptionInspection */
@@ -158,7 +158,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         $stmt->bindValue(':notes', $task->notes);
         $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
         $stmt->bindValue(':date_completed', $task->dateCompleted?->format('Y-m-d'));
-        $stmt->bindValue(':date_rejected', $task->dateRejected->format('Y-m-d'));
+        $stmt->bindValue(':date_rejected', $task->dateRejected?->format('Y-m-d'));
         $stmt->bindValue(':task_id', $task->id->value, PDO::PARAM_INT);
         $stmt->execute();
     }

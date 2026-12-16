@@ -100,7 +100,7 @@ footer {
 .tasklog-table th,
 .tasklog-table td {
     border: 1px solid black;
-    padding: 0.25rem;
+    padding: 0.5rem;
 }
 
 .tasklog-table__number {
