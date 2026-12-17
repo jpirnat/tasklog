@@ -85,6 +85,10 @@ return function(ContainerConfigurator $configurator) {
 
     // Interfaces
     $services->alias(
+        \Jp\Tasklog\Domain\DailyEntries\DailyEntryRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseDailyEntryRepository::class
+    );
+    $services->alias(
         \Jp\Tasklog\Domain\LoginTokens\LoginTokenRepositoryInterface::class,
         \Jp\Tasklog\Infrastructure\DatabaseLoginTokenRepository::class
     );
