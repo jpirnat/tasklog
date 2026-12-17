@@ -116,7 +116,6 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
         $stmt = $this->db->prepare(
             'UPDATE `sprint_tasks` SET
                 `sprint_id` = :sprint_id,
-                `task_id` = :task_id,
                 `points_estimated` = :points_estimated,
                 `points_earned` = :points_earned,
                 `is_extra` = :is_extra,

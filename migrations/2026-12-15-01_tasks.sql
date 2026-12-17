@@ -62,5 +62,6 @@ CREATE TABLE IF NOT EXISTS `sprint_tasks` (
         ON UPDATE CASCADE,
     FOREIGN KEY (`task_id`) REFERENCES `tasks` (`id`)
         ON DELETE RESTRICT
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
+    UNIQUE INDEX (`sprint_id`, `task_id`)
 ) ENGINE = InnoDB;

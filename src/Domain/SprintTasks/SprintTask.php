@@ -12,22 +12,22 @@ use function min;
 final class SprintTask
 {
     private(set) readonly SprintTaskId $id;
-    private(set) readonly SprintId $sprintId;
+    public SprintId $sprintId;
     private(set) readonly TaskId $taskId;
 
-    private(set) int $pointsEstimated {
+    public int $pointsEstimated {
         set(int $pointsEstimated) => max(0, min($pointsEstimated, 255));
     }
 
-    private(set) int $pointsEarned {
+    public int $pointsEarned {
         set(int $pointsEarned) => max(0, min($pointsEarned, 255));
     }
 
-    private(set) bool $isExtra;
-    private(set) ?DateTimeImmutable $dateCompleted;
+    public bool $isExtra;
+    public ?DateTimeImmutable $dateCompleted;
 
-    private(set) string $notesBefore;
-    private(set) string $notesAfter;
+    public string $notesBefore;
+    public string $notesAfter;
 
     public function __construct(
         SprintTaskId $id,
