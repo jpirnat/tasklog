@@ -38,7 +38,7 @@ export default {
 
                 <label class="edit-task__block--description">
                     <span>Description:</span>
-                    <textarea class="edit-task__input--description" name="description"
+                    <textarea class="edit-task__input--description" name="description" required
                         maxlength="255"
                         v-model.trim="task.description"
                         autocomplete="off"

@@ -13,3 +13,34 @@
 .daily__filter {
     padding: 0.25rem;
 }
+
+.edit-entry__block {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.edit-entry__block--description {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.edit-entry__label {
+    width: 5rem;
+}
+
+.edit-entry__input--date {
+    padding: 0.25rem;
+}
+
+.edit-entry__input {
+    width: 15rem;
+    padding: 0.25rem;
+}
+
+.edit-entry__input--description {
+    height: 4rem;
+    width: 20rem;
+    padding: 0.25rem;
+}

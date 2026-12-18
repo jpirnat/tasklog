@@ -20,14 +20,14 @@ export default {
             <div class="tasklog-dialog__content">
                 <label class="edit-sprint__block">
                     <span class="edit-sprint__label">Begin:</span>
-                    <input type="date" name="begin" class="edit-sprint__input--date"
+                    <input type="date" name="begin" class="edit-sprint__input--date" required
                         v-model="sprint.begin"
                     />
                 </label>
 
                 <label class="edit-sprint__block">
                     <span class="edit-sprint__label">End:</span>
-                    <input type="date" name="end" class="edit-sprint__input--date"
+                    <input type="date" name="end" class="edit-sprint__input--date" required
                         v-model="sprint.end"
                     />
                 </label>

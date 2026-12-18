@@ -10,6 +10,10 @@
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
     <div class="daily" v-if="isFirstLoadComplete">
+        <button type="button" class="tasklog-button" @click="showAddEntryModal">
+            Add Entry
+        </button>
+
         <div class="daily__filters">
             <label>
                 <input type="search" class="daily__filter" name="filterProject"
@@ -57,22 +61,46 @@
             </thead>
             <tbody>
                 <tr v-for="e in filteredEntries" :key="e.id">
-                    <td class="tasklog-table__editable">
+                    <td class="tasklog-table__editable" @click="showEditDateModal(e)">
                         {{ e.dateText }}
                     </td>
-                    <td class="tasklog-table__editable">
+                    <td class="tasklog-table__editable" @click="showEditProjectModal(e)">
                         {{ e.project }}
                     </td>
-                    <td class="tasklog-table__editable">
+                    <td class="tasklog-table__editable" @click="showEditCategoryModal(e)">
                         {{ e.category }}
                     </td>
-                    <td class="tasklog-table__editable">
+                    <td class="tasklog-table__editable" @click="showEditDescriptionModal(e)">
                         {{ e.description }}
                     </td>
                 </tr>
             </tbody>
         </table>
+
+        <button type="button" class="tasklog-button" @click="showAddEntryModal">
+            Add Entry
+        </button>
     </div>
+
+    <add-entry-modal
+        ref="addEntryModal"
+    ></add-entry-modal>
+
+    <edit-date-modal
+        ref="editDateModal"
+    ></edit-date-modal>
+
+    <edit-project-modal
+        ref="editProjectModal"
+    ></edit-project-modal>
+
+    <edit-category-modal
+        ref="editCategoryModal"
+    ></edit-category-modal>
+
+    <edit-description-modal
+        ref="editDescriptionModal"
+    ></edit-description-modal>
 </main>
 {% endverbatim %}
 {% endblock %}

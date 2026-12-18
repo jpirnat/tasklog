@@ -1,6 +1,19 @@
 const { createApp } = Vue;
 
+import AddEntryModal from './components/daily/add-entry-modal.js';
+import EditDateModal from './components/daily/edit-date-modal.js';
+import EditProjectModal from './components/daily/edit-project-modal.js';
+import EditCategoryModal from './components/daily/edit-category-modal.js';
+import EditDescriptionModal from './components/daily/edit-description-modal.js';
+
 const app = createApp({
+    components: {
+        AddEntryModal,
+        EditDateModal,
+        EditProjectModal,
+        EditCategoryModal,
+        EditDescriptionModal,
+    },
     data() {
         return {
             isFirstLoadComplete: false,
@@ -62,6 +75,10 @@ const app = createApp({
         this.entries = data.entries;
     },
     methods: {
+        showAddEntryModal() {
+            this.$refs.addEntryModal.showModal();
+        },
+
         sortBy(column, defaultDirection, sortValueCallback) {
             if (this.sortColumn !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
@@ -82,6 +99,34 @@ const app = createApp({
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
+            });
+        },
+
+        showEditDateModal(entry) {
+            this.$refs.editDateModal.showModal({
+                id: entry.id,
+                date: entry.dateValue,
+            });
+        },
+
+        showEditProjectModal(entry) {
+            this.$refs.editProjectModal.showModal({
+                id: entry.id,
+                project: entry.project,
+            });
+        },
+
+        showEditCategoryModal(entry) {
+            this.$refs.editCategoryModal.showModal({
+                id: entry.id,
+                category: entry.category,
+            });
+        },
+
+        showEditDescriptionModal(entry) {
+            this.$refs.editDescriptionModal.showModal({
+                id: entry.id,
+                description: entry.description,
             });
         },
     },
