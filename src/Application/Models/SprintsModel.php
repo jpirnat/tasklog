@@ -5,6 +5,7 @@ namespace Jp\Tasklog\Application\Models;
 
 use DateTimeImmutable;
 use Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface;
+use Jp\Tasklog\Domain\SprintVelocities\SprintVelocityRepositoryInterface;
 
 final class SprintsModel
 {
@@ -14,6 +15,7 @@ final class SprintsModel
 
     public function __construct(
         private readonly SprintRepositoryInterface $sprintRepository,
+        private readonly SprintVelocityRepositoryInterface $velocityRepository,
     ) {}
 
     /**
@@ -26,17 +28,20 @@ final class SprintsModel
         $this->defaultEnd = '';
 
         $sprints = $this->sprintRepository->getAll();
+        $velocities = $this->velocityRepository->getAll();
         $defaultBegin = new DateTimeImmutable('today');
 
         foreach ($sprints as $sprint) {
+            $velocity = $velocities[$sprint->id->value];
+
             $this->sprints[] = [
                 'id' => $sprint->id->value,
                 'beginValue' => $sprint->begin->format('Y-m-d'),
                 'beginText' => $sprint->begin->format('F j, Y'),
                 'endValue' => $sprint->end->format('Y-m-d'),
                 'endText' => $sprint->end->format('F j, Y'),
-                'pointsEstimated' => 0,
-                'pointsEarned' => 0,
+                'pointsEstimated' => $velocity->pointsEstimated,
+                'pointsEarned' => $velocity->pointsEarned,
                 'notesBeforeMd' => $sprint->notesBeforeMd,
                 'notesAfterMd' => $sprint->notesAfterMd,
             ];

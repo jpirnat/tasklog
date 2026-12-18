@@ -105,6 +105,10 @@ return function(ContainerConfigurator $configurator) {
         \Jp\Tasklog\Infrastructure\DatabaseSprintTaskRepository::class
     );
     $services->alias(
+        \Jp\Tasklog\Domain\SprintVelocities\SprintVelocityRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseSprintVelocityRepository::class
+    );
+    $services->alias(
         \Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface::class,
         \Jp\Tasklog\Infrastructure\DatabaseTaskRepository::class
     );
