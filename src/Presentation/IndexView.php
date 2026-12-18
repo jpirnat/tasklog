@@ -13,11 +13,11 @@ final readonly class IndexView
     ) {}
 
     /**
-     * Show the home page.
+     * Show the daily page.
      */
-    public function home(): ResponseInterface
+    public function daily(): ResponseInterface
     {
-        $content = $this->renderer->render('html/home.twig');
+        $content = $this->renderer->render('html/daily.twig');
 
         return new HtmlResponse($content);
     }
@@ -28,6 +28,16 @@ final readonly class IndexView
     public function error(): ResponseInterface
     {
         $content = $this->renderer->render('html/error.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
+     * Show the home page.
+     */
+    public function home(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/home.twig');
 
         return new HtmlResponse($content);
     }

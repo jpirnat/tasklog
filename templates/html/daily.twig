@@ -1,0 +1,64 @@
+{% extends "html/base-logged-in.twig" %}
+
+{% block styles %}
+    <link rel="stylesheet" href="/css/daily.css">
+{% endblock %}
+
+{% block main %}
+{% verbatim %}
+<main id="app" class="main--padded" v-cloak>
+    <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
+
+    <div class="daily" v-if="isFirstLoadComplete">
+        <table class="tasklog-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('dateValue', 'desc', e => e.dateValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'dateValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'dateValue' && sortDirection === 'desc',
+                        }"
+                    >Date</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('project', 'asc', e => e.project)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'project' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'project' && sortDirection === 'desc',
+                        }"
+                    >Project</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('category', 'asc', e => e.category)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
+                        }"
+                    >Category</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="e in entries" :key="e.id">
+                    <td class="tasklog-table__editable">
+                        {{ e.dateText }}
+                    </td>
+                    <td class="tasklog-table__editable">
+                        {{ e.project }}
+                    </td>
+                    <td class="tasklog-table__editable">
+                        {{ e.category }}
+                    </td>
+                    <td class="tasklog-table__editable">
+                        {{ e.description }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+{% endverbatim %}
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="/js/daily.js"></script>
+{% endblock %}
