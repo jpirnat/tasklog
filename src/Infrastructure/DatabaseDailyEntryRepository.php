@@ -131,6 +131,7 @@ final readonly class DatabaseDailyEntryRepository implements DailyEntryRepositor
     {
         $stmt = $this->db->prepare(
             'UPDATE `daily_entries` SET
+                `date` = :date,
                 `sprint_id` = :sprint_id,
                 `task_id` = :task_id,
                 `project` = :project,
@@ -138,6 +139,7 @@ final readonly class DatabaseDailyEntryRepository implements DailyEntryRepositor
                 `description` = :description
             WHERE `id` = :entry_id'
         );
+        $stmt->bindValue(':date', $entry->date->format('Y-m-d'));
         $stmt->bindValue(':sprint_id', $entry->sprintId?->value, PDO::PARAM_INT);
         $stmt->bindValue(':task_id', $entry->taskId?->value, PDO::PARAM_INT);
         $stmt->bindValue(':project', $entry->project);

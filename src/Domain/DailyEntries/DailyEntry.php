@@ -12,7 +12,7 @@ use function mb_trim;
 final class DailyEntry
 {
     private(set) readonly DailyEntryId $id;
-    private(set) readonly DateTimeImmutable $date;
+    public DateTimeImmutable $date;
     public ?SprintId $sprintId;
     public ?TaskId $taskId;
 

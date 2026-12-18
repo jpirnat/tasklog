@@ -34,6 +34,46 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', '/daily/add', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\AddDailyEntryController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\AddDailyEntryView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/daily/$id/edit-category", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditDailyEntryCategoryController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditDailyEntryCategoryView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/daily/$id/edit-date", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditDailyEntryDateController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditDailyEntryDateView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/daily/$id/edit-description", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditDailyEntryDescriptionController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditDailyEntryDescriptionView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/daily/$id/edit-project", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditDailyEntryProjectController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditDailyEntryProjectView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/error', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
