@@ -1,0 +1,15 @@
+.daily {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.daily__filters {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.daily__filter {
+    padding: 0.25rem;
+}

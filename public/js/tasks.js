@@ -22,9 +22,43 @@ const app = createApp({
 
             tasks: [],
 
+            filterProject: '',
+            filterCategory: '',
+            filterDescription: '',
             sortColumn: 'dateAddedValue',
             sortDirection: 'desc',
         };
+    },
+    computed: {
+        filteredTasks() {
+            let filteredTasks = this.tasks;
+
+            const filterProject = this.filterProject.toLowerCase();
+            if (filterProject) {
+                filteredTasks = filteredTasks.filter(t => {
+                    const project = t.project.toLowerCase();
+                    return project.includes(filterProject);
+                });
+            }
+
+            const filterCategory = this.filterCategory.toLowerCase();
+            if (filterCategory) {
+                filteredTasks = filteredTasks.filter(t => {
+                    const category = t.category.toLowerCase();
+                    return category.includes(filterCategory);
+                });
+            }
+
+            const filterDescription = this.filterDescription.toLowerCase();
+            if (filterDescription) {
+                filteredTasks = filteredTasks.filter(t => {
+                    const description = t.description.toLowerCase();
+                    return description.includes(filterDescription);
+                });
+            }
+
+            return filteredTasks;
+        }
     },
     async created() {
         const response = await fetch('/data/tasks', {

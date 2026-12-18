@@ -5,6 +5,15 @@
     gap: 1rem;
 }
 
+.tasks__filters {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.tasks__filter {
+    padding: 0.25rem;
+}
+
 .edit-task__block {
     display: flex;
     align-items: center;

@@ -10,6 +10,24 @@
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
     <div class="daily" v-if="isFirstLoadComplete">
+        <div class="daily__filters">
+            <label>
+                <input type="search" class="daily__filter" name="filterProject"
+                    v-model="filterProject" placeholder="Filter by Project"
+                />
+            </label>
+            <label>
+                <input type="search" class="daily__filter" name="filterCategory"
+                    v-model="filterCategory" placeholder="Filter by Category"
+                />
+            </label>
+            <label>
+                <input type="search" class="daily__filter" name="filterDescription"
+                    v-model="filterDescription" placeholder="Filter by Description"
+                />
+            </label>
+        </div>
+
         <table class="tasklog-table">
             <thead>
                 <tr>
@@ -38,7 +56,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="e in entries" :key="e.id">
+                <tr v-for="e in filteredEntries" :key="e.id">
                     <td class="tasklog-table__editable">
                         {{ e.dateText }}
                     </td>

@@ -7,9 +7,43 @@ const app = createApp({
 
             entries: [],
 
+            filterProject: '',
+            filterCategory: '',
+            filterDescription: '',
             sortColumn: 'dateValue',
             sortDirection: 'desc',
         };
+    },
+    computed: {
+        filteredEntries() {
+            let filteredEntries = this.entries;
+
+            const filterProject = this.filterProject.toLowerCase();
+            if (filterProject) {
+                filteredEntries = filteredEntries.filter(e => {
+                    const project = e.project.toLowerCase();
+                    return project.includes(filterProject);
+                });
+            }
+
+            const filterCategory = this.filterCategory.toLowerCase();
+            if (filterCategory) {
+                filteredEntries = filteredEntries.filter(e => {
+                    const category = e.category.toLowerCase();
+                    return category.includes(filterCategory);
+                });
+            }
+
+            const filterDescription = this.filterDescription.toLowerCase();
+            if (filterDescription) {
+                filteredEntries = filteredEntries.filter(e => {
+                    const description = e.description.toLowerCase();
+                    return description.includes(filterDescription);
+                });
+            }
+
+            return filteredEntries;
+        }
     },
     async created() {
         const response = await fetch('/data/daily', {
