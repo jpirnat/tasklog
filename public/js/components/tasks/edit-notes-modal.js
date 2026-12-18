@@ -4,7 +4,7 @@ export default {
         return {
             task: {
                 id: 0,
-                notes: '',
+                notesMd: '',
             },
         };
     },
@@ -14,8 +14,8 @@ export default {
             <div class="tasklog-dialog__content">
                 <label class="edit-task__block--notes">
                     <span>Notes:</span>
-                    <textarea class="edit-task__input--notes" name="notes"
-                        v-model.trim="task.notes"
+                    <textarea class="edit-task__input--notes" name="notesMd"
+                        v-model.trim="task.notesMd"
                     ></textarea>
                 </label>
             </div>
@@ -33,21 +33,21 @@ export default {
         showModal(task) {
             this.task = {
                 id: task.id,
-                notes: task.notes,
+                notesMd: task.notesMd,
             };
 
             this.$el.showModal();
         },
 
         async save() {
-            const response = await fetch(`/tasks/${this.task.id}/edit-notes`, {
+            const response = await fetch(`/tasks/${this.task.id}/edit-notes-md`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    notes: this.task.notes,
+                    notesMd: this.task.notesMd,
                 }),
             })
             .then(response => response.json());

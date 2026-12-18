@@ -30,8 +30,8 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
             $result['date_completed'] !== null
                 ? new DateTimeImmutable($result['date_completed'])
                 : null,
-            $result['notes_before'],
-            $result['notes_after'],
+            $result['notes_before_md'],
+            $result['notes_after_md'],
         );
     }
 
@@ -82,8 +82,8 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
                 `points_earned`,
                 `is_extra`,
                 `date_completed`,
-                `notes_before`,
-                `notes_after`
+                `notes_before_md`,
+                `notes_after_md`
             ) VALUES (
                 :sprint_id,
                 :task_id,
@@ -91,8 +91,8 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
                 :points_earned,
                 :is_extra,
                 :date_completed,
-                :notes_before,
-                :notes_after
+                :notes_before_md,
+                :notes_after_md
             )'
         );
         $stmt->bindValue(':sprint_id', $sprintTask->sprintId->value, PDO::PARAM_INT);
@@ -101,8 +101,8 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
         $stmt->bindValue(':points_earned', $sprintTask->pointsEarned, PDO::PARAM_INT);
         $stmt->bindValue(':is_extra', $sprintTask->isExtra, PDO::PARAM_BOOL);
         $stmt->bindValue(':date_completed', $sprintTask->dateCompleted?->format('Y-m-d'));
-        $stmt->bindValue(':notes_before', $sprintTask->notesBefore);
-        $stmt->bindValue(':notes_after', $sprintTask->notesAfter);
+        $stmt->bindValue(':notes_before_md', $sprintTask->notesBeforeMd);
+        $stmt->bindValue(':notes_after_md', $sprintTask->notesAfterMd);
         $stmt->execute();
 
         /** @noinspection PhpUnhandledExceptionInspection */
@@ -120,8 +120,8 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
                 `points_earned` = :points_earned,
                 `is_extra` = :is_extra,
                 `date_completed` = :date_completed,
-                `notes_before` = :notes_before,
-                `notes_after` = :notes_after
+                `notes_before_md` = :notes_before_md,
+                `notes_after_md` = :notes_after_md
             WHERE `id` = :sprint_task_id'
         );
         $stmt->bindValue(':sprint_id', $sprintTask->sprintId->value, PDO::PARAM_INT);
@@ -130,8 +130,8 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
         $stmt->bindValue(':points_earned', $sprintTask->pointsEarned, PDO::PARAM_INT);
         $stmt->bindValue(':is_extra', $sprintTask->isExtra, PDO::PARAM_BOOL);
         $stmt->bindValue(':date_completed', $sprintTask->dateCompleted?->format('Y-m-d'));
-        $stmt->bindValue(':notes_before', $sprintTask->notesBefore);
-        $stmt->bindValue(':notes_after', $sprintTask->notesAfter);
+        $stmt->bindValue(':notes_before_md', $sprintTask->notesBeforeMd);
+        $stmt->bindValue(':notes_after_md', $sprintTask->notesAfterMd);
         $stmt->bindValue(':sprint_task_id', $sprintTask->id->value, PDO::PARAM_INT);
         $stmt->execute();
     }

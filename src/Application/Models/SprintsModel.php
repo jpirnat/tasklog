@@ -37,8 +37,8 @@ final class SprintsModel
                 'endText' => $sprint->end->format('F j, Y'),
                 'pointsEstimated' => 0,
                 'pointsEarned' => 0,
-                'notesBefore' => $sprint->notesBefore,
-                'notesAfter' => $sprint->notesAfter,
+                'notesBeforeMd' => $sprint->notesBeforeMd,
+                'notesAfterMd' => $sprint->notesAfterMd,
             ];
 
             if ($defaultBegin < $sprint->end->modify('+1 day')) {

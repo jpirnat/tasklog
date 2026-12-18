@@ -19,7 +19,7 @@ final class EditTaskNotesModel
     /**
      * Edit a task's notes.
      */
-    public function setData(int $taskId, string $notes): void
+    public function setData(int $taskId, string $notesMd): void
     {
         $this->message = '';
         $this->redirect = '';
@@ -36,7 +36,7 @@ final class EditTaskNotesModel
             return;
         }
 
-        $task->notes = $notes;
+        $task->notesMd = $notesMd;
         $this->taskRepository->save($task);
 
         $this->redirect = '/tasks';

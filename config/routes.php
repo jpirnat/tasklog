@@ -96,7 +96,7 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
-    ['POST', "/sprints/$id/edit-notes-after", [
+    ['POST', "/sprints/$id/edit-notes-after-md", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesAfterController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesAfterView::class,
@@ -104,7 +104,7 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
-    ['POST', "/sprints/$id/edit-notes-before", [
+    ['POST', "/sprints/$id/edit-notes-before-md", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintNotesBeforeController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\EditSprintNotesBeforeView::class,
@@ -151,7 +151,7 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
-    ['POST', "/tasks/$id/edit-notes", [
+    ['POST', "/tasks/$id/edit-notes-md", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskNotesController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\EditTaskNotesView::class,

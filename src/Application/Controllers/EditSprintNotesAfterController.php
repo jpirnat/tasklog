@@ -21,11 +21,11 @@ final readonly class EditSprintNotesAfterController
         $data = json_decode($body, true);
 
         $sprintId = (int) ($request->getAttribute('id') ?? 0);
-        $notesAfter = (string) ($data['notesAfter'] ?? '');
+        $notesAfterMd = (string) ($data['notesAfterMd'] ?? '');
 
         $this->model->setData(
             $sprintId,
-            $notesAfter,
+            $notesAfterMd,
         );
     }
 }

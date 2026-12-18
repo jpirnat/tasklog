@@ -95,9 +95,9 @@
                     <td class="tasklog-table__number tasklog-table__editable" @click="showEditPointsEstimatedModal(t)">
                         {{ t.pointsEstimated }}
                     </td>
-                    <td class="tasklog-table__editable" @click="showEditNotesModal(t)">
-                        {{ t.notes }}
-                    </td>
+                    <td class="tasklog-table__editable" @click="showEditNotesModal(t)"
+                        v-html="notesHtml(t)"
+                    ></td>
                     <td>{{ t.dateAddedText }}</td>
                     <td>{{ t.dateCompletedText }}</td>
                     <td>{{ t.dateRejectedText }}</td>
@@ -134,5 +134,8 @@
 {% endblock %}
 
 {% block scripts %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+
     <script type="module" src="/js/tasks.js"></script>
 {% endblock %}

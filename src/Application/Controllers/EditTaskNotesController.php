@@ -21,11 +21,11 @@ final readonly class EditTaskNotesController
         $data = json_decode($body, true);
 
         $taskId = (int) ($request->getAttribute('id') ?? 0);
-        $notes = (string) ($data['notes'] ?? '');
+        $notesMd = (string) ($data['notesMd'] ?? '');
 
         $this->model->setData(
             $taskId,
-            $notes,
+            $notesMd,
         );
     }
 }

@@ -19,7 +19,7 @@ final class EditSprintNotesBeforeModel
     /**
      * Edit a sprint's (before) notes.
      */
-    public function setData(int $sprintId, string $notesBefore): void
+    public function setData(int $sprintId, string $notesBeforeMd): void
     {
         $this->message = '';
         $this->redirect = '';
@@ -36,7 +36,7 @@ final class EditSprintNotesBeforeModel
             return;
         }
 
-        $sprint->notesBefore = $notesBefore;
+        $sprint->notesBeforeMd = $notesBeforeMd;
         $this->sprintRepository->save($sprint);
 
         $this->redirect = '/sprints';

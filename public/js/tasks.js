@@ -135,8 +135,17 @@ const app = createApp({
         showEditNotesModal(task) {
             this.$refs.editNotesModal.showModal({
                 id: task.id,
-                notes: task.notes,
+                notesMd: task.notesMd,
             });
+        },
+
+        mdToHtml(markdown) {
+            const parsed = marked.parse(markdown);
+            return DOMPurify.sanitize(parsed);
+        },
+
+        notesHtml(task) {
+            return this.mdToHtml(task.notesMd);
         },
     },
 });

@@ -4,7 +4,7 @@ export default {
         return {
             sprint: {
                 id: 0,
-                notesAfter: '',
+                notesAfterMd: '',
             },
         };
     },
@@ -14,8 +14,8 @@ export default {
             <div class="tasklog-dialog__content">
                 <label class="edit-sprint__block--notes">
                     <span>Notes (After):</span>
-                    <textarea class="edit-sprint__input--notes" name="notesAfter"
-                        v-model.trim="sprint.notesAfter"
+                    <textarea class="edit-sprint__input--notes" name="notesAfterMd"
+                        v-model.trim="sprint.notesAfterMd"
                     ></textarea>
                 </label>
             </div>
@@ -33,7 +33,7 @@ export default {
         showModal(sprint) {
             this.sprint = {
                 id: sprint.id,
-                notesAfter: sprint.notesAfter,
+                notesAfterMd: sprint.notesAfterMd,
             };
 
             this.$el.showModal();
@@ -41,14 +41,14 @@ export default {
 
         async save() {
             this.loading = true;
-            const response = await fetch(`/sprints/${this.sprint.id}/edit-notes-after`, {
+            const response = await fetch(`/sprints/${this.sprint.id}/edit-notes-after-md`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    notesAfter: this.sprint.notesAfter,
+                    notesAfterMd: this.sprint.notesAfterMd,
                 }),
             })
             .then(response => response.json());

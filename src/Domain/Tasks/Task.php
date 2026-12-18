@@ -29,7 +29,7 @@ final class Task
         set(int $pointsEstimated) => max(0, min($pointsEstimated, 255));
     }
 
-    public string $notes;
+    public string $notesMd;
     private(set) readonly DateTimeImmutable $dateAdded;
     private(set) ?DateTimeImmutable $dateCompleted;
     private(set) ?DateTimeImmutable $dateRejected;
@@ -40,7 +40,7 @@ final class Task
         string $category,
         string $description,
         int $pointsEstimated,
-        string $notes,
+        string $notesMd,
         DateTimeImmutable $dateAdded,
         ?DateTimeImmutable $dateCompleted,
         ?DateTimeImmutable $dateRejected,
@@ -50,7 +50,7 @@ final class Task
         $this->category = $category;
         $this->description = $description;
         $this->pointsEstimated = $pointsEstimated;
-        $this->notes = $notes;
+        $this->notesMd = $notesMd;
         $this->dateAdded = $dateAdded;
         $this->dateCompleted = $dateCompleted;
         $this->dateRejected = $dateRejected;

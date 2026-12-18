@@ -24,7 +24,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
             $result['category'],
             $result['description'],
             $result['points_estimated'],
-            $result['notes'],
+            $result['notes_md'],
             new DateTimeImmutable($result['date_added']),
             $result['date_completed'] !== null
                 ? new DateTimeImmutable($result['date_completed'])
@@ -106,7 +106,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                 `category`,
                 `description`,
                 `points_estimated`,
-                `notes`,
+                `notes_md`,
                 `date_added`,
                 `date_completed`,
                 `date_rejected`
@@ -115,7 +115,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                 :category,
                 :description,
                 :points_estimated,
-                :notes,
+                :notes_md,
                 :date_added,
                 :date_completed,
                 :date_rejected
@@ -125,7 +125,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         $stmt->bindValue(':category', $task->category);
         $stmt->bindValue(':description', $task->description);
         $stmt->bindValue(':points_estimated', $task->pointsEstimated, PDO::PARAM_INT);
-        $stmt->bindValue(':notes', $task->notes);
+        $stmt->bindValue(':notes_md', $task->notesMd);
         $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
         $stmt->bindValue(':date_completed', $task->dateCompleted?->format('Y-m-d'));
         $stmt->bindValue(':date_rejected', $task->dateRejected?->format('Y-m-d'));
@@ -145,7 +145,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                 `category` = :category,
                 `description` = :description,
                 `points_estimated` = :points_estimated,
-                `notes` = :notes,
+                `notes_md` = :notes_md,
                 `date_added` = :date_added,
                 `date_completed` = :date_completed,
                 `date_rejected` = :date_rejected
@@ -155,7 +155,7 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         $stmt->bindValue(':category', $task->category);
         $stmt->bindValue(':description', $task->description);
         $stmt->bindValue(':points_estimated', $task->pointsEstimated, PDO::PARAM_INT);
-        $stmt->bindValue(':notes', $task->notes);
+        $stmt->bindValue(':notes_md', $task->notesMd);
         $stmt->bindValue(':date_added', $task->dateAdded->format('Y-m-d'));
         $stmt->bindValue(':date_completed', $task->dateCompleted?->format('Y-m-d'));
         $stmt->bindValue(':date_rejected', $task->dateRejected?->format('Y-m-d'));

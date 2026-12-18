@@ -84,15 +84,28 @@ const app = createApp({
         showEditNotesBeforeModal(sprint) {
             this.$refs.editNotesBeforeModal.showModal({
                 id: sprint.id,
-                notesBefore: sprint.notesBefore,
+                notesBeforeMd: sprint.notesBeforeMd,
             });
+        },
+
+        mdToHtml(markdown) {
+            const parsed = marked.parse(markdown);
+            return DOMPurify.sanitize(parsed);
+        },
+
+        notesBeforeHtml(sprint) {
+            return this.mdToHtml(sprint.notesBeforeMd);
         },
 
         showEditNotesAfterModal(sprint) {
             this.$refs.editNotesAfterModal.showModal({
                 id: sprint.id,
-                notesAfter: sprint.notesAfter,
+                notesAfterMd: sprint.notesAfterMd,
             });
+        },
+
+        notesAfterHtml(sprint) {
+            return this.mdToHtml(sprint.notesAfterMd);
         },
     },
 });

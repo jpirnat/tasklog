@@ -26,8 +26,8 @@ final class SprintTask
     public bool $isExtra;
     public ?DateTimeImmutable $dateCompleted;
 
-    public string $notesBefore;
-    public string $notesAfter;
+    public string $notesBeforeMd;
+    public string $notesAfterMd;
 
     public function __construct(
         SprintTaskId $id,
@@ -37,8 +37,8 @@ final class SprintTask
         int $pointsEarned,
         bool $isExtra,
         ?DateTimeImmutable $dateCompleted,
-        string $notesBefore,
-        string $notesAfter,
+        string $notesBeforeMd,
+        string $notesAfterMd,
     ) {
         $this->id = $id;
         $this->sprintId = $sprintId;
@@ -47,7 +47,7 @@ final class SprintTask
         $this->pointsEarned = $pointsEarned;
         $this->isExtra = $isExtra;
         $this->dateCompleted = $dateCompleted;
-        $this->notesBefore = $notesBefore;
-        $this->notesAfter = $notesAfter;
+        $this->notesBeforeMd = $notesBeforeMd;
+        $this->notesAfterMd = $notesAfterMd;
     }
 }

@@ -78,12 +78,12 @@
                     <td class="tasklog-table__number">
                         {{ s.pointsEarned }}
                     </td>
-                    <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(s)">
-                        {{ s.notesBefore }}
-                    </td>
-                    <td class="tasklog-table__editable" @click="showEditNotesAfterModal(s)">
-                        {{ s.notesAfter }}
-                    </td>
+                    <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(s)"
+                        v-html="notesBeforeHtml(s)"
+                    ></td>
+                    <td class="tasklog-table__editable" @click="showEditNotesAfterModal(s)"
+                        v-html="notesAfterHtml(s)"
+                    ></td>
                 </tr>
             </tbody>
         </table>
@@ -109,5 +109,8 @@
 {% endblock %}
 
 {% block scripts %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+
     <script type="module" src="/js/sprints.js"></script>
 {% endblock %}

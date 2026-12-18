@@ -28,7 +28,7 @@ final class TasksModel
                 'category' => $task->category,
                 'description' => $task->description,
                 'pointsEstimated' => $task->pointsEstimated,
-                'notes' => $task->notes,
+                'notesMd' => $task->notesMd,
                 'dateAddedValue' => $task->dateAdded->format('Y-m-d'),
                 'dateAddedText' => $task->dateAdded->format('F j, Y'),
                 'dateCompletedValue' => $task->dateCompleted?->format('Y-m-d') ?? '',

@@ -22,8 +22,8 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
             new SprintId($result['id']),
             new DateTimeImmutable($result['begin']),
             new DateTimeImmutable($result['end']),
-            $result['notes_before'],
-            $result['notes_after'],
+            $result['notes_before_md'],
+            $result['notes_after_md'],
         );
     }
 
@@ -94,19 +94,19 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
             'INSERT INTO `sprints` (
                 `begin`,
                 `end`,
-                `notes_before`,
-                `notes_after`
+                `notes_before_md`,
+                `notes_after_md`
             ) VALUES (
                 :begin,
                 :end,
-                :notes_before,
-                :notes_after
+                :notes_before_md,
+                :notes_after_md
             )'
         );
         $stmt->bindValue(':begin', $sprint->begin->format('Y-m-d'));
         $stmt->bindValue(':end', $sprint->end->format('Y-m-d'));
-        $stmt->bindValue(':notes_before', $sprint->notesBefore);
-        $stmt->bindValue(':notes_after', $sprint->notesAfter);
+        $stmt->bindValue(':notes_before_md', $sprint->notesBeforeMd);
+        $stmt->bindValue(':notes_after_md', $sprint->notesAfterMd);
         $stmt->execute();
 
         /** @noinspection PhpUnhandledExceptionInspection */
@@ -121,14 +121,14 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
             'UPDATE `sprints` SET
                 `begin` = :begin,
                 `end` = :end,
-                `notes_before` = :notes_before,
-                `notes_after` = :notes_after
+                `notes_before_md` = :notes_before_md,
+                `notes_after_md` = :notes_after_md
             WHERE `id` = :sprint_id'
         );
         $stmt->bindValue(':begin', $sprint->begin->format('Y-m-d'));
         $stmt->bindValue(':end', $sprint->end->format('Y-m-d'));
-        $stmt->bindValue(':notes_before', $sprint->notesBefore);
-        $stmt->bindValue(':notes_after', $sprint->notesAfter);
+        $stmt->bindValue(':notes_before_md', $sprint->notesBeforeMd);
+        $stmt->bindValue(':notes_after_md', $sprint->notesAfterMd);
         $stmt->bindValue(':sprint_id', $sprint->id->value, PDO::PARAM_INT);
         $stmt->execute();
     }

@@ -10,20 +10,20 @@ final class Sprint
     private(set) readonly SprintId $id;
     public DateTimeImmutable $begin;
     public DateTimeImmutable $end;
-    public string $notesBefore;
-    public string $notesAfter;
+    public string $notesBeforeMd;
+    public string $notesAfterMd;
 
     public function __construct(
         SprintId $id,
         DateTimeImmutable $begin,
         DateTimeImmutable $end,
-        string $notesBefore,
-        string $notesAfter,
+        string $notesBeforeMd,
+        string $notesAfterMd,
     ) {
         $this->id = $id;
         $this->begin = $begin;
         $this->end = $end;
-        $this->notesBefore = $notesBefore;
-        $this->notesAfter = $notesAfter;
+        $this->notesBeforeMd = $notesBeforeMd;
+        $this->notesAfterMd = $notesAfterMd;
     }
 }
