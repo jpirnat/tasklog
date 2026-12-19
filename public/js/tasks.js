@@ -7,6 +7,9 @@ import EditDescriptionModal from './components/tasks/edit-description-modal.js';
 import EditPointsEstimatedModal from './components/tasks/edit-points-estimated-modal.js';
 import EditNotesModal from './components/tasks/edit-notes-modal.js';
 
+const { vTooltip } = FloatingVue;
+FloatingVue.options.themes.tooltip.delay.show = 0;
+
 const app = createApp({
     components: {
         AddTaskModal,
@@ -15,6 +18,9 @@ const app = createApp({
         EditDescriptionModal,
         EditPointsEstimatedModal,
         EditNotesModal,
+    },
+    directives: {
+        tooltip: vTooltip,
     },
     data() {
         return {

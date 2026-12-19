@@ -3,6 +3,7 @@
 {% block styles %}
     <link rel="stylesheet" href="/css/tasks.css">
     <link rel="stylesheet" href="/css/edit-task.css">
+    <link rel="stylesheet" href="/css/floating-vue.css">
 {% endblock %}
 
 {% block main %}
@@ -67,20 +68,20 @@
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateAddedValue' && sortDirection === 'desc',
                         }"
                     >Date Added</th>
-                    <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('dateCompletedValue', 'desc', t => t.dateCompletedValue)"
+                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
+                        @click="sortBy('dateCompletedValue', 'asc', t => t.dateCompletedValue)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'dateCompletedValue' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateCompletedValue' && sortDirection === 'desc',
                         }"
-                    >Date Completed</th>
-                    <th scope="col" class="tasklog-table__header--sortable"
+                    >Done</th>
+                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
                         @click="sortBy('dateRejectedValue', 'desc', t => t.dateRejectedValue)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'dateRejectedValue' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateRejectedValue' && sortDirection === 'desc',
                         }"
-                    >Date Rejected</th>
+                    >Rejected</th>
                 </tr>
             </thead>
             <tbody>
@@ -101,8 +102,12 @@
                         v-html="notesHtml(t)"
                     ></td>
                     <td>{{ t.dateAddedText }}</td>
-                    <td>{{ t.dateCompletedText }}</td>
-                    <td>{{ t.dateRejectedText }}</td>
+                    <td class="tasklog-table__center" v-tooltip="t.dateCompletedText">
+                        <template v-if="t.dateCompletedValue">✓</template>
+                    </td>
+                    <td class="tasklog-table__center" v-tooltip="t.dateRejectedText">
+                        <template v-if="t.dateRejectedValue">✓</template>
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -143,6 +148,11 @@
     <!-- Markdown rendering -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+
+    <!-- Tooltips via Floating Vue -->
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/core@1.8.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.8.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/floating-vue@5.4.0/dist/floating-vue.umd.min.js"></script>
 
     <script type="module" src="/js/tasks.js"></script>
 {% endblock %}
