@@ -1,0 +1,40 @@
+.edit-sprint-task__block {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.edit-sprint-task__block--description,
+.edit-sprint-task__block--notes {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.edit-sprint-task__label {
+    width: 5rem;
+}
+
+.edit-sprint-task__input {
+    width: 15rem;
+    padding: 0.25rem;
+}
+
+.edit-sprint-task__points {
+    width: 15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.edit-sprint-task__input--points {
+    width: 4rem;
+    padding: 0.25rem;
+}
+
+.edit-sprint-task__input--description,
+.edit-sprint-task__input--notes {
+    height: 4rem;
+    width: 20rem;
+    padding: 0.25rem;
+}

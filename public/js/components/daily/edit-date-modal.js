@@ -49,7 +49,6 @@ export default {
                 return;
             }
 
-            this.loading = true;
             const response = await fetch(`/daily/${this.entry.id}/edit-date`, {
                 method: 'POST',
                 credentials: 'same-origin',

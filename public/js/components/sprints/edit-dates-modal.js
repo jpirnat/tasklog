@@ -58,7 +58,6 @@ export default {
                 return;
             }
 
-            this.loading = true;
             const response = await fetch(`/sprints/${this.sprint.id}/edit-dates`, {
                 method: 'POST',
                 credentials: 'same-origin',

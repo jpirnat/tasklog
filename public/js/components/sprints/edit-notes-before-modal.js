@@ -20,7 +20,7 @@ export default {
                 </label>
             </div>
             <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                <button type="button" class="tasklog-button" @click="save">
                     Save
                 </button>
                 <button type="button" class="tasklog-button" @click="cancel">
@@ -40,7 +40,6 @@ export default {
         },
 
         async save() {
-            this.loading = true;
             const response = await fetch(`/sprints/${this.sprint.id}/edit-notes-before-md`, {
                 method: 'POST',
                 credentials: 'same-origin',

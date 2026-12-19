@@ -3,13 +3,13 @@ const { createApp } = Vue;
 import EditDatesModal from './components/sprints/edit-dates-modal.js';
 import EditSprintNotesBeforeModal from './components/sprints/edit-notes-before-modal.js';
 import EditSprintNotesAfterModal from './components/sprints/edit-notes-after-modal.js';
-// import EditProjectModal from './components/sprint-tasks/edit-project-modal.js';
-// import EditCategoryModal from './components/sprint-tasks/edit-category-modal.js';
-// import EditDescriptionModal from './components/sprint-tasks/edit-description-modal.js';
-// import EditPointsEstimatedModal from './components/sprint-tasks/edit-points-estimated-modal.js';
-// import EditPointsEarnedModal from './components/sprint-tasks/edit-points-earned-modal.js';
-// import EditSprintTaskNotesBeforeModal from './components/sprint-tasks/edit-notes-before-modal.js';
-// import EditSprintTaskNotesAfterModal from './components/sprint-tasks/edit-notes-after-modal.js';
+import EditProjectModal from './components/sprint-tasks/edit-project-modal.js';
+import EditCategoryModal from './components/sprint-tasks/edit-category-modal.js';
+import EditDescriptionModal from './components/sprint-tasks/edit-description-modal.js';
+import EditPointsEstimatedModal from './components/sprint-tasks/edit-points-estimated-modal.js';
+import EditPointsEarnedModal from './components/sprint-tasks/edit-points-earned-modal.js';
+import EditSprintTaskNotesBeforeModal from './components/sprint-tasks/edit-notes-before-modal.js';
+import EditSprintTaskNotesAfterModal from './components/sprint-tasks/edit-notes-after-modal.js';
 
 const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;
@@ -19,13 +19,13 @@ const app = createApp({
         EditDatesModal,
         EditSprintNotesBeforeModal,
         EditSprintNotesAfterModal,
-        // EditProjectModal,
-        // EditCategoryModal,
-        // EditDescriptionModal,
-        // EditPointsEstimatedModal,
-        // EditPointsEarnedModal,
-        // EditSprintTaskNotesBeforeModal,
-        // EditSprintTaskNotesAfterModal,
+        EditProjectModal,
+        EditCategoryModal,
+        EditDescriptionModal,
+        EditPointsEstimatedModal,
+        EditPointsEarnedModal,
+        EditSprintTaskNotesBeforeModal,
+        EditSprintTaskNotesAfterModal,
     },
     directives: {
         tooltip: vTooltip,
@@ -154,6 +154,7 @@ const app = createApp({
         showEditPointsEarnedModal(sprintTask) {
             this.$refs.editPointsEarnedModal.showModal({
                 id: sprintTask.id,
+                pointsEstimated: sprintTask.pointsEstimated,
                 pointsEarned: sprintTask.pointsEarned,
             });
         },

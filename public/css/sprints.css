@@ -4,29 +4,3 @@
     align-items: flex-start;
     gap: 1rem;
 }
-
-.edit-sprint__block {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-}
-
-.edit-sprint__block--notes {
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-}
-
-.edit-sprint__label {
-    width: 3.5rem;
-}
-
-.edit-sprint__input--date {
-    padding: 0.25rem;
-}
-
-.edit-sprint__input--notes {
-    height: 4rem;
-    width: 20rem;
-    padding: 0.25rem;
-}

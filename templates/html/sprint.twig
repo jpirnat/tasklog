@@ -1,7 +1,9 @@
 {% extends "html/base-logged-in.twig" %}
 
 {% block styles %}
-    <link rel="stylesheet" href="/css/sprints.css">
+    <link rel="stylesheet" href="/css/sprint.css">
+    <link rel="stylesheet" href="/css/edit-sprint.css">
+    <link rel="stylesheet" href="/css/edit-sprint-task.css">
     <link rel="stylesheet" href="/css/floating-vue.css">
 {% endblock %}
 
@@ -10,7 +12,7 @@
 <main id="app" class="main--padded" v-cloak>
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
-    <div class="sprints" v-if="isFirstLoadComplete">
+    <div class="sprint" v-if="isFirstLoadComplete">
         <table class="tasklog-table">
             <thead>
                 <tr>
@@ -157,7 +159,6 @@
         ref="editSprintNotesAfterModal"
     ></edit-sprint-notes-after-modal>
 
-    <!--
     <edit-project-modal
         ref="editProjectModal"
     ></edit-project-modal>
@@ -185,7 +186,6 @@
     <edit-sprint-task-notes-after-modal
         ref="editSprintTaskNotesAfterModal"
     ></edit-sprint-task-notes-after-modal>
-    -->
 </main>
 {% endverbatim %}
 {% endblock %}

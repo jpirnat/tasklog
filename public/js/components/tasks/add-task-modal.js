@@ -9,6 +9,7 @@ export default {
                 pointsEstimated: 0,
                 notes: '',
             },
+            pointsDefaults: [1, 3, 9],
         };
     },
     computed: {
@@ -52,9 +53,9 @@ export default {
                             min="0" step="1" max="255"
                             v-model.number="task.pointsEstimated"
                         />
-                        <button type="button" class="tasklog-button" @click="setPoints(1)">1</button>
-                        <button type="button" class="tasklog-button" @click="setPoints(3)">3</button>
-                        <button type="button" class="tasklog-button" @click="setPoints(9)">9</button>
+                        <button type="button" class="tasklog-button"
+                            v-for="p in pointsDefaults" :key="p" @click="setPoints(p)"
+                        >{{ p }}</button>
                     </div>
                 </label>
 
