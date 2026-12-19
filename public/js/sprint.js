@@ -11,6 +11,9 @@ import EditSprintNotesAfterModal from './components/sprints/edit-notes-after-mod
 // import EditSprintTaskNotesBeforeModal from './components/sprint-tasks/edit-notes-before-modal.js';
 // import EditSprintTaskNotesAfterModal from './components/sprint-tasks/edit-notes-after-modal.js';
 
+const { vTooltip } = FloatingVue;
+FloatingVue.options.themes.tooltip.delay.show = 0;
+
 const app = createApp({
     components: {
         EditDatesModal,
@@ -23,6 +26,9 @@ const app = createApp({
         // EditPointsEarnedModal,
         // EditSprintTaskNotesBeforeModal,
         // EditSprintTaskNotesAfterModal,
+    },
+    directives: {
+        tooltip: vTooltip,
     },
     data() {
         return {

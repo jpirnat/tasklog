@@ -2,6 +2,7 @@
 
 {% block styles %}
     <link rel="stylesheet" href="/css/sprints.css">
+    <link rel="stylesheet" href="/css/floating-vue.css">
 {% endblock %}
 
 {% block main %}
@@ -130,7 +131,7 @@
                     <td class="tasklog-table__center tasklog-table__editable" @click="toggleExtra(st)">
                         <template v-if="st.isExtra">✓</template>
                     </td>
-                    <td class="tasklog-table__center">
+                    <td class="tasklog-table__center" v-tooltip="st.dateCompletedText">
                         <template v-if="st.dateCompletedValue">✓</template>
                     </td>
                     <td class="tasklog-table__editable" @click="showEditSprintTaskNotesBeforeModal(st)"
@@ -190,8 +191,14 @@
 {% endblock %}
 
 {% block scripts %}
+    <!-- Markdown rendering -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+
+    <!-- Tooltips via Floating Vue -->
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/core@1.8.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.8.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/floating-vue@5.4.0/dist/floating-vue.umd.min.js"></script>
 
     <script type="module" src="/js/sprint.js"></script>
 {% endblock %}
