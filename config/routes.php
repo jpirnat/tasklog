@@ -183,6 +183,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', "/sprint-tasks/$id/edit-extra", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskExtraController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintTaskExtraView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/sprint-tasks/$id/edit-notes-after-md", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskNotesAfterController::class,
         'controllerMethod' => 'setData',

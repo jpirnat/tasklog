@@ -159,7 +159,34 @@ const app = createApp({
             });
         },
 
-        toggleExtra(sprintTask) {
+        async editExtra(sprintTask) {
+            const response = await fetch(`/sprint-tasks/${sprintTask.id}/edit-extra`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    isExtra: !sprintTask.isExtra,
+                }),
+            })
+            .then(response => response.json());
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
         },
 
         showEditSprintTaskNotesBeforeModal(sprintTask) {

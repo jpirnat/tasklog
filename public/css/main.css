@@ -110,7 +110,6 @@ footer {
     background: var(--color-tasklog-blue);
     padding: 0.5rem;
     color: white;
-    font-weight: bold;
 }
 
 .tasklog-table__center {
