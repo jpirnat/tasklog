@@ -1,0 +1,197 @@
+{% extends "html/base-logged-in.twig" %}
+
+{% block styles %}
+    <link rel="stylesheet" href="/css/sprints.css">
+{% endblock %}
+
+{% block main %}
+{% verbatim %}
+<main id="app" class="main--padded" v-cloak>
+    <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
+
+    <div class="sprints" v-if="isFirstLoadComplete">
+        <table class="tasklog-table">
+            <thead>
+                <tr>
+                    <th colspan="3"></th>
+                    <th colspan="2">Points</th>
+                    <th colspan="2">Notes</th>
+                </tr>
+                <tr>
+                    <th scope="col" class="tasklog-table__number">Sprint #</th>
+                    <th scope="col">Begin</th>
+                    <th scope="col">End</th>
+                    <th scope="col" class="tasklog-table__number">Estimated</th>
+                    <th scope="col" class="tasklog-table__number">Earned</th>
+                    <th scope="col">Notes (Before)</th>
+                    <th scope="col">Notes (After)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="tasklog-table__number">
+                        {{ sprint.id }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDatesModal(sprint)">
+                        {{ sprint.beginText }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDatesModal(sprint)">
+                        {{ sprint.endText }}
+                    </td>
+                    <td class="tasklog-table__number">
+                        {{ sprint.pointsEstimated }}
+                    </td>
+                    <td class="tasklog-table__number">
+                        {{ sprint.pointsEarned }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditSprintNotesBeforeModal(sprint)"
+                        v-html="sprintNotesBeforeHtml"
+                    ></td>
+                    <td class="tasklog-table__editable" @click="showEditSprintNotesAfterModal(sprint)"
+                        v-html="sprintNotesAfterHtml"
+                    ></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="tasklog-table">
+            <thead>
+                <tr>
+                    <th colspan="3"></th>
+                    <th colspan="2">Points</th>
+                    <th colspan="2"></th>
+                    <th colspan="2">Notes</th>
+                </tr>
+                <tr>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('project', 'asc', st => st.project)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'project' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'project' && sortDirection === 'desc',
+                        }"
+                    >Project</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('category', 'asc', st => st.category)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
+                        }"
+                    >Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEstimated', 'desc', st => st.pointsEstimated)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEstimated' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEstimated' && sortDirection === 'desc',
+                        }"
+                    >Estimated</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEarned', 'desc', st => st.pointsEarned)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEarned' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEarned' && sortDirection === 'desc',
+                        }"
+                    >Earned</th>
+                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
+                        @click="sortBy('isExtra', 'asc', st => st.isExtra)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'isExtra' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'isExtra' && sortDirection === 'desc',
+                        }"
+                    >Extra?</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('dateCompletedValue', 'asc', t => t.dateCompletedValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'dateCompletedValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'dateCompletedValue' && sortDirection === 'desc',
+                        }"
+                    >Done?</th>
+                    <th scope="col">Notes (Before)</th>
+                    <th scope="col">Notes (After)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="st in sprintTasks" :key="st.id">
+                    <td class="tasklog-table__editable" @click="showEditProjectModal(st)">
+                        {{ st.project }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditCategoryModal(st)">
+                        {{ st.category }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDescriptionModal(st)">
+                        {{ st.description }}
+                    </td>
+                    <td class="tasklog-table__number tasklog-table__editable" @click="showEditPointsEstimatedModal(st)">
+                        {{ st.pointsEstimated }}
+                    </td>
+                    <td class="tasklog-table__number tasklog-table__editable" @click="showEditPointsEarnedModal(st)">
+                        {{ st.pointsEarned }}
+                    </td>
+                    <td class="tasklog-table__center tasklog-table__editable" @click="toggleExtra(st)">
+                        <template v-if="st.isExtra">✓</template>
+                    </td>
+                    <td class="tasklog-table__center">
+                        <template v-if="st.dateCompletedValue">✓</template>
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditSprintTaskNotesBeforeModal(st)"
+                        v-html="sprintTaskNotesBeforeHtml(st)"
+                    ></td>
+                    <td class="tasklog-table__editable" @click="showEditSprintTaskNotesAfterModal(st)"
+                        v-html="sprintTaskNotesAfterHtml(st)"
+                    ></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <edit-dates-modal
+        ref="editDatesModal"
+    ></edit-dates-modal>
+
+    <edit-sprint-notes-before-modal
+        ref="editSprintNotesBeforeModal"
+    ></edit-sprint-notes-before-modal>
+
+    <edit-sprint-notes-after-modal
+        ref="editSprintNotesAfterModal"
+    ></edit-sprint-notes-after-modal>
+
+    <!--
+    <edit-project-modal
+        ref="editProjectModal"
+    ></edit-project-modal>
+
+    <edit-category-modal
+        ref="editCategoryModal"
+    ></edit-category-modal>
+
+    <edit-description-modal
+        ref="editDescriptionModal"
+    ></edit-description-modal>
+
+    <edit-points-estimated-modal
+        ref="editPointsEstimatedModal"
+    ></edit-points-estimated-modal>
+
+    <edit-points-earned-modal
+        ref="editPointsEarnedModal"
+    ></edit-points-earned-modal>
+
+    <edit-sprint-task-notes-before-modal
+        ref="editSprintTaskNotesBeforeModal"
+    ></edit-sprint-task-notes-before-modal>
+
+    <edit-sprint-task-notes-after-modal
+        ref="editSprintTaskNotesAfterModal"
+    ></edit-sprint-task-notes-after-modal>
+    -->
+</main>
+{% endverbatim %}
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+
+    <script type="module" src="/js/sprint.js"></script>
+{% endblock %}

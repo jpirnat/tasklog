@@ -103,6 +103,9 @@ footer {
     padding: 0.5rem;
 }
 
+.tasklog-table__center {
+    text-align: center;
+}
 .tasklog-table__number {
     text-align: right;
 }

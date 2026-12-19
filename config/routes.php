@@ -128,6 +128,21 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['GET', "/sprints/$id", [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'sprint',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', "/data/sprints/$id", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\SprintController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\SprintView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/sprints/$id/edit-dates", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintDatesController::class,
         'controllerMethod' => 'setData',

@@ -53,6 +53,16 @@ final readonly class IndexView
     }
 
     /**
+     * Show the sprint page.
+     */
+    public function sprint(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/sprint.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
      * Show the sprints page.
      */
     public function sprints(): ResponseInterface
