@@ -65,8 +65,8 @@
             </thead>
             <tbody>
                 <tr v-for="s in sprints" :key="s.id">
-                    <td class="tasklog-table__number">
-                        {{ s.id }}
+                    <td class="tasklog-table__number tasklog-table__link">
+                        <a :href="'/sprints/' + s.id">{{ s.id }}</a>
                     </td>
                     <td class="tasklog-table__editable" @click="showEditDatesModal(s)">
                         {{ s.beginText }}

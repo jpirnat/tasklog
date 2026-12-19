@@ -133,6 +133,23 @@ footer {
     content: "▼";
 }
 
+.tasklog-table__link {
+    position: relative;
+}
+.tasklog-table__link a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.tasklog-table__link a {
+    color: blue;
+    text-decoration: none;
+}
+.tasklog-table__link a:hover {
+    color: red;
+}
+
 .tasklog-table__editable {
     cursor: pointer;
 }
