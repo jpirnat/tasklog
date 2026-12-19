@@ -165,7 +165,6 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
             WHERE `id` = :sprint_task_id'
         );
         $stmt->bindValue(':sprint_id', $sprintTask->sprintId->value, PDO::PARAM_INT);
-        $stmt->bindValue(':task_id', $sprintTask->taskId->value, PDO::PARAM_INT);
         $stmt->bindValue(':project', $sprintTask->project);
         $stmt->bindValue(':category', $sprintTask->category);
         $stmt->bindValue(':description', $sprintTask->description);
