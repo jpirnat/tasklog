@@ -24,6 +24,9 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
             new SprintTaskId($result['id']),
             new SprintId($result['sprint_id']),
             new TaskId($result['task_id']),
+            $result['project'],
+            $result['category'],
+            $result['description'],
             $result['points_estimated'],
             $result['points_earned'],
             (bool) $result['is_extra'],
@@ -103,6 +106,9 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
             'INSERT INTO `sprint_tasks` (
                 `sprint_id`,
                 `task_id`,
+                `project`,
+                `category`,
+                `description`,
                 `points_estimated`,
                 `points_earned`,
                 `is_extra`,
@@ -112,6 +118,9 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
             ) VALUES (
                 :sprint_id,
                 :task_id,
+                :project,
+                :category,
+                :description,
                 :points_estimated,
                 :points_earned,
                 :is_extra,
@@ -122,6 +131,9 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
         );
         $stmt->bindValue(':sprint_id', $sprintTask->sprintId->value, PDO::PARAM_INT);
         $stmt->bindValue(':task_id', $sprintTask->taskId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':project', $sprintTask->project);
+        $stmt->bindValue(':category', $sprintTask->category);
+        $stmt->bindValue(':description', $sprintTask->description);
         $stmt->bindValue(':points_estimated', $sprintTask->pointsEstimated, PDO::PARAM_INT);
         $stmt->bindValue(':points_earned', $sprintTask->pointsEarned, PDO::PARAM_INT);
         $stmt->bindValue(':is_extra', $sprintTask->isExtra, PDO::PARAM_BOOL);
@@ -141,6 +153,9 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
         $stmt = $this->db->prepare(
             'UPDATE `sprint_tasks` SET
                 `sprint_id` = :sprint_id,
+                `project` = :project,
+                `category` = :category,
+                `description` = :description,
                 `points_estimated` = :points_estimated,
                 `points_earned` = :points_earned,
                 `is_extra` = :is_extra,
@@ -151,6 +166,9 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
         );
         $stmt->bindValue(':sprint_id', $sprintTask->sprintId->value, PDO::PARAM_INT);
         $stmt->bindValue(':task_id', $sprintTask->taskId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':project', $sprintTask->project);
+        $stmt->bindValue(':category', $sprintTask->category);
+        $stmt->bindValue(':description', $sprintTask->description);
         $stmt->bindValue(':points_estimated', $sprintTask->pointsEstimated, PDO::PARAM_INT);
         $stmt->bindValue(':points_earned', $sprintTask->pointsEarned, PDO::PARAM_INT);
         $stmt->bindValue(':is_extra', $sprintTask->isExtra, PDO::PARAM_BOOL);
