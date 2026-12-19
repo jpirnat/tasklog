@@ -126,11 +126,11 @@ footer {
 }
 .tasklog-table__header--sorted-asc::after {
     margin-left: 8px;
-    content: "▲";
+    content: "\25B2"; /* ▲ */
 }
 .tasklog-table__header--sorted-desc::after {
     margin-left: 8px;
-    content: "▼";
+    content: "\25BC"; /* ▼ */
 }
 
 .tasklog-table__link {
