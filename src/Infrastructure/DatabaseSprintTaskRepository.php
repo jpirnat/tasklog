@@ -64,6 +64,31 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
     }
 
     /**
+     * Get a sprint task by sprint and task.
+     */
+    public function getBySprintAndTask(SprintId $sprintId, TaskId $taskId): ?SprintTask
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `sprint_tasks`
+            WHERE `sprint_id` = :sprint_id
+                AND `task_id` = :task_id
+            LIMIT 1'
+        );
+        $stmt->bindValue(':sprint_id', $sprintId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':task_id', $taskId->value, PDO::PARAM_INT);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) {
+            return null;
+        }
+
+        return $this->fromRecord($result);
+    }
+
+    /**
      * Get this sprint's sprint tasks.
      *
      * @return SprintTask[] Indexed by id.

@@ -52,6 +52,15 @@ final class EditSprintTaskSprintModel
             return;
         }
 
+        $inNewSprint = $this->sprintTaskRepository->getBySprintAndTask(
+            $sprintId,
+            $sprintTask->taskId,
+        );
+        if ($inNewSprint && $inNewSprint->id->value !== $sprintTask->id->value) {
+            $this->message = 'This task is already assigned to this sprint.';
+            return;
+        }
+
         $sprintTask->sprintId = $sprint->id;
         $this->sprintTaskRepository->save($sprintTask);
 

@@ -41,7 +41,7 @@ final readonly class JsonErrorMiddleware implements MiddlewareInterface
         try {
             return $handler->handle($request);
         } catch (Throwable) {
-            return new JsonResponse(['error' => ['message' => 'An unexpected error has occurred.']]);
+            return new JsonResponse(['error' => ['message' => 'An unexpected error has occurred.']], 500);
         }
     }
 }

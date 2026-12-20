@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Tasklog\Domain\SprintTasks;
 
 use Jp\Tasklog\Domain\Sprints\SprintId;
+use Jp\Tasklog\Domain\Tasks\TaskId;
 
 interface SprintTaskRepositoryInterface
 {
@@ -13,6 +14,11 @@ interface SprintTaskRepositoryInterface
      * @throws SprintTaskNotFoundException if no sprint task exists with this id.
      */
     public function getById(SprintTaskId $sprintTaskId): SprintTask;
+
+    /**
+     * Get a sprint task by sprint and task.
+     */
+    public function getBySprintAndTask(SprintId $sprintId, TaskId $taskId): ?SprintTask;
 
     /**
      * Get this sprint's sprint tasks.
