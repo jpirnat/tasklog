@@ -13,6 +13,13 @@ interface SprintRepositoryInterface
     public function getById(SprintId $sprintId): Sprint;
 
     /**
+     * Get available sprints.
+     *
+     * @return Sprint[] Indexed by id. Ordered by begin desc.
+     */
+    public function getAvailable(): array;
+
+    /**
      * Get all sprints.
      *
      * @return Sprint[] Indexed by id. Ordered by begin desc.

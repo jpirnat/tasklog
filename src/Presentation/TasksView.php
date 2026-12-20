@@ -20,6 +20,7 @@ final readonly class TasksView
     {
         return new JsonResponse(['data' => [
             'tasks' => $this->model->tasks,
+            'sprints' => $this->model->sprints,
         ]]);
     }
 }

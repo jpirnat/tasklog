@@ -3,14 +3,17 @@ declare(strict_types=1);
 
 namespace Jp\Tasklog\Application\Models;
 
+use Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface;
 use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 
 final class TasksModel
 {
     private(set) array $tasks = [];
+    private(set) array $sprints = [];
 
     public function __construct(
         private readonly TaskRepositoryInterface $taskRepository,
+        private readonly SprintRepositoryInterface $sprintRepository,
     ) {}
 
     /**
@@ -19,6 +22,7 @@ final class TasksModel
     public function setData(): void
     {
         $this->tasks = [];
+        $this->sprints = [];
 
         $tasks = $this->taskRepository->getAll();
         foreach ($tasks as $task) {
@@ -35,6 +39,15 @@ final class TasksModel
                 'dateCompletedText' => $task->dateCompletedText,
                 'dateRejectedValue' => $task->dateRejectedValue,
                 'dateRejectedText' => $task->dateRejectedText,
+            ];
+        }
+
+        $sprints = $this->sprintRepository->getAvailable();
+        foreach ($sprints as $sprint) {
+            $this->sprints[] = [
+                'id' => $sprint->id->value,
+                'beginText' => $sprint->beginText,
+                'endText' => $sprint->endText,
             ];
         }
     }

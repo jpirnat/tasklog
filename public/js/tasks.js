@@ -27,6 +27,7 @@ const app = createApp({
             isFirstLoadComplete: false,
 
             tasks: [],
+            sprints: [],
 
             filterProject: '',
             filterCategory: '',
@@ -81,6 +82,7 @@ const app = createApp({
         const data = response.data;
 
         this.tasks = data.tasks;
+        this.sprints = data.sprints;
     },
     methods: {
         showAddTaskModal() {

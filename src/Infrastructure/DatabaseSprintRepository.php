@@ -53,6 +53,31 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
     }
 
     /**
+     * Get available sprints.
+     *
+     * @return Sprint[] Indexed by id. Ordered by begin desc.
+     */
+    public function getAvailable(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `sprints`
+            WHERE CURDATE() < `end`
+            ORDER BY `begin` DESC'
+        );
+        $stmt->execute();
+
+        $sprints = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $sprints[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $sprints;
+    }
+
+    /**
      * Get all sprints.
      *
      * @return Sprint[] Indexed by id. Ordered by begin desc.
