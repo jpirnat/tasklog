@@ -79,7 +79,10 @@
             </thead>
             <tbody>
                 <tr v-for="st in sprintTasks" :key="st.id">
-                    <td class="tasklog-table__number tasklog-table__editable" @click="showEditSprintModal(st)">
+                    <td class="tasklog-table__number tasklog-table__editable tasklog--tooltip"
+                        v-tooltip="'From ' + st.sprintBeginText + ' to ' + st.sprintEndText"
+                        @click="showEditSprintModal(st)"
+                    >
                         {{ st.sprintId }}
                     </td>
                     <td class="tasklog-table__editable" @click="showEditProjectModal(st)">
@@ -100,7 +103,7 @@
                     <td class="tasklog-table__center tasklog-table__editable" @click="editExtra(st)">
                         <template v-if="st.isExtra">✓</template>
                     </td>
-                    <td class="tasklog-table__center" v-tooltip="st.dateCompletedText">
+                    <td class="tasklog-table__center tasklog--tooltip" v-tooltip="st.dateCompletedText">
                         <template v-if="st.dateCompletedValue">✓</template>
                     </td>
                     <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(st)"

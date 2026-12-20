@@ -154,6 +154,12 @@ footer {
 }
 
 
+.tasklog--tooltip {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25rem;
+}
+
+
 .tasklog-dialog {
     margin: auto;
     border: 0;

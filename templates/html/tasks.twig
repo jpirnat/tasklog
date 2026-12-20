@@ -102,10 +102,10 @@
                         v-html="notesHtml(t)"
                     ></td>
                     <td>{{ t.dateAddedText }}</td>
-                    <td class="tasklog-table__center" v-tooltip="t.dateCompletedText">
+                    <td class="tasklog-table__center tasklog--tooltip" v-tooltip="t.dateCompletedText">
                         <template v-if="t.dateCompletedValue">✓</template>
                     </td>
-                    <td class="tasklog-table__center" v-tooltip="t.dateRejectedText">
+                    <td class="tasklog-table__center tasklog--tooltip" v-tooltip="t.dateRejectedText">
                         <template v-if="t.dateRejectedValue">✓</template>
                     </td>
                 </tr>
