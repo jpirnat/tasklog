@@ -7,6 +7,8 @@ import EditCategoryModal from './components/tasks/edit-category-modal.js';
 import EditDescriptionModal from './components/tasks/edit-description-modal.js';
 import EditPointsEstimatedModal from './components/tasks/edit-points-estimated-modal.js';
 import EditNotesModal from './components/tasks/edit-notes-modal.js';
+import EditDateCompletedModal from './components/tasks/edit-date-completed-modal.js';
+import EditDateRejectedModal from './components/tasks/edit-date-rejected-modal.js';
 
 const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;
@@ -20,6 +22,8 @@ const app = createApp({
         EditDescriptionModal,
         EditPointsEstimatedModal,
         EditNotesModal,
+        EditDateCompletedModal,
+        EditDateRejectedModal,
     },
     directives: {
         tooltip: vTooltip,
@@ -173,6 +177,20 @@ const app = createApp({
 
         notesHtml(task) {
             return this.mdToHtml(task.notesMd);
+        },
+
+        showEditDateCompletedModal(task) {
+            this.$refs.editDateCompletedModal.showModal({
+                id: task.id,
+                dateCompleted: task.dateCompletedValue,
+            });
+        },
+
+        showEditDateRejectedModal(task) {
+            this.$refs.editDateRejectedModal.showModal({
+                id: task.id,
+                dateRejected: task.dateRejectedValue,
+            });
         },
     },
 });

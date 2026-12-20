@@ -293,6 +293,22 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', "/tasks/$id/edit-date-completed", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskDateCompletedController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskDateCompletedView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['POST', "/tasks/$id/edit-date-rejected", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskDateRejectedController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditTaskDateRejectedView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/tasks/$id/edit-description", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskDescriptionController::class,
         'controllerMethod' => 'setData',

@@ -31,8 +31,8 @@ final class Task
 
     public string $notesMd;
     private(set) readonly DateTimeImmutable $dateAdded;
-    private(set) ?DateTimeImmutable $dateCompleted;
-    private(set) ?DateTimeImmutable $dateRejected;
+    public ?DateTimeImmutable $dateCompleted;
+    public ?DateTimeImmutable $dateRejected;
 
     public function __construct(
         TaskId $id,

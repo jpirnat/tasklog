@@ -14,9 +14,15 @@
 .edit-task__label {
     width: 5rem;
 }
+.edit-task__label--date {
+    width: 8rem;
+}
 
 .edit-task__input {
     width: 15rem;
+    padding: 0.25rem;
+}
+.edit-task__input--date {
     padding: 0.25rem;
 }
 
