@@ -53,6 +53,7 @@ final class SprintTasksModel
                 'id' => $sprint->id->value,
                 'beginText' => $sprint->beginText,
                 'endText' => $sprint->endText,
+                'isAvailable' => $sprint->isAvailable,
             ];
         }
     }

@@ -121,14 +121,17 @@ const app = createApp({
                 id: sprintTask.id,
                 sprintId: sprintTask.sprintId,
             };
+
             const s = [];
             this.sprints.forEach(sprint => {
-                s.push({
-                    id: sprint.id,
-                    beginText: sprint.beginText,
-                    endText: sprint.endText,
-                });
-            })
+                if (sprint.isAvailable || sprint.id === sprintTask.sprintId) {
+                    s.push({
+                        id: sprint.id,
+                        beginText: sprint.beginText,
+                        endText: sprint.endText,
+                    });
+                }
+            });
 
             this.$refs.editSprintModal.showModal(st, s);
         },

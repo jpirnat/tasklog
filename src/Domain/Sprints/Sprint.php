@@ -42,4 +42,8 @@ final class Sprint
     public string $endText {
         get => $this->end->format('F j, Y');
     }
+
+    public bool $isAvailable {
+        get => new DateTimeImmutable('today') < $this->end;
+    }
 }
