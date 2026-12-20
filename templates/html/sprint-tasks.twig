@@ -1,8 +1,7 @@
 {% extends "html/base-logged-in.twig" %}
 
 {% block styles %}
-    <link rel="stylesheet" href="/css/sprint.css">
-    <link rel="stylesheet" href="/css/edit-sprint.css">
+    <link rel="stylesheet" href="/css/sprint-tasks.css">
     <link rel="stylesheet" href="/css/edit-sprint-task.css">
     <link rel="stylesheet" href="/css/floating-vue.css">
 {% endblock %}
@@ -12,7 +11,25 @@
 <main id="app" class="main--padded" v-cloak>
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
-    <div class="sprint" v-if="isFirstLoadComplete">
+    <div class="sprint-tasks" v-if="isFirstLoadComplete">
+        <div class="sprint-tasks__filters">
+            <label>
+                <input type="search" class="sprint-tasks__filter" name="filterProject"
+                    v-model="filterProject" placeholder="Filter by Project"
+                />
+            </label>
+            <label>
+                <input type="search" class="sprint-tasks__filter" name="filterCategory"
+                    v-model="filterCategory" placeholder="Filter by Category"
+                />
+            </label>
+            <label>
+                <input type="search" class="sprint-tasks__filter" name="filterDescription"
+                    v-model="filterDescription" placeholder="Filter by Description"
+                />
+            </label>
+        </div>
+
         <table class="tasklog-table">
             <caption class="tasklog-table__caption">Sprint Tasks</caption>
             <thead>
@@ -78,7 +95,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="st in sprintTasks" :key="st.id">
+                <tr v-for="st in filteredSprintTasks" :key="st.id">
                     <td class="tasklog-table__number tasklog-table__editable tasklog--tooltip"
                         v-tooltip="'From ' + st.sprintBeginText + ' to ' + st.sprintEndText"
                         @click="showEditSprintModal(st)"

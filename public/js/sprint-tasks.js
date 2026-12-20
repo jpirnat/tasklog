@@ -33,9 +33,43 @@ const app = createApp({
             sprintTasks: [],
             sprints: [],
 
-            sortColumn: '',
-            sortDirection: '',
+            filterProject: '',
+            filterCategory: '',
+            filterDescription: '',
+            sortColumn: 'sprintId',
+            sortDirection: 'desc',
         };
+    },
+    computed: {
+        filteredSprintTasks() {
+            let filteredSprintTasks = this.sprintTasks;
+
+            const filterProject = this.filterProject.toLowerCase();
+            if (filterProject) {
+                filteredSprintTasks = filteredSprintTasks.filter(st => {
+                    const project = st.project.toLowerCase();
+                    return project.includes(filterProject);
+                });
+            }
+
+            const filterCategory = this.filterCategory.toLowerCase();
+            if (filterCategory) {
+                filteredSprintTasks = filteredSprintTasks.filter(st => {
+                    const category = st.category.toLowerCase();
+                    return category.includes(filterCategory);
+                });
+            }
+
+            const filterDescription = this.filterDescription.toLowerCase();
+            if (filterDescription) {
+                filteredSprintTasks = filteredSprintTasks.filter(st => {
+                    const description = st.description.toLowerCase();
+                    return description.includes(filterDescription);
+                });
+            }
+
+            return filteredSprintTasks;
+        }
     },
     async created() {
         const response = await fetch('/data/sprint-tasks', {

@@ -1,0 +1,15 @@
+.sprint-tasks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.sprint-tasks__filters {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.sprint-tasks__filter {
+    padding: 0.25rem;
+}
