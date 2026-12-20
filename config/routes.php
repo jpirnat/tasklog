@@ -246,6 +246,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', "/sprint-tasks/$id/edit-sprint", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskSprintController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintTaskSprintView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/tasks', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',

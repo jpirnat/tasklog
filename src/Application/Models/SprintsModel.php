@@ -5,6 +5,7 @@ namespace Jp\Tasklog\Application\Models;
 
 use DateTimeImmutable;
 use Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface;
+use Jp\Tasklog\Domain\SprintVelocities\SprintVelocity;
 use Jp\Tasklog\Domain\SprintVelocities\SprintVelocityRepositoryInterface;
 
 final class SprintsModel
@@ -32,7 +33,11 @@ final class SprintsModel
         $defaultBegin = new DateTimeImmutable('today');
 
         foreach ($sprints as $sprint) {
-            $velocity = $velocities[$sprint->id->value];
+            if (isset($velocities[$sprint->id->value])) {
+                $velocity = $velocities[$sprint->id->value];
+            } else {
+                $velocity = new SprintVelocity($sprint->id, 0, 0);
+            }
 
             $this->sprints[] = [
                 'id' => $sprint->id->value,

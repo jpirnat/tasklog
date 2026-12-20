@@ -1,6 +1,6 @@
 const { createApp } = Vue;
 
-// import EditSprintModal from './components/sprint-tasks/edit-sprint-modal.js';
+import EditSprintModal from './components/sprint-tasks/edit-sprint-modal.js';
 import EditProjectModal from './components/sprint-tasks/edit-project-modal.js';
 import EditCategoryModal from './components/sprint-tasks/edit-category-modal.js';
 import EditDescriptionModal from './components/sprint-tasks/edit-description-modal.js';
@@ -14,7 +14,7 @@ FloatingVue.options.themes.tooltip.delay.show = 0;
 
 const app = createApp({
     components: {
-        // EditSprintModal,
+        EditSprintModal,
         EditProjectModal,
         EditCategoryModal,
         EditDescriptionModal,
@@ -31,6 +31,7 @@ const app = createApp({
             isFirstLoadComplete: false,
 
             sprintTasks: [],
+            sprints: [],
 
             sortColumn: '',
             sortDirection: '',
@@ -55,6 +56,7 @@ const app = createApp({
         }
 
         this.sprintTasks = data.sprintTasks;
+        this.sprints = data.sprints;
     },
     methods: {
         sortBy(column, defaultDirection, sortValueCallback) {
@@ -81,10 +83,20 @@ const app = createApp({
         },
 
         showEditSprintModal(sprintTask) {
-            this.$refs.editSprintModal.showModal({
+            const st = {
                 id: sprintTask.id,
                 sprintId: sprintTask.sprintId,
-            });
+            };
+            const s = [];
+            this.sprints.forEach(sprint => {
+                s.push({
+                    id: sprint.id,
+                    beginText: sprint.beginText,
+                    endText: sprint.endText,
+                });
+            })
+
+            this.$refs.editSprintModal.showModal(st, s);
         },
 
         showEditProjectModal(sprintTask) {

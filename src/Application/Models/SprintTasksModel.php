@@ -9,6 +9,7 @@ use Jp\Tasklog\Domain\SprintTasks\SprintTaskRepositoryInterface;
 final class SprintTasksModel
 {
     private(set) array $sprintTasks = [];
+    private(set) array $sprints = [];
 
     public function __construct(
         private readonly SprintTaskRepositoryInterface $sprintTaskRepository,
@@ -21,6 +22,7 @@ final class SprintTasksModel
     public function setData(): void
     {
         $this->sprintTasks = [];
+        $this->sprints = [];
 
         $sprintTasks = $this->sprintTaskRepository->getAll();
         $sprints = $this->sprintRepository->getAll();
@@ -43,6 +45,14 @@ final class SprintTasksModel
                 'dateCompletedText' => $sprintTask->dateCompletedText,
                 'notesBeforeMd' => $sprintTask->notesBeforeMd,
                 'notesAfterMd' => $sprintTask->notesAfterMd,
+            ];
+        }
+
+        foreach ($sprints as $sprint) {
+            $this->sprints[] = [
+                'id' => $sprint->id->value,
+                'beginText' => $sprint->beginText,
+                'endText' => $sprint->endText,
             ];
         }
     }

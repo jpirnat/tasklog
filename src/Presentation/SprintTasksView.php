@@ -20,6 +20,7 @@ final readonly class SprintTasksView
     {
         return new JsonResponse(['data' => [
             'sprintTasks' => $this->model->sprintTasks,
+            'sprints' => $this->model->sprints,
         ]]);
     }
 }
