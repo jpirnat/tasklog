@@ -87,7 +87,7 @@
             </thead>
             <tbody>
                 <tr v-for="t in filteredTasks" :key="t.id">
-                    <td class="tasklog-table__editable"></td>
+                    <td class="tasklog-table__editable" @click="showAddSprintTaskModal(t)"></td>
                     <td class="tasklog-table__editable" @click="showEditProjectModal(t)">
                         {{ t.project }}
                     </td>
@@ -122,6 +122,10 @@
     <add-task-modal
         ref="addTaskModal"
     ></add-task-modal>
+
+    <add-sprint-task-modal
+        ref="addSprintTaskModal"
+    ></add-sprint-task-modal>
 
     <edit-project-modal
         ref="editProjectModal"

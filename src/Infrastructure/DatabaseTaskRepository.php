@@ -61,6 +61,37 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
     }
 
     /**
+     * Get unscheduled tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date added desc.
+     */
+    public function getUnscheduled(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `tasks`
+            WHERE `id` NOT IN (
+                SELECT DISTINCT
+                    `task_id`
+                FROM `sprint_tasks`
+            )
+            ORDER BY
+                `date_added` DESC,
+                `id`'
+        );
+        $stmt->execute();
+
+        $tasks = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $tasks[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $tasks;
+    }
+
+    /**
      * Get all tasks.
      *
      * @return Task[] Indexed by id. Ordered by date added desc.

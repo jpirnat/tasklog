@@ -44,6 +44,13 @@ final class Sprint
     }
 
     public bool $isAvailable {
-        get => new DateTimeImmutable('today') < $this->end;
+        get => new DateTimeImmutable('today') <= $this->end;
+    }
+
+    public bool $isCurrent {
+        get {
+            $today = new DateTimeImmutable('today');
+            return $this->begin <= $today && $today <= $this->end;
+        }
     }
 }

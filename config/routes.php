@@ -182,6 +182,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', '/sprint-tasks/add', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\AddSprintTaskController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\AddSprintTaskView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/sprint-tasks/$id/edit-category", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskCategoryController::class,
         'controllerMethod' => 'setData',

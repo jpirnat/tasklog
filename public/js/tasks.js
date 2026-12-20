@@ -1,6 +1,7 @@
 const { createApp } = Vue;
 
 import AddTaskModal from './components/tasks/add-task-modal.js';
+import AddSprintTaskModal from './components/tasks/add-sprint-task-modal.js';
 import EditProjectModal from './components/tasks/edit-project-modal.js';
 import EditCategoryModal from './components/tasks/edit-category-modal.js';
 import EditDescriptionModal from './components/tasks/edit-description-modal.js';
@@ -13,6 +14,7 @@ FloatingVue.options.themes.tooltip.delay.show = 0;
 const app = createApp({
     components: {
         AddTaskModal,
+        AddSprintTaskModal,
         EditProjectModal,
         EditCategoryModal,
         EditDescriptionModal,
@@ -110,6 +112,23 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
+        },
+
+        showAddSprintTaskModal(task) {
+            const st = {
+                taskId: task.id,
+            };
+
+            const s = [];
+            this.sprints.forEach(sprint => {
+                s.push({
+                    id: sprint.id,
+                    beginText: sprint.beginText,
+                    endText: sprint.endText,
+                });
+            });
+
+            this.$refs.addSprintTaskModal.showModal(st, s);
         },
 
         showEditProjectModal(task) {

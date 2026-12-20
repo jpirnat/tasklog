@@ -24,7 +24,7 @@ final class TasksModel
         $this->tasks = [];
         $this->sprints = [];
 
-        $tasks = $this->taskRepository->getAll();
+        $tasks = $this->taskRepository->getUnscheduled();
         foreach ($tasks as $task) {
             $this->tasks[] = [
                 'id' => $task->id->value,

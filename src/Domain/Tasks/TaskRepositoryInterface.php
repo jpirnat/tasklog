@@ -13,6 +13,13 @@ interface TaskRepositoryInterface
     public function getById(TaskId $taskId): Task;
 
     /**
+     * Get unscheduled tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date added desc.
+     */
+    public function getUnscheduled(): array;
+
+    /**
      * Get all tasks.
      *
      * @return Task[] Indexed by id. Ordered by date added desc.
