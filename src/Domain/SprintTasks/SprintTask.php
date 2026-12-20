@@ -70,4 +70,12 @@ final class SprintTask
         $this->notesBeforeMd = $notesBeforeMd;
         $this->notesAfterMd = $notesAfterMd;
     }
+
+    public string $dateCompletedValue {
+        get => $this->dateCompleted?->format('Y-m-d') ?? '';
+    }
+
+    public string $dateCompletedText {
+        get => $this->dateCompleted?->format('F j, Y') ?? '';
+    }
 }

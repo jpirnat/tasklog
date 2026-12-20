@@ -26,4 +26,20 @@ final class Sprint
         $this->notesBeforeMd = $notesBeforeMd;
         $this->notesAfterMd = $notesAfterMd;
     }
+
+    public string $beginValue {
+        get => $this->begin->format('Y-m-d');
+    }
+
+    public string $beginText {
+        get => $this->begin->format('F j, Y');
+    }
+
+    public string $endValue {
+        get => $this->end->format('Y-m-d');
+    }
+
+    public string $endText {
+        get => $this->end->format('F j, Y');
+    }
 }

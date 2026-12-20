@@ -55,4 +55,28 @@ final class Task
         $this->dateCompleted = $dateCompleted;
         $this->dateRejected = $dateRejected;
     }
+
+    public string $dateAddedValue {
+        get => $this->dateAdded->format('Y-m-d');
+    }
+
+    public string $dateAddedText {
+        get => $this->dateAdded->format('F j, Y');
+    }
+
+    public string $dateCompletedValue {
+        get => $this->dateCompleted?->format('Y-m-d') ?? '';
+    }
+
+    public string $dateCompletedText {
+        get => $this->dateCompleted?->format('F j, Y') ?? '';
+    }
+
+    public string $dateRejectedValue {
+        get => $this->dateRejected?->format('Y-m-d') ?? '';
+    }
+
+    public string $dateRejectedText {
+        get => $this->dateRejected?->format('F j, Y') ?? '';
+    }
 }

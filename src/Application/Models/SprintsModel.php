@@ -36,10 +36,10 @@ final class SprintsModel
 
             $this->sprints[] = [
                 'id' => $sprint->id->value,
-                'beginValue' => $sprint->begin->format('Y-m-d'),
-                'beginText' => $sprint->begin->format('F j, Y'),
-                'endValue' => $sprint->end->format('Y-m-d'),
-                'endText' => $sprint->end->format('F j, Y'),
+                'beginValue' => $sprint->beginValue,
+                'beginText' => $sprint->beginText,
+                'endValue' => $sprint->endValue,
+                'endText' => $sprint->endText,
                 'pointsEstimated' => $velocity->pointsEstimated,
                 'pointsEarned' => $velocity->pointsEarned,
                 'notesBeforeMd' => $sprint->notesBeforeMd,

@@ -103,8 +103,8 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
                 :notes_after_md
             )'
         );
-        $stmt->bindValue(':begin', $sprint->begin->format('Y-m-d'));
-        $stmt->bindValue(':end', $sprint->end->format('Y-m-d'));
+        $stmt->bindValue(':begin', $sprint->beginValue);
+        $stmt->bindValue(':end', $sprint->endValue);
         $stmt->bindValue(':notes_before_md', $sprint->notesBeforeMd);
         $stmt->bindValue(':notes_after_md', $sprint->notesAfterMd);
         $stmt->execute();
@@ -125,8 +125,8 @@ final readonly class DatabaseSprintRepository implements SprintRepositoryInterfa
                 `notes_after_md` = :notes_after_md
             WHERE `id` = :sprint_id'
         );
-        $stmt->bindValue(':begin', $sprint->begin->format('Y-m-d'));
-        $stmt->bindValue(':end', $sprint->end->format('Y-m-d'));
+        $stmt->bindValue(':begin', $sprint->beginValue);
+        $stmt->bindValue(':end', $sprint->endValue);
         $stmt->bindValue(':notes_before_md', $sprint->notesBeforeMd);
         $stmt->bindValue(':notes_after_md', $sprint->notesAfterMd);
         $stmt->bindValue(':sprint_id', $sprint->id->value, PDO::PARAM_INT);

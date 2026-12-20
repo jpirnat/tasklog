@@ -29,12 +29,12 @@ final class TasksModel
                 'description' => $task->description,
                 'pointsEstimated' => $task->pointsEstimated,
                 'notesMd' => $task->notesMd,
-                'dateAddedValue' => $task->dateAdded->format('Y-m-d'),
-                'dateAddedText' => $task->dateAdded->format('F j, Y'),
-                'dateCompletedValue' => $task->dateCompleted?->format('Y-m-d') ?? '',
-                'dateCompletedText' => $task->dateCompleted?->format('F j, Y') ?? '',
-                'dateRejectedValue' => $task->dateRejected?->format('Y-m-d') ?? '',
-                'dateRejectedText' => $task->dateRejected?->format('F j, Y') ?? '',
+                'dateAddedValue' => $task->dateAddedValue,
+                'dateAddedText' => $task->dateAddedText,
+                'dateCompletedValue' => $task->dateCompletedValue,
+                'dateCompletedText' => $task->dateCompletedText,
+                'dateRejectedValue' => $task->dateRejectedValue,
+                'dateRejectedText' => $task->dateRejectedText,
             ];
         }
     }
