@@ -35,10 +35,6 @@ final class TasksModel
                 'notesMd' => $task->notesMd,
                 'dateAddedValue' => $task->dateAddedValue,
                 'dateAddedText' => $task->dateAddedText,
-                'dateCompletedValue' => $task->dateCompletedValue,
-                'dateCompletedText' => $task->dateCompletedText,
-                'dateRejectedValue' => $task->dateRejectedValue,
-                'dateRejectedText' => $task->dateRejectedText,
             ];
         }
 

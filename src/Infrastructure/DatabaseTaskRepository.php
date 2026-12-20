@@ -76,6 +76,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                     `task_id`
                 FROM `sprint_tasks`
             )
+            AND `date_completed` IS NULL
+            AND `date_rejected` IS NULL
             ORDER BY
                 `date_added` DESC,
                 `id`'

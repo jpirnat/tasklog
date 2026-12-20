@@ -69,20 +69,8 @@
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateAddedValue' && sortDirection === 'desc',
                         }"
                     >Date Added</th>
-                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
-                        @click="sortBy('dateCompletedValue', 'asc', t => t.dateCompletedValue)"
-                        :class="{
-                            'tasklog-table__header--sorted-asc': sortColumn === 'dateCompletedValue' && sortDirection === 'asc',
-                            'tasklog-table__header--sorted-desc': sortColumn === 'dateCompletedValue' && sortDirection === 'desc',
-                        }"
-                    >Done</th>
-                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
-                        @click="sortBy('dateRejectedValue', 'desc', t => t.dateRejectedValue)"
-                        :class="{
-                            'tasklog-table__header--sorted-asc': sortColumn === 'dateRejectedValue' && sortDirection === 'asc',
-                            'tasklog-table__header--sorted-desc': sortColumn === 'dateRejectedValue' && sortDirection === 'desc',
-                        }"
-                    >Rejected</th>
+                    <th scope="col" class="tasklog-table__center">Done?</th>
+                    <th scope="col" class="tasklog-table__center">Reject</th>
                 </tr>
             </thead>
             <tbody>
@@ -104,16 +92,8 @@
                         v-html="notesHtml(t)"
                     ></td>
                     <td>{{ t.dateAddedText }}</td>
-                    <td class="tasklog-table__center tasklog-table__editable tasklog--tooltip"
-                        v-tooltip="t.dateCompletedText" @click="showEditDateCompletedModal(t)"
-                    >
-                        <template v-if="t.dateCompletedValue">✓</template>
-                    </td>
-                    <td class="tasklog-table__center tasklog-table__editable tasklog--tooltip"
-                        v-tooltip="t.dateRejectedText" @click="showEditDateRejectedModal(t)"
-                    >
-                        <template v-if="t.dateRejectedValue">✓</template>
-                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDateCompletedModal(t)"></td>
+                    <td class="tasklog-table__editable" @click="showEditDateRejectedModal(t)"></td>
                 </tr>
             </tbody>
         </table>

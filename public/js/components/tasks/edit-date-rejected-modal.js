@@ -31,9 +31,15 @@ export default {
     `,
     methods: {
         showModal(task) {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const date = `${year}-${month}-${day}`;
+
             this.task = {
                 id: task.id,
-                dateRejected: task.dateRejected,
+                dateRejected: date,
             };
 
             this.$el.showModal();

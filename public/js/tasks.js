@@ -180,17 +180,19 @@ const app = createApp({
         },
 
         showEditDateCompletedModal(task) {
-            this.$refs.editDateCompletedModal.showModal({
+            const t = {
                 id: task.id,
-                dateCompleted: task.dateCompletedValue,
-            });
+            };
+
+            this.$refs.editDateCompletedModal.showModal(t);
         },
 
         showEditDateRejectedModal(task) {
-            this.$refs.editDateRejectedModal.showModal({
+            const t = {
                 id: task.id,
-                dateRejected: task.dateRejectedValue,
-            });
+            };
+
+            this.$refs.editDateRejectedModal.showModal(t);
         },
     },
 });
