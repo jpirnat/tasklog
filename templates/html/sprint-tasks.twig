@@ -1,0 +1,163 @@
+{% extends "html/base-logged-in.twig" %}
+
+{% block styles %}
+    <link rel="stylesheet" href="/css/sprint.css">
+    <link rel="stylesheet" href="/css/edit-sprint.css">
+    <link rel="stylesheet" href="/css/edit-sprint-task.css">
+    <link rel="stylesheet" href="/css/floating-vue.css">
+{% endblock %}
+
+{% block main %}
+{% verbatim %}
+<main id="app" class="main--padded" v-cloak>
+    <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
+
+    <div class="sprint" v-if="isFirstLoadComplete">
+        <table class="tasklog-table">
+            <caption class="tasklog-table__caption">Sprint Tasks</caption>
+            <thead>
+                <tr>
+                    <th colspan="4"></th>
+                    <th colspan="2">Points</th>
+                    <th colspan="2"></th>
+                    <th colspan="2">Notes</th>
+                </tr>
+                <tr>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('sprintId', 'desc', st => st.sprintId)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'sprintId' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'sprintId' && sortDirection === 'desc',
+                        }"
+                    >Sprint #</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('project', 'asc', st => st.project)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'project' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'project' && sortDirection === 'desc',
+                        }"
+                    >Project</th>
+                    <th scope="col" class="tasklog-table__header--sortable"
+                        @click="sortBy('category', 'asc', st => st.category)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
+                        }"
+                    >Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEstimated', 'desc', st => st.pointsEstimated)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEstimated' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEstimated' && sortDirection === 'desc',
+                        }"
+                    >Estimated</th>
+                    <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
+                        @click="sortBy('pointsEarned', 'desc', st => st.pointsEarned)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'pointsEarned' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'pointsEarned' && sortDirection === 'desc',
+                        }"
+                    >Earned</th>
+                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
+                        @click="sortBy('isExtra', 'asc', st => st.isExtra)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'isExtra' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'isExtra' && sortDirection === 'desc',
+                        }"
+                    >Extra?</th>
+                    <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
+                        @click="sortBy('dateCompletedValue', 'asc', t => t.dateCompletedValue)"
+                        :class="{
+                            'tasklog-table__header--sorted-asc': sortColumn === 'dateCompletedValue' && sortDirection === 'asc',
+                            'tasklog-table__header--sorted-desc': sortColumn === 'dateCompletedValue' && sortDirection === 'desc',
+                        }"
+                    >Done?</th>
+                    <th scope="col">Notes (Before)</th>
+                    <th scope="col">Notes (After)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="st in sprintTasks" :key="st.id">
+                    <td class="tasklog-table__number tasklog-table__editable" @click="showEditSprintModal(st)">
+                        {{ st.sprintId }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditProjectModal(st)">
+                        {{ st.project }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditCategoryModal(st)">
+                        {{ st.category }}
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditDescriptionModal(st)">
+                        {{ st.description }}
+                    </td>
+                    <td class="tasklog-table__number tasklog-table__editable" @click="showEditPointsEstimatedModal(st)">
+                        {{ st.pointsEstimated }}
+                    </td>
+                    <td class="tasklog-table__number tasklog-table__editable" @click="showEditPointsEarnedModal(st)">
+                        {{ st.pointsEarned }}
+                    </td>
+                    <td class="tasklog-table__center tasklog-table__editable" @click="editExtra(st)">
+                        <template v-if="st.isExtra">✓</template>
+                    </td>
+                    <td class="tasklog-table__center" v-tooltip="st.dateCompletedText">
+                        <template v-if="st.dateCompletedValue">✓</template>
+                    </td>
+                    <td class="tasklog-table__editable" @click="showEditNotesBeforeModal(st)"
+                        v-html="notesBeforeHtml(st)"
+                    ></td>
+                    <td class="tasklog-table__editable" @click="showEditNotesAfterModal(st)"
+                        v-html="notesAfterHtml(st)"
+                    ></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <edit-sprint-modal
+        ref="editSprintModal"
+    ></edit-sprint-modal>
+
+    <edit-project-modal
+        ref="editProjectModal"
+    ></edit-project-modal>
+
+    <edit-category-modal
+        ref="editCategoryModal"
+    ></edit-category-modal>
+
+    <edit-description-modal
+        ref="editDescriptionModal"
+    ></edit-description-modal>
+
+    <edit-points-estimated-modal
+        ref="editPointsEstimatedModal"
+    ></edit-points-estimated-modal>
+
+    <edit-points-earned-modal
+        ref="editPointsEarnedModal"
+    ></edit-points-earned-modal>
+
+    <edit-notes-before-modal
+        ref="editNotesBeforeModal"
+    ></edit-notes-before-modal>
+
+    <edit-notes-after-modal
+        ref="editNotesAfterModal"
+    ></edit-notes-after-modal>
+</main>
+{% endverbatim %}
+{% endblock %}
+
+{% block scripts %}
+    <!-- Markdown rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+
+    <!-- Tooltips via Floating Vue -->
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/core@1.8.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.8.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/floating-vue@5.4.0/dist/floating-vue.umd.min.js"></script>
+
+    <script type="module" src="/js/sprint-tasks.js"></script>
+{% endblock %}

@@ -167,6 +167,21 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['GET', '/sprint-tasks', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'sprintTasks',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', '/data/sprint-tasks', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\SprintTasksController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\SprintTasksView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/sprint-tasks/$id/edit-category", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskCategoryController::class,
         'controllerMethod' => 'setData',

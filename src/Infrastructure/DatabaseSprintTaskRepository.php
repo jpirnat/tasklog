@@ -89,6 +89,32 @@ final readonly class DatabaseSprintTaskRepository implements SprintTaskRepositor
     }
 
     /**
+     * Get all sprint tasks.
+     *
+     * @return SprintTask[] Indexed by id. Ordered by sprint desc.
+     */
+    public function getAll(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `sprint_tasks`
+            ORDER BY
+                `sprint_id` DESC,
+                `id`'
+        );
+        $stmt->execute();
+
+        $sprintTasks = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $sprintTasks[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $sprintTasks;
+    }
+
+    /**
      * Save a sprint task.
      */
     public function save(SprintTask $sprintTask): void

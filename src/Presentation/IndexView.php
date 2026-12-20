@@ -73,6 +73,16 @@ final readonly class IndexView
     }
 
     /**
+     * Show the sprint tasks page.
+     */
+    public function sprintTasks(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/sprint-tasks.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
      * Show the tasks page.
      */
     public function tasks(): ResponseInterface

@@ -22,6 +22,13 @@ interface SprintTaskRepositoryInterface
     public function getBySprint(SprintId $sprintId): array;
 
     /**
+     * Get all sprint tasks.
+     *
+     * @return SprintTask[] Indexed by id. Ordered by sprint desc.
+     */
+    public function getAll(): array;
+
+    /**
      * Save a sprint task.
      */
     public function save(SprintTask $sprintTask): void;
