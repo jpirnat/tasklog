@@ -7,6 +7,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Dflydev\FigCookies\FigResponseCookies;
 use Dflydev\FigCookies\SetCookie;
+use Jp\Tasklog\Application\Environments;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -16,6 +17,7 @@ final readonly class SessionMiddleware
 {
     public function __construct(
         private SessionInterface $session,
+        private string $environment,
     ) {}
 
     /**
@@ -35,7 +37,7 @@ final readonly class SessionMiddleware
             ->withValue($this->session->getId())
             ->withPath('/')
             ->withExpires($expires)
-            ->withSecure(false)
+            ->withSecure($this->environment === Environments::PRODUCTION)
             ->withHttpOnly();
         return FigResponseCookies::set($response, $setCookie);
     }

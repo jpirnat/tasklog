@@ -62,7 +62,7 @@
                     >Points</th>
                     <th scope="col">Notes</th>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('dateAddedValue', 'desc', t => t.dateCompletedValue)"
+                        @click="sortBy('dateAddedValue', 'desc', t => t.dateAddedValue)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'dateAddedValue' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateAddedValue' && sortDirection === 'desc',
