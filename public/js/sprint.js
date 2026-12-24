@@ -8,6 +8,7 @@ import EditCategoryModal from './components/sprint-tasks/edit-category-modal.js'
 import EditDescriptionModal from './components/sprint-tasks/edit-description-modal.js';
 import EditPointsEstimatedModal from './components/sprint-tasks/edit-points-estimated-modal.js';
 import EditPointsEarnedModal from './components/sprint-tasks/edit-points-earned-modal.js';
+import EditDateCompletedModal from './components/sprint-tasks/edit-date-completed-modal.js';
 import EditSprintTaskNotesBeforeModal from './components/sprint-tasks/edit-notes-before-modal.js';
 import EditSprintTaskNotesAfterModal from './components/sprint-tasks/edit-notes-after-modal.js';
 
@@ -24,6 +25,7 @@ const app = createApp({
         EditDescriptionModal,
         EditPointsEstimatedModal,
         EditPointsEarnedModal,
+        EditDateCompletedModal,
         EditSprintTaskNotesBeforeModal,
         EditSprintTaskNotesAfterModal,
     },
@@ -187,6 +189,13 @@ const app = createApp({
             if (data.redirect) {
                 window.location.assign(data.redirect);
             }
+        },
+
+        showEditDateCompletedModal(sprintTask) {
+            this.$refs.editDateCompletedModal.showModal({
+                id: sprintTask.id,
+                dateCompleted: sprintTask.dateCompletedValue,
+            });
         },
 
         showEditSprintTaskNotesBeforeModal(sprintTask) {

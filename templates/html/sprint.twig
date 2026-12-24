@@ -135,7 +135,9 @@
                     <td class="tasklog-table__center tasklog-table__editable" @click="editExtra(st)">
                         <template v-if="st.isExtra">✓</template>
                     </td>
-                    <td class="tasklog-table__center tasklog--tooltip" v-tooltip="st.dateCompletedText">
+                    <td class="tasklog-table__center tasklog-table__editable tasklog--tooltip"
+                        v-tooltip="st.dateCompletedText" @click="showEditDateCompletedModal(st)"
+                    >
                         <template v-if="st.dateCompletedValue">✓</template>
                     </td>
                     <td class="tasklog-table__editable" @click="showEditSprintTaskNotesBeforeModal(st)"
@@ -180,6 +182,10 @@
     <edit-points-earned-modal
         ref="editPointsEarnedModal"
     ></edit-points-earned-modal>
+
+    <edit-date-completed-modal
+        ref="editDateCompletedModal"
+    ></edit-date-completed-modal>
 
     <edit-sprint-task-notes-before-modal
         ref="editSprintTaskNotesBeforeModal"
