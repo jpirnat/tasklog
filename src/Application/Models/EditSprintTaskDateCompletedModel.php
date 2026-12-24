@@ -10,6 +10,7 @@ use Jp\Tasklog\Domain\DailyEntries\DailyEntryRepositoryInterface;
 use Jp\Tasklog\Domain\SprintTasks\SprintTaskId;
 use Jp\Tasklog\Domain\SprintTasks\SprintTaskNotFoundException;
 use Jp\Tasklog\Domain\SprintTasks\SprintTaskRepositoryInterface;
+use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 
 final class EditSprintTaskDateCompletedModel
 {
@@ -18,6 +19,7 @@ final class EditSprintTaskDateCompletedModel
 
     public function __construct(
         private readonly SprintTaskRepositoryInterface $sprintTaskRepository,
+        private readonly TaskRepositoryInterface $taskRepository,
         private readonly DailyEntryRepositoryInterface $entryRepository,
     ) {}
 
@@ -57,6 +59,15 @@ final class EditSprintTaskDateCompletedModel
 
         $sprintTask->dateCompleted = $dateCompleted;
         $this->sprintTaskRepository->save($sprintTask);
+
+        // Propagate the change to the task IF the task is not already completed.
+        if ($dateCompleted) {
+            $task = $this->taskRepository->getById($sprintTask->taskId);
+            if (!$task->dateCompleted) {
+                $task->dateCompleted = $dateCompleted;
+                $this->taskRepository->save($task);
+            }
+        }
 
         if ($addEntry && $dateCompleted) {
             $entry = DailyEntry::createFromSprintTask($dateCompleted, $sprintTask);

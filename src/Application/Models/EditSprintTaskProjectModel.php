@@ -6,6 +6,7 @@ namespace Jp\Tasklog\Application\Models;
 use Jp\Tasklog\Domain\SprintTasks\SprintTaskId;
 use Jp\Tasklog\Domain\SprintTasks\SprintTaskNotFoundException;
 use Jp\Tasklog\Domain\SprintTasks\SprintTaskRepositoryInterface;
+use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 
 final class EditSprintTaskProjectModel
 {
@@ -14,6 +15,7 @@ final class EditSprintTaskProjectModel
 
     public function __construct(
         private readonly SprintTaskRepositoryInterface $sprintTaskRepository,
+        private readonly TaskRepositoryInterface $taskRepository,
     ) {}
 
     /**
@@ -38,6 +40,11 @@ final class EditSprintTaskProjectModel
 
         $sprintTask->project = $project;
         $this->sprintTaskRepository->save($sprintTask);
+
+        // Propagate the change to the task.
+        $task = $this->taskRepository->getById($sprintTask->taskId);
+        $task->project = $project;
+        $this->taskRepository->save($task);
 
         $this->sprintTaskEdited = true;
     }
