@@ -12,7 +12,7 @@ use Jp\Tasklog\Domain\DailyEntries\DailyEntryRepositoryInterface;
 final class EditDailyEntryDateModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $entryEdited = false;
 
     public function __construct(
         private readonly DailyEntryRepositoryInterface $entryRepository,
@@ -24,7 +24,7 @@ final class EditDailyEntryDateModel
     public function setData(int $entryId, string $date): void
     {
         $this->message = '';
-        $this->redirect = '';
+        $this->entryEdited = false;
 
         if (!$entryId) {
             $this->message = 'Please edit a valid entry.';
@@ -52,6 +52,6 @@ final class EditDailyEntryDateModel
         $entry->date = $date;
         $this->entryRepository->save($entry);
 
-        $this->redirect = '/daily';
+        $this->entryEdited = true;
     }
 }

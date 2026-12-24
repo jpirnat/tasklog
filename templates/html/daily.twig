@@ -90,18 +90,22 @@
 
     <edit-date-modal
         ref="editDateModal"
+        @entry-edited="loadData"
     ></edit-date-modal>
 
     <edit-project-modal
         ref="editProjectModal"
+        @entry-edited="loadData"
     ></edit-project-modal>
 
     <edit-category-modal
         ref="editCategoryModal"
+        @entry-edited="loadData"
     ></edit-category-modal>
 
     <edit-description-modal
         ref="editDescriptionModal"
+        @entry-edited="loadData"
     ></edit-description-modal>
 </main>
 {% endverbatim %}

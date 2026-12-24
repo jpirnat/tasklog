@@ -1,5 +1,6 @@
 export default {
     name: 'edit-description-modal',
+    emits: ['entryEdited'],
     data() {
         return {
             entry: {
@@ -75,8 +76,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.entryEdited) {
+                this.$el.close();
+                this.$emit('entryEdited');
             }
         },
 

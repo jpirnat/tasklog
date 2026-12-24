@@ -20,7 +20,7 @@ final readonly class EditDailyEntryDateView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'entryEdited' => $this->model->entryEdited,
         ]]);
     }
 }
