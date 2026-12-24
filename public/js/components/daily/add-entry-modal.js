@@ -1,9 +1,16 @@
 export default {
     name: 'add-entry-modal',
+    emits: ['entryAdded'],
     data() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const date = `${year}-${month}-${day}`;
+
         return {
             entry: {
-                date: '',
+                date: date,
                 project: '',
                 category: '',
                 description: '',
@@ -63,18 +70,7 @@ export default {
     `,
     methods: {
         showModal() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const date = `${year}-${month}-${day}`;
-
-            this.entry = {
-                date: date,
-                project: '',
-                category: '',
-                description: '',
-            };
+            this.entry.description = '';
 
             this.$el.showModal();
         },
@@ -111,8 +107,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.entryAdded) {
+                this.$el.close();
+                this.$emit('entryAdded');
             }
         },
 

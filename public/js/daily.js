@@ -58,23 +58,27 @@ const app = createApp({
             return filteredEntries;
         }
     },
-    async created() {
-        const response = await fetch('/data/daily', {
-            credentials: 'same-origin',
-        })
-        .then(response => response.json());
-
-        this.isFirstLoadComplete = true;
-
-        if (!response.data) {
-            return;
-        }
-
-        const data = response.data;
-
-        this.entries = data.entries;
+    created() {
+        this.loadData();
     },
     methods: {
+        async loadData() {
+            const response = await fetch('/data/daily', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            this.isFirstLoadComplete = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            this.entries = data.entries;
+        },
+
         showAddEntryModal() {
             this.$refs.addEntryModal.showModal();
         },

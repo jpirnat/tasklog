@@ -12,7 +12,7 @@ use Jp\Tasklog\Domain\DailyEntries\DailyEntryRepositoryInterface;
 final class AddDailyEntryModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $entryAdded = false;
 
     public function __construct(
         private readonly DailyEntryRepositoryInterface $entryRepository,
@@ -28,7 +28,7 @@ final class AddDailyEntryModel
         string $description,
     ): void {
         $this->message = '';
-        $this->redirect = '';
+        $this->entryAdded = false;
 
         if (!$date) {
             $this->message = 'Please enter a date.';
@@ -57,6 +57,6 @@ final class AddDailyEntryModel
         );
         $this->entryRepository->save($entry);
 
-        $this->redirect = '/daily';
+        $this->entryAdded = true;
     }
 }
