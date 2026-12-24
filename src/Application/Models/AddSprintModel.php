@@ -12,7 +12,7 @@ use Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface;
 final class AddSprintModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $sprintAdded = false;
 
     public function __construct(
         private readonly SprintRepositoryInterface $sprintRepository,
@@ -27,7 +27,7 @@ final class AddSprintModel
         string $notesBefore,
     ): void {
         $this->message = '';
-        $this->redirect = '';
+        $this->sprintAdded = false;
 
         if (!$begin) {
             $this->message = 'Please enter a begin date.';
@@ -61,6 +61,6 @@ final class AddSprintModel
 
         $this->sprintRepository->save($sprint);
 
-        $this->redirect = '/sprints';
+        $this->sprintAdded = true;
     }
 }

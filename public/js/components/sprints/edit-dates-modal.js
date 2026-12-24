@@ -1,5 +1,6 @@
 export default {
     name: 'edit-dates-modal',
+    emits: ['sprintEdited'],
     data() {
         return {
             sprint: {
@@ -83,8 +84,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintEdited) {
+                this.$el.close();
+                this.$emit('sprintEdited');
             }
         },
 

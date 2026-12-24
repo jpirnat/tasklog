@@ -20,7 +20,7 @@ final readonly class EditSprintNotesAfterView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'sprintEdited' => $this->model->sprintEdited,
         ]]);
     }
 }

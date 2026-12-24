@@ -97,18 +97,22 @@
 
     <add-sprint-modal
         ref="addSprintModal"
+        @sprint-added="loadData"
     ></add-sprint-modal>
 
     <edit-dates-modal
         ref="editDatesModal"
+        @sprint-edited="loadData"
     ></edit-dates-modal>
 
     <edit-notes-before-modal
         ref="editNotesBeforeModal"
+        @sprint-edited="loadData"
     ></edit-notes-before-modal>
 
     <edit-notes-after-modal
         ref="editNotesAfterModal"
+        @sprint-edited="loadData"
     ></edit-notes-after-modal>
 </main>
 {% endverbatim %}

@@ -20,7 +20,7 @@ final readonly class AddSprintView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'sprintAdded' => $this->model->sprintAdded,
         ]]);
     }
 }

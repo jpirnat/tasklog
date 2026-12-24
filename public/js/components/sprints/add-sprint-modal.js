@@ -1,5 +1,6 @@
 export default {
     name: 'add-sprint-modal',
+    emits: ['sprintAdded'],
     data() {
         return {
             sprint: {
@@ -91,8 +92,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintAdded) {
+                this.$el.close();
+                this.$emit('sprintAdded');
             }
         },
 

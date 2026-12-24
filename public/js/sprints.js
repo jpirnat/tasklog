@@ -24,25 +24,29 @@ const app = createApp({
             sortDirection: 'desc',
         };
     },
-    async created() {
-        const response = await fetch('/data/sprints', {
-            credentials: 'same-origin',
-        })
-        .then(response => response.json());
-
-        this.isFirstLoadComplete = true;
-
-        if (!response.data) {
-            return;
-        }
-
-        const data = response.data;
-
-        this.sprints = data.sprints;
-        this.defaultBegin = data.defaultBegin;
-        this.defaultEnd = data.defaultEnd;
+    created() {
+        this.loadData();
     },
     methods: {
+        async loadData() {
+            const response = await fetch('/data/sprints', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            this.isFirstLoadComplete = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            this.sprints = data.sprints;
+            this.defaultBegin = data.defaultBegin;
+            this.defaultEnd = data.defaultEnd;
+        },
+
         showAddSprintModal() {
             this.$refs.addSprintModal.showModal(
                 this.defaultBegin,

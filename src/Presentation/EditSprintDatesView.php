@@ -20,7 +20,7 @@ final readonly class EditSprintDatesView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'sprintEdited' => $this->model->sprintEdited,
         ]]);
     }
 }
