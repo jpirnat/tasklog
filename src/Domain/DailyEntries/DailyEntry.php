@@ -5,6 +5,8 @@ namespace Jp\Tasklog\Domain\DailyEntries;
 
 use DateTimeImmutable;
 use Jp\Tasklog\Domain\Sprints\SprintId;
+use Jp\Tasklog\Domain\SprintTasks\SprintTask;
+use Jp\Tasklog\Domain\Tasks\Task;
 use Jp\Tasklog\Domain\Tasks\TaskId;
 use function mb_substr;
 use function mb_trim;
@@ -44,5 +46,31 @@ final class DailyEntry
         $this->project = $project;
         $this->category = $category;
         $this->description = $description;
+    }
+
+    public static function createFromTask(Task $task): self
+    {
+        return new self(
+            new DailyEntryId(),
+            $task->dateCompleted,
+            null,
+            $task->id,
+            $task->project,
+            $task->category,
+            $task->description,
+        );
+    }
+
+    public static function createFromSprintTask(SprintTask $sprintTask): self
+    {
+        return new self(
+            new DailyEntryId(),
+            $sprintTask->dateCompleted,
+            $sprintTask->sprintId,
+            $sprintTask->taskId,
+            $sprintTask->project,
+            $sprintTask->category,
+            $sprintTask->description,
+        );
     }
 }

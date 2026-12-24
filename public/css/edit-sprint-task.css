@@ -11,6 +11,13 @@
     cursor: pointer;
 }
 
+.edit-sprint-task__block--entry {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 0.5rem;
+}
+
 .edit-sprint-task__label {
     width: 5rem;
 }

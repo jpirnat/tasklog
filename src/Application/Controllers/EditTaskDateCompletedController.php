@@ -22,10 +22,12 @@ final readonly class EditTaskDateCompletedController
 
         $taskId = (int) ($request->getAttribute('id') ?? 0);
         $dateCompleted = (string) ($data['dateCompleted'] ?? '');
+        $addEntry = (bool) ($data['addEntry'] ?? false);
 
         $this->model->setData(
             $taskId,
             $dateCompleted,
+            $addEntry,
         );
     }
 }

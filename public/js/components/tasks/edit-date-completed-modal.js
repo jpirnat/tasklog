@@ -5,6 +5,7 @@ export default {
             task: {
                 id: 0,
                 dateCompleted: '',
+                addEntry: true,
             },
         };
     },
@@ -17,6 +18,13 @@ export default {
                     <input type="date" class="edit-task__input--date" name="dateCompleted"
                         v-model="task.dateCompleted"
                     />
+                </label>
+
+                <label class="edit-task__block--entry">
+                    <input type="checkbox" name="addEntry"
+                        v-model="task.addEntry"
+                    />
+                    <span>Add Daily Entry</span>
                 </label>
             </div>
             <div class="tasklog-dialog__actions">
@@ -40,6 +48,7 @@ export default {
             this.task = {
                 id: task.id,
                 dateCompleted: date,
+                addEntry: true,
             };
 
             this.$el.showModal();
@@ -54,6 +63,7 @@ export default {
                 },
                 body: JSON.stringify({
                     dateCompleted: this.task.dateCompleted,
+                    addEntry: this.task.addEntry,
                 }),
             })
             .then(response => response.json());

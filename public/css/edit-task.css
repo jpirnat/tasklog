@@ -11,6 +11,13 @@
     cursor: pointer;
 }
 
+.edit-task__block--entry {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 0.5rem;
+}
+
 .edit-task__label {
     width: 5rem;
 }

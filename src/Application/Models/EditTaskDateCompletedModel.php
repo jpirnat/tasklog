@@ -5,6 +5,8 @@ namespace Jp\Tasklog\Application\Models;
 
 use DateMalformedStringException;
 use DateTimeImmutable;
+use Jp\Tasklog\Domain\DailyEntries\DailyEntry;
+use Jp\Tasklog\Domain\DailyEntries\DailyEntryRepositoryInterface;
 use Jp\Tasklog\Domain\Tasks\TaskId;
 use Jp\Tasklog\Domain\Tasks\TaskNotFoundException;
 use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
@@ -16,12 +18,13 @@ final class EditTaskDateCompletedModel
 
     public function __construct(
         private readonly TaskRepositoryInterface $taskRepository,
+        private readonly DailyEntryRepositoryInterface $entryRepository,
     ) {}
 
     /**
      * Edit a task's date completed.
      */
-    public function setData(int $taskId, string $dateCompleted): void
+    public function setData(int $taskId, string $dateCompleted, bool $addEntry): void
     {
         $this->message = '';
         $this->redirect = '';
@@ -49,6 +52,11 @@ final class EditTaskDateCompletedModel
 
         $task->dateCompleted = $dateCompleted;
         $this->taskRepository->save($task);
+
+        if ($addEntry) {
+            $entry = DailyEntry::createFromTask($task);
+            $this->entryRepository->save($entry);
+        }
 
         $this->redirect = '/tasks';
     }
