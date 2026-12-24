@@ -37,6 +37,17 @@ header {
     flex: 1;
 }
 
+.logout-button {
+    border: 0;
+    padding: 1rem;
+    background: none;
+    color: white;
+}
+.logout-button:hover {
+    background-color: black;
+    cursor: pointer;
+}
+
 main {
     flex: 1;
 }
@@ -120,8 +131,8 @@ footer {
 }
 
 .tasklog-table__header--sortable:hover {
-    cursor: pointer;
     background-color: #ddd;
+    cursor: pointer;
 }
 .tasklog-table__header--sorted-asc::after {
     margin-left: 8px;

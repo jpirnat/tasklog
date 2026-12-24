@@ -97,7 +97,7 @@ return [
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],
 
-    ['GET', '/logout', [
+    ['POST', '/logout', [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\LogoutController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\LogoutView::class,
