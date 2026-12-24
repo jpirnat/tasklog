@@ -42,6 +42,7 @@ final readonly class LoginService
         );
 
         // Log the user in.
+        $this->session->migrate(true);
         $this->session->set(SessionVariables::USER_ID, $userId->value);
 
         // Create a login token for the user.
@@ -64,6 +65,7 @@ final readonly class LoginService
         );
 
         // Log the user in.
+        $this->session->migrate(true);
         $this->session->set(SessionVariables::USER_ID, $loginToken->userId->value);
 
         // Extend the login token's expiration date.
