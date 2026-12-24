@@ -51,30 +51,34 @@ const app = createApp({
             return this.mdToHtml(this.sprint.notesAfterMd);
         },
     },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        })
-        .then(response => response.json());
-
-        this.isFirstLoadComplete = true;
-
-        if (!response.data) {
-            return;
-        }
-
-        const data = response.data;
-
-        if (data.redirect) {
-            window.location.assign(data.redirect);
-        }
-
-        this.sprint = data.sprint;
-        this.sprintTasks = data.sprintTasks;
+    created() {
+        this.loadData();
     },
     methods: {
+        async loadData() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            })
+                .then(response => response.json());
+
+            this.isFirstLoadComplete = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
+
+            this.sprint = data.sprint;
+            this.sprintTasks = data.sprintTasks;
+        },
+
         showEditDatesModal(sprint) {
             this.$refs.editDatesModal.showModal({
                 id: sprint.id,
@@ -186,8 +190,8 @@ const app = createApp({
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintTaskEdited) {
+                this.loadData();
             }
         },
 

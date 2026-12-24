@@ -20,7 +20,7 @@ final readonly class AddSprintTaskView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'sprintTaskAdded' => $this->model->sprintTaskAdded,
         ]]);
     }
 }

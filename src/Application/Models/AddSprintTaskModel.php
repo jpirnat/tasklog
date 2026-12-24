@@ -16,7 +16,7 @@ use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 final class AddSprintTaskModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $sprintTaskAdded = false;
 
     public function __construct(
         private readonly SprintRepositoryInterface $sprintRepository,
@@ -32,7 +32,7 @@ final class AddSprintTaskModel
         int $taskId,
     ): void {
         $this->message = '';
-        $this->redirect = '';
+        $this->sprintTaskAdded = false;
 
         if (!$sprintId) {
             $this->message = 'Please select a valid sprint.';
@@ -77,6 +77,6 @@ final class AddSprintTaskModel
 
         $this->sprintTaskRepository->save($sprintTask);
 
-        $this->redirect = '/tasks';
+        $this->sprintTaskAdded = true;
     }
 }

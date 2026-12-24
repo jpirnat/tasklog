@@ -20,7 +20,7 @@ final readonly class EditSprintTaskCategoryView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'sprintTaskEdited' => $this->model->sprintTaskEdited,
         ]]);
     }
 }

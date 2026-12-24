@@ -1,5 +1,6 @@
 export default {
     name: 'edit-description-modal',
+    emits: ['sprintTaskEdited'],
     data() {
         return {
             sprintTask: {
@@ -75,8 +76,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintTaskEdited) {
+                this.$el.close();
+                this.$emit('sprintTaskEdited');
             }
         },
 

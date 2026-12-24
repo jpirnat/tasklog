@@ -1,5 +1,6 @@
 export default {
     name: 'edit-notes-before-modal',
+    emits: ['sprintTaskEdited'],
     data() {
         return {
             sprintTask: {
@@ -64,8 +65,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintTaskEdited) {
+                this.$el.close();
+                this.$emit('sprintTaskEdited');
             }
         },
 

@@ -138,38 +138,47 @@
 
     <edit-sprint-modal
         ref="editSprintModal"
+        @sprint-task-edited="loadData"
     ></edit-sprint-modal>
 
     <edit-project-modal
         ref="editProjectModal"
+        @sprint-task-edited="loadData"
     ></edit-project-modal>
 
     <edit-category-modal
         ref="editCategoryModal"
+        @sprint-task-edited="loadData"
     ></edit-category-modal>
 
     <edit-description-modal
         ref="editDescriptionModal"
+        @sprint-task-edited="loadData"
     ></edit-description-modal>
 
     <edit-points-estimated-modal
         ref="editPointsEstimatedModal"
+        @sprint-task-edited="loadData"
     ></edit-points-estimated-modal>
 
     <edit-points-earned-modal
         ref="editPointsEarnedModal"
+        @sprint-task-edited="loadData"
     ></edit-points-earned-modal>
 
     <edit-date-completed-modal
         ref="editDateCompletedModal"
+        @sprint-task-edited="loadData"
     ></edit-date-completed-modal>
 
     <edit-notes-before-modal
         ref="editNotesBeforeModal"
+        @sprint-task-edited="loadData"
     ></edit-notes-before-modal>
 
     <edit-notes-after-modal
         ref="editNotesAfterModal"
+        @sprint-task-edited="loadData"
     ></edit-notes-after-modal>
 </main>
 {% endverbatim %}

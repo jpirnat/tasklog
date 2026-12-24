@@ -73,28 +73,32 @@ const app = createApp({
             return filteredSprintTasks;
         }
     },
-    async created() {
-        const response = await fetch('/data/sprint-tasks', {
-            credentials: 'same-origin',
-        })
-        .then(response => response.json());
-
-        this.isFirstLoadComplete = true;
-
-        if (!response.data) {
-            return;
-        }
-
-        const data = response.data;
-
-        if (data.redirect) {
-            window.location.assign(data.redirect);
-        }
-
-        this.sprintTasks = data.sprintTasks;
-        this.sprints = data.sprints;
+    created() {
+        this.loadData();
     },
     methods: {
+        async loadData() {
+            const response = await fetch('/data/sprint-tasks', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            this.isFirstLoadComplete = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
+
+            this.sprintTasks = data.sprintTasks;
+            this.sprints = data.sprints;
+        },
+
         sortBy(column, defaultDirection, sortValueCallback) {
             if (this.sortColumn !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
@@ -199,8 +203,8 @@ const app = createApp({
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintTaskEdited) {
+                this.loadData();
             }
         },
 

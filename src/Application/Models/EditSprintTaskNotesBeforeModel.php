@@ -10,7 +10,7 @@ use Jp\Tasklog\Domain\SprintTasks\SprintTaskRepositoryInterface;
 final class EditSprintTaskNotesBeforeModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $sprintTaskEdited = false;
 
     public function __construct(
         private readonly SprintTaskRepositoryInterface $sprintTaskRepository,
@@ -22,7 +22,7 @@ final class EditSprintTaskNotesBeforeModel
     public function setData(int $sprintTaskId, string $notesBeforeMd): void
     {
         $this->message = '';
-        $this->redirect = '';
+        $this->sprintTaskEdited = false;
 
         if (!$sprintTaskId) {
             $this->message = 'Please edit a valid sprint task.';
@@ -39,7 +39,6 @@ final class EditSprintTaskNotesBeforeModel
         $sprintTask->notesBeforeMd = $notesBeforeMd;
         $this->sprintTaskRepository->save($sprintTask);
 
-        $sId = $sprintTask->sprintId->value;
-        $this->redirect = "/sprints/$sId";
+        $this->sprintTaskEdited = true;
     }
 }

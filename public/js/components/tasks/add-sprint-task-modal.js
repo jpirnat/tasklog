@@ -1,5 +1,6 @@
 export default {
     name: 'add-sprint-task-modal',
+    emits: ['sprintTaskAdded'],
     data() {
         return {
             sprintTask: {
@@ -81,8 +82,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.sprintTaskAdded) {
+                this.$el.close();
+                this.$emit('sprintTaskAdded');
             }
         },
 

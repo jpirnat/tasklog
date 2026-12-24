@@ -14,7 +14,7 @@ use Jp\Tasklog\Domain\SprintTasks\SprintTaskRepositoryInterface;
 final class EditSprintTaskDateCompletedModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $sprintTaskEdited = false;
 
     public function __construct(
         private readonly SprintTaskRepositoryInterface $sprintTaskRepository,
@@ -27,7 +27,7 @@ final class EditSprintTaskDateCompletedModel
     public function setData(int $sprintTaskId, string $dateCompleted, bool $addEntry): void
     {
         $this->message = '';
-        $this->redirect = '';
+        $this->sprintTaskEdited = false;
 
         if (!$sprintTaskId) {
             $this->message = 'Please edit a valid sprint task.';
@@ -63,6 +63,6 @@ final class EditSprintTaskDateCompletedModel
             $this->entryRepository->save($entry);
         }
 
-        $this->redirect = '/sprint-tasks';
+        $this->sprintTaskEdited = true;
     }
 }

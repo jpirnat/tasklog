@@ -153,46 +153,57 @@
 
     <edit-dates-modal
         ref="editDatesModal"
+        @sprint-edited="loadData"
     ></edit-dates-modal>
 
     <edit-sprint-notes-before-modal
         ref="editSprintNotesBeforeModal"
+        @sprint-edited="loadData"
     ></edit-sprint-notes-before-modal>
 
     <edit-sprint-notes-after-modal
         ref="editSprintNotesAfterModal"
+        @sprint-edited="loadData"
     ></edit-sprint-notes-after-modal>
 
     <edit-project-modal
         ref="editProjectModal"
+        @sprint-task-edited="loadData"
     ></edit-project-modal>
 
     <edit-category-modal
         ref="editCategoryModal"
+        @sprint-task-edited="loadData"
     ></edit-category-modal>
 
     <edit-description-modal
         ref="editDescriptionModal"
+        @sprint-task-edited="loadData"
     ></edit-description-modal>
 
     <edit-points-estimated-modal
         ref="editPointsEstimatedModal"
+        @sprint-task-edited="loadData"
     ></edit-points-estimated-modal>
 
     <edit-points-earned-modal
         ref="editPointsEarnedModal"
+        @sprint-task-edited="loadData"
     ></edit-points-earned-modal>
 
     <edit-date-completed-modal
         ref="editDateCompletedModal"
+        @sprint-task-edited="loadData"
     ></edit-date-completed-modal>
 
     <edit-sprint-task-notes-before-modal
         ref="editSprintTaskNotesBeforeModal"
+        @sprint-task-edited="loadData"
     ></edit-sprint-task-notes-before-modal>
 
     <edit-sprint-task-notes-after-modal
         ref="editSprintTaskNotesAfterModal"
+        @sprint-task-edited="loadData"
     ></edit-sprint-task-notes-after-modal>
 </main>
 {% endverbatim %}
