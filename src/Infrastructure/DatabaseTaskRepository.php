@@ -94,6 +94,60 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
     }
 
     /**
+     * Get completed tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date completed desc.
+     */
+    public function getCompleted(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `tasks`
+            WHERE `date_completed` IS NOT NULL
+            ORDER BY
+                `date_completed` DESC,
+                `id`'
+        );
+        $stmt->execute();
+
+        $tasks = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $tasks[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $tasks;
+    }
+
+    /**
+     * Get rejected tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date rejected desc.
+     */
+    public function getRejected(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `tasks`
+            WHERE `date_rejected` IS NOT NULL
+            ORDER BY
+                `date_rejected` DESC,
+                `id`'
+        );
+        $stmt->execute();
+
+        $tasks = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $tasks[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $tasks;
+    }
+
+    /**
      * Get all tasks.
      *
      * @return Task[] Indexed by id. Ordered by date added desc.

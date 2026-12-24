@@ -91,4 +91,24 @@ final readonly class IndexView
 
         return new HtmlResponse($content);
     }
+
+    /**
+     * Show the completed tasks page.
+     */
+    public function tasksCompleted(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/tasks-completed.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
+     * Show the rejected tasks page.
+     */
+    public function tasksRejected(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/tasks-rejected.twig');
+
+        return new HtmlResponse($content);
+    }
 }

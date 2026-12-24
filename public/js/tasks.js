@@ -10,9 +10,6 @@ import EditNotesModal from './components/tasks/edit-notes-modal.js';
 import EditDateCompletedModal from './components/tasks/edit-date-completed-modal.js';
 import EditDateRejectedModal from './components/tasks/edit-date-rejected-modal.js';
 
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
-
 const app = createApp({
     components: {
         AddTaskModal,
@@ -24,9 +21,6 @@ const app = createApp({
         EditNotesModal,
         EditDateCompletedModal,
         EditDateRejectedModal,
-    },
-    directives: {
-        tooltip: vTooltip,
     },
     data() {
         return {

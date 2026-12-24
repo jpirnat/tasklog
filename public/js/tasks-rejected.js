@@ -1,0 +1,151 @@
+const { createApp } = Vue;
+
+import EditProjectModal from './components/tasks/edit-project-modal.js';
+import EditCategoryModal from './components/tasks/edit-category-modal.js';
+import EditDescriptionModal from './components/tasks/edit-description-modal.js';
+import EditPointsEstimatedModal from './components/tasks/edit-points-estimated-modal.js';
+import EditNotesModal from './components/tasks/edit-notes-modal.js';
+
+const app = createApp({
+    components: {
+        EditProjectModal,
+        EditCategoryModal,
+        EditDescriptionModal,
+        EditPointsEstimatedModal,
+        EditNotesModal,
+    },
+    data() {
+        return {
+            isFirstLoadComplete: false,
+
+            tasks: [],
+
+            filterProject: '',
+            filterCategory: '',
+            filterDescription: '',
+            sortColumn: 'dateRejectedValue',
+            sortDirection: 'desc',
+        };
+    },
+    computed: {
+        filteredTasks() {
+            let filteredTasks = this.tasks;
+
+            const filterProject = this.filterProject.toLowerCase();
+            if (filterProject) {
+                filteredTasks = filteredTasks.filter(t => {
+                    const project = t.project.toLowerCase();
+                    return project.includes(filterProject);
+                });
+            }
+
+            const filterCategory = this.filterCategory.toLowerCase();
+            if (filterCategory) {
+                filteredTasks = filteredTasks.filter(t => {
+                    const category = t.category.toLowerCase();
+                    return category.includes(filterCategory);
+                });
+            }
+
+            const filterDescription = this.filterDescription.toLowerCase();
+            if (filterDescription) {
+                filteredTasks = filteredTasks.filter(t => {
+                    const description = t.description.toLowerCase();
+                    return description.includes(filterDescription);
+                });
+            }
+
+            return filteredTasks;
+        }
+    },
+    created() {
+        this.loadData();
+    },
+    methods: {
+        async loadData() {
+            const response = await fetch('/data/tasks/rejected', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            this.isFirstLoadComplete = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            this.tasks = data.tasks;
+        },
+
+        sortBy(column, defaultDirection, sortValueCallback) {
+            if (this.sortColumn !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                this.sortColumn = column;
+                this.sortDirection = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            this.tasks.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+        },
+
+        showEditProjectModal(task) {
+            this.$refs.editProjectModal.showModal({
+                id: task.id,
+                project: task.project,
+            });
+        },
+
+        showEditCategoryModal(task) {
+            this.$refs.editCategoryModal.showModal({
+                id: task.id,
+                category: task.category,
+            });
+        },
+
+        showEditDescriptionModal(task) {
+            this.$refs.editDescriptionModal.showModal({
+                id: task.id,
+                description: task.description,
+            });
+        },
+
+        showEditPointsEstimatedModal(task) {
+            this.$refs.editPointsEstimatedModal.showModal({
+                id: task.id,
+                pointsEstimated: task.pointsEstimated,
+            });
+        },
+
+        showEditNotesModal(task) {
+            this.$refs.editNotesModal.showModal({
+                id: task.id,
+                notesMd: task.notesMd,
+            });
+        },
+
+        mdToHtml(markdown) {
+            const parsed = marked.parse(markdown);
+            return DOMPurify.sanitize(parsed);
+        },
+
+        notesHtml(task) {
+            return this.mdToHtml(task.notesMd);
+        },
+    },
+});
+
+app.mount('#app');

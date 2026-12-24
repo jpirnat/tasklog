@@ -293,6 +293,21 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['GET', '/tasks/completed', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'tasksCompleted',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', '/data/tasks/completed', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\TasksCompletedController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\TasksCompletedView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/tasks/$id/edit-category", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskCategoryController::class,
         'controllerMethod' => 'setData',
@@ -345,6 +360,21 @@ return [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditTaskProjectController::class,
         'controllerMethod' => 'setData',
         'viewClass' => \Jp\Tasklog\Presentation\EditTaskProjectView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
+    ['GET', '/tasks/rejected', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'tasksRejected',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', '/data/tasks/rejected', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\TasksRejectedController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\TasksRejectedView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],

@@ -20,6 +20,20 @@ interface TaskRepositoryInterface
     public function getUnscheduled(): array;
 
     /**
+     * Get completed tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date completed desc.
+     */
+    public function getCompleted(): array;
+
+    /**
+     * Get rejected tasks.
+     *
+     * @return Task[] Indexed by id. Ordered by date rejected desc.
+     */
+    public function getRejected(): array;
+
+    /**
      * Get all tasks.
      *
      * @return Task[] Indexed by id. Ordered by date added desc.
