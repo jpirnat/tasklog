@@ -14,7 +14,7 @@ use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 final class EditTaskDateCompletedModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $taskEdited = false;
 
     public function __construct(
         private readonly TaskRepositoryInterface $taskRepository,
@@ -27,7 +27,7 @@ final class EditTaskDateCompletedModel
     public function setData(int $taskId, string $dateCompleted, bool $addEntry): void
     {
         $this->message = '';
-        $this->redirect = '';
+        $this->taskEdited = false;
 
         if (!$taskId) {
             $this->message = 'Please edit a valid task.';
@@ -63,6 +63,6 @@ final class EditTaskDateCompletedModel
             $this->entryRepository->save($entry);
         }
 
-        $this->redirect = '/tasks';
+        $this->taskEdited = true;
     }
 }

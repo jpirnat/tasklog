@@ -20,7 +20,7 @@ final readonly class AddTaskView
     {
         return new JsonResponse(['data' => [
             'message' => $this->model->message,
-            'redirect' => $this->model->redirect,
+            'taskAdded' => $this->model->taskAdded,
         ]]);
     }
 }

@@ -11,7 +11,7 @@ use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 final class AddTaskModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $taskAdded = false;
 
     public function __construct(
         private readonly TaskRepositoryInterface $taskRepository,
@@ -28,7 +28,7 @@ final class AddTaskModel
         string $notes,
     ): void {
         $this->message = '';
-        $this->redirect = '';
+        $this->taskAdded = false;
 
         if (!$description) {
             $this->message = 'Please enter a task description.';
@@ -49,6 +49,6 @@ final class AddTaskModel
 
         $this->taskRepository->save($task);
 
-        $this->redirect = '/tasks';
+        $this->taskAdded = true;
     }
 }

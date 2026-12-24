@@ -73,24 +73,28 @@ const app = createApp({
             return filteredTasks;
         }
     },
-    async created() {
-        const response = await fetch('/data/tasks', {
-            credentials: 'same-origin',
-        })
-        .then(response => response.json());
-
-        this.isFirstLoadComplete = true;
-
-        if (!response.data) {
-            return;
-        }
-
-        const data = response.data;
-
-        this.tasks = data.tasks;
-        this.sprints = data.sprints;
+    created() {
+        this.loadData();
     },
     methods: {
+        async loadData() {
+            const response = await fetch('/data/tasks', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            this.isFirstLoadComplete = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            this.tasks = data.tasks;
+            this.sprints = data.sprints;
+        },
+
         showAddTaskModal() {
             this.$refs.addTaskModal.showModal();
         },

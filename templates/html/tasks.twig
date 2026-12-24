@@ -105,6 +105,7 @@
 
     <add-task-modal
         ref="addTaskModal"
+        @task-added="loadData"
     ></add-task-modal>
 
     <add-sprint-task-modal
@@ -113,30 +114,37 @@
 
     <edit-project-modal
         ref="editProjectModal"
+        @task-edited="loadData"
     ></edit-project-modal>
 
     <edit-category-modal
         ref="editCategoryModal"
+        @task-edited="loadData"
     ></edit-category-modal>
 
     <edit-description-modal
         ref="editDescriptionModal"
+        @task-edited="loadData"
     ></edit-description-modal>
 
     <edit-points-estimated-modal
         ref="editPointsEstimatedModal"
+        @task-edited="loadData"
     ></edit-points-estimated-modal>
 
     <edit-notes-modal
         ref="editNotesModal"
+        @task-edited="loadData"
     ></edit-notes-modal>
 
     <edit-date-completed-modal
         ref="editDateCompletedModal"
+        @task-edited="loadData"
     ></edit-date-completed-modal>
 
     <edit-date-rejected-modal
         ref="editDateRejectedModal"
+        @task-edited="loadData"
     ></edit-date-rejected-modal>
 </main>
 {% endverbatim %}

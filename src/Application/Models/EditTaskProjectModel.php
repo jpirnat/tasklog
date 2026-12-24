@@ -10,7 +10,7 @@ use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
 final class EditTaskProjectModel
 {
     private(set) string $message = '';
-    private(set) string $redirect = '';
+    private(set) bool $taskEdited = false;
 
     public function __construct(
         private readonly TaskRepositoryInterface $taskRepository,
@@ -22,7 +22,7 @@ final class EditTaskProjectModel
     public function setData(int $taskId, string $project): void
     {
         $this->message = '';
-        $this->redirect = '';
+        $this->taskEdited = false;
 
         if (!$taskId) {
             $this->message = 'Please edit a valid task.';
@@ -39,6 +39,6 @@ final class EditTaskProjectModel
         $task->project = $project;
         $this->taskRepository->save($task);
 
-        $this->redirect = '/tasks';
+        $this->taskEdited = true;
     }
 }

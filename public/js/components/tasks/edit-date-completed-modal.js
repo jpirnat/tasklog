@@ -1,5 +1,6 @@
 export default {
     name: 'edit-date-completed-modal',
+    emits: ['taskEdited'],
     data() {
         return {
             task: {
@@ -89,8 +90,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.taskEdited) {
+                this.$el.close();
+                this.$emit('taskEdited');
             }
         },
 

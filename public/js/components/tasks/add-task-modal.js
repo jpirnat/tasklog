@@ -1,5 +1,6 @@
 export default {
     name: 'add-task-modal',
+    emits: ['taskAdded'],
     data() {
         return {
             task: {
@@ -126,8 +127,9 @@ export default {
                 });
             }
 
-            if (data.redirect) {
-                window.location.assign(data.redirect);
+            if (data.taskAdded) {
+                this.$el.close();
+                this.$emit('taskAdded');
             }
         },
 
