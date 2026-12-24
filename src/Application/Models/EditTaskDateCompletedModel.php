@@ -50,11 +50,16 @@ final class EditTaskDateCompletedModel
             return;
         }
 
+        if ($addEntry && $dateCompleted === null) {
+            $this->message = 'Please enter a date to add a daily entry.';
+            return;
+        }
+
         $task->dateCompleted = $dateCompleted;
         $this->taskRepository->save($task);
 
-        if ($addEntry) {
-            $entry = DailyEntry::createFromTask($task);
+        if ($addEntry && $dateCompleted) {
+            $entry = DailyEntry::createFromTask($dateCompleted, $task);
             $this->entryRepository->save($entry);
         }
 

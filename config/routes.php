@@ -198,6 +198,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
     ]],
 
+    ['POST', "/sprint-tasks/$id/edit-date-completed", [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskDateCompletedController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\EditSprintTaskDateCompletedView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['POST', "/sprint-tasks/$id/edit-description", [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\EditSprintTaskDescriptionController::class,
         'controllerMethod' => 'setData',

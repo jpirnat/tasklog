@@ -48,11 +48,11 @@ final class DailyEntry
         $this->description = $description;
     }
 
-    public static function createFromTask(Task $task): self
+    public static function createFromTask(DateTimeImmutable $date, Task $task): self
     {
         return new self(
             new DailyEntryId(),
-            $task->dateCompleted,
+            $date,
             null,
             $task->id,
             $task->project,
@@ -61,11 +61,11 @@ final class DailyEntry
         );
     }
 
-    public static function createFromSprintTask(SprintTask $sprintTask): self
+    public static function createFromSprintTask(DateTimeImmutable $date, SprintTask $sprintTask): self
     {
         return new self(
             new DailyEntryId(),
-            $sprintTask->dateCompleted,
+            $date,
             $sprintTask->sprintId,
             $sprintTask->taskId,
             $sprintTask->project,

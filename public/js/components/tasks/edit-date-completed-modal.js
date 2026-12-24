@@ -9,6 +9,11 @@ export default {
             },
         };
     },
+    computed: {
+        isSaveDisabled() {
+            return !this.task.dateCompleted && this.task.addEntry;
+        },
+    },
     template: `
         <dialog class="tasklog-dialog">
             <div class="tasklog-dialog__title">Edit Task</div>
@@ -28,7 +33,7 @@ export default {
                 </label>
             </div>
             <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
                     Save
                 </button>
                 <button type="button" class="tasklog-button" @click="cancel">
@@ -55,6 +60,10 @@ export default {
         },
 
         async save() {
+            if (this.isSaveDisabled) {
+                return;
+            }
+
             const response = await fetch(`/tasks/${this.task.id}/edit-date-completed`, {
                 method: 'POST',
                 credentials: 'same-origin',

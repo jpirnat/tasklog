@@ -11,6 +11,12 @@
     cursor: pointer;
 }
 
+.edit-sprint-task__block--date {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
 .edit-sprint-task__block--entry {
     display: flex;
     align-items: center;
@@ -22,8 +28,16 @@
     width: 5rem;
 }
 
+.edit-sprint-task__label--date {
+    width: 8rem;
+}
+
 .edit-sprint-task__input {
     width: 15rem;
+    padding: 0.25rem;
+}
+
+.edit-sprint-task__input--date {
     padding: 0.25rem;
 }
 
