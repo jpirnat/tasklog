@@ -16,15 +16,29 @@ const app = createApp({
     },
     setup() {
         const isFirstLoadComplete = ref(false);
-
         const tasks = ref([]);
+
+        const loadData = async function() {
+            const response = await fetch('/data/tasks/rejected', {
+                credentials: 'same-origin',
+            })
+                .then(response => response.json());
+
+            isFirstLoadComplete.value = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            tasks.value = data.tasks;
+        }
+        loadData();
 
         const filterProject = ref('');
         const filterCategory = ref('');
         const filterDescription = ref('');
-        const sortColumn = ref('dateRejectedValue');
-        const sortDirection = ref('desc');
-
         const filteredTasks = computed(() => {
             let filteredTasks = tasks.value;
 
@@ -55,6 +69,8 @@ const app = createApp({
             return filteredTasks;
         });
 
+        const sortColumn = ref('dateRejectedValue');
+        const sortDirection = ref('desc');
         const sortBy = function(column, defaultDirection, sortValueCallback) {
             if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
@@ -118,33 +134,13 @@ const app = createApp({
             });
         }
 
-        const mdToHtml = function(markdown) {
+        function mdToHtml(markdown) {
             const parsed = marked.parse(markdown);
             return DOMPurify.sanitize(parsed);
         }
-
         const notesHtml = function(task) {
             return mdToHtml(task.notesMd);
         }
-
-        const loadData = async function() {
-            const response = await fetch('/data/tasks/rejected', {
-                credentials: 'same-origin',
-            })
-            .then(response => response.json());
-
-            isFirstLoadComplete.value = true;
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            tasks.value = data.tasks;
-        }
-
-        loadData();
 
         return {
             isFirstLoadComplete,

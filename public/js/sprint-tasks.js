@@ -30,16 +30,34 @@ const app = createApp({
     },
     setup() {
         const isFirstLoadComplete = ref(false);
-
         const sprintTasks = ref([]);
         const sprints = ref([]);
+        const loadData = async function() {
+            const response = await fetch('/data/sprint-tasks', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            isFirstLoadComplete.value = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+            }
+
+            sprintTasks.value = data.sprintTasks;
+            sprints.value = data.sprints;
+        };
+        loadData();
 
         const filterProject = ref('');
         const filterCategory = ref('');
 		const filterDescription = ref('');
-        const sortColumn = ref('sprintId');
-        const sortDirection = ref('desc');
-
         const filteredSprintTasks = computed(() => {
             let filteredSprintTasks = sprintTasks.value;
 
@@ -70,6 +88,8 @@ const app = createApp({
             return filteredSprintTasks;
         });
 
+        const sortColumn = ref('sprintId');
+        const sortDirection = ref('desc');
         function sortBy(column, defaultDirection, sortValueCallback) {
             if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
@@ -201,15 +221,6 @@ const app = createApp({
             });
         };
 
-        const notesBeforeHtml = function(sprintTask) {
-            return mdToHtml(sprintTask.notesBeforeMd);
-        };
-
-        function mdToHtml(markdown) {
-            const parsed = marked.parse(markdown);
-            return DOMPurify.sanitize(parsed);
-        }
-
         const editNotesAfterModal = useTemplateRef('edit-notes-after-modal');
         const showEditNotesAfterModal = function(sprintTask) {
             editNotesAfterModal.value.showModal({
@@ -218,32 +229,16 @@ const app = createApp({
             });
         };
 
+        function mdToHtml(markdown) {
+            const parsed = marked.parse(markdown);
+            return DOMPurify.sanitize(parsed);
+        }
+        const notesBeforeHtml = function(sprintTask) {
+            return mdToHtml(sprintTask.notesBeforeMd);
+        };
         const notesAfterHtml = function(sprintTask) {
             return mdToHtml(sprintTask.notesAfterMd);
         };
-
-        const loadData = async function() {
-            const response = await fetch('/data/sprint-tasks', {
-                credentials: 'same-origin',
-            })
-                .then(response => response.json());
-
-            isFirstLoadComplete.value = true;
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.redirect) {
-                window.location.assign(data.redirect);
-            }
-
-            sprintTasks.value = data.sprintTasks;
-            sprints.value = data.sprints;
-        };
-        loadData();
 
         return {
             isFirstLoadComplete,
@@ -261,8 +256,8 @@ const app = createApp({
             editExtra,
             showEditDateCompletedModal,
             showEditNotesBeforeModal,
-            notesBeforeHtml,
             showEditNotesAfterModal,
+            notesBeforeHtml,
             notesAfterHtml,
             loadData,
         };
