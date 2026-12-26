@@ -1,17 +1,17 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 const app = createApp({
-    data() {
-        return {
-            isLoading: false,
+    setup() {
+        const emailAddress = ref('');
+        const password = ref('');
+        const isLoading = ref(false);
 
-            emailAddress: '',
-            password: '',
-        };
-    },
-    methods: {
-        async login() {
-            this.isLoading = true;
+        const isSubmitDisabled = computed(() => {
+            return !emailAddress.value || !password.value || isLoading.value;
+        });
+
+        async function login() {
+            isLoading.value = true;
             const response = await fetch('/login', {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -19,12 +19,12 @@ const app = createApp({
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    emailAddress: this.emailAddress,
-                    password: this.password,
+                    emailAddress: emailAddress.value,
+                    password: password.value,
                 }),
             })
             .then(response => response.json());
-            this.isLoading = false;
+            isLoading.value = false;
 
             if (response.error) {
                 const error = response.error;
@@ -39,7 +39,14 @@ const app = createApp({
             if (response.data) {
                 window.location.assign('/');
             }
-        },
+        }
+
+        return {
+            emailAddress,
+            password,
+            isSubmitDisabled,
+            login,
+        };
     },
 });
 

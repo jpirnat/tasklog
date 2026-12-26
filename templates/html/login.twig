@@ -7,14 +7,14 @@
 {% block main %}
 {% verbatim %}
 <main id="app" class="main--padded" v-cloak>
-    <form class="login__form">
+    <form class="login__form" @submit.prevent="login">
         <input type="email" name="emailAddress" placeholder="Email Address" v-model="emailAddress"
             autocomplete="email"
         />
         <input type="password" name="password" placeholder="Password" v-model="password"
             autocomplete="current-password"
         />
-        <button type="button" class="login__button" @click="login" :disabled="isLoading">Login</button>
+        <button type="submit" class="login__button" :disabled="isSubmitDisabled">Login</button>
     </form>
 </main>
 {% endverbatim %}
