@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, useTemplateRef } = Vue;
 
 import AddEntryModal from './components/daily/add-entry-modal.js';
 import EditDateModal from './components/daily/edit-date-modal.js';
@@ -14,61 +14,16 @@ const app = createApp({
         EditCategoryModal,
         EditDescriptionModal,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
-
-            entries: [],
-
-            filterProject: '',
-            filterCategory: '',
-            filterDescription: '',
-            sortColumn: 'dateValue',
-            sortDirection: 'desc',
-        };
-    },
-    computed: {
-        filteredEntries() {
-            let filteredEntries = this.entries;
-
-            const filterProject = this.filterProject.toLowerCase();
-            if (filterProject) {
-                filteredEntries = filteredEntries.filter(e => {
-                    const project = e.project.toLowerCase();
-                    return project.includes(filterProject);
-                });
-            }
-
-            const filterCategory = this.filterCategory.toLowerCase();
-            if (filterCategory) {
-                filteredEntries = filteredEntries.filter(e => {
-                    const category = e.category.toLowerCase();
-                    return category.includes(filterCategory);
-                });
-            }
-
-            const filterDescription = this.filterDescription.toLowerCase();
-            if (filterDescription) {
-                filteredEntries = filteredEntries.filter(e => {
-                    const description = e.description.toLowerCase();
-                    return description.includes(filterDescription);
-                });
-            }
-
-            return filteredEntries;
-        }
-    },
-    created() {
-        this.loadData();
-    },
-    methods: {
-        async loadData() {
+    setup() {
+        const isFirstLoadComplete = ref(false);
+        const entries = ref([]);
+        const loadData = async function () {
             const response = await fetch('/data/daily', {
                 credentials: 'same-origin',
             })
             .then(response => response.json());
 
-            this.isFirstLoadComplete = true;
+            isFirstLoadComplete.value = true;
 
             if (!response.data) {
                 return;
@@ -76,27 +31,59 @@ const app = createApp({
 
             const data = response.data;
 
-            this.entries = data.entries;
-        },
+            entries.value = data.entries;
+        };
+        loadData();
 
-        showAddEntryModal() {
-            this.$refs.addEntryModal.showModal();
-        },
+        const filterProject = ref('');
+        const filterCategory = ref('');
+        const filterDescription = ref('');
+        const filteredEntries = computed(() => {
+            let filteredEntries = entries.value;
 
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+            const filterProjectValue = filterProject.value.toLowerCase();
+            if (filterProjectValue) {
+                filteredEntries = filteredEntries.filter(e => {
+                    const project = e.project.toLowerCase();
+                    return project.includes(filterProjectValue);
+                });
             }
 
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+            const filterCategoryValue = filterCategory.value.toLowerCase();
+            if (filterCategoryValue) {
+                filteredEntries = filteredEntries.filter(e => {
+                    const category = e.category.toLowerCase();
+                    return category.includes(filterCategoryValue);
+                });
+            }
+
+            const filterDescriptionValue = filterDescription.value.toLowerCase();
+            if (filterDescriptionValue) {
+                filteredEntries = filteredEntries.filter(e => {
+                    const description = e.description.toLowerCase();
+                    return description.includes(filterDescriptionValue);
+                });
+            }
+
+            return filteredEntries;
+        });
+
+        const sortColumn = ref('dateValue');
+        const sortDirection = ref('desc');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.entries.sort((a, b) => {
+            entries.value.sort((a, b) => {
                 const aValue = sortValueCallback(a);
                 const bValue = sortValueCallback(b);
 
@@ -104,35 +91,61 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        },
+        };
 
-        showEditDateModal(entry) {
-            this.$refs.editDateModal.showModal({
+        const addEntryModal = useTemplateRef('add-entry-modal');
+        const showAddEntryModal = function() {
+            addEntryModal.value.showModal();
+        };
+
+        const editDateModal = useTemplateRef('edit-date-modal');
+        const showEditDateModal = function(entry) {
+            editDateModal.value.showModal({
                 id: entry.id,
                 date: entry.dateValue,
             });
-        },
+        };
 
-        showEditProjectModal(entry) {
-            this.$refs.editProjectModal.showModal({
+        const editProjectModal = useTemplateRef('edit-project-modal');
+        const showEditProjectModal = function(entry) {
+            editProjectModal.value.showModal({
                 id: entry.id,
                 project: entry.project,
             });
-        },
+        };
 
-        showEditCategoryModal(entry) {
-            this.$refs.editCategoryModal.showModal({
+        const editCategoryModal = useTemplateRef('edit-category-modal');
+        const showEditCategoryModal = function(entry) {
+            editCategoryModal.value.showModal({
                 id: entry.id,
                 category: entry.category,
             });
-        },
+        };
 
-        showEditDescriptionModal(entry) {
-            this.$refs.editDescriptionModal.showModal({
+        const editDescriptionModal = useTemplateRef('edit-description-modal');
+        const showEditDescriptionModal = function(entry) {
+            editDescriptionModal.value.showModal({
                 id: entry.id,
                 description: entry.description,
             });
-        },
+        };
+
+        return {
+            isFirstLoadComplete,
+            showAddEntryModal,
+            filterProject,
+            filterCategory,
+            filterDescription,
+            sortBy,
+            sortColumn,
+            sortDirection,
+            filteredEntries,
+            showEditDateModal,
+            showEditProjectModal,
+            showEditCategoryModal,
+            showEditDescriptionModal,
+            loadData,
+        };
     },
 });
 
