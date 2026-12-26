@@ -1,21 +1,80 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-description-modal',
-    emits: ['entryEdited'],
-    data() {
+    emits: ['entry-edited'],
+    setup(props, ctx) {
+        const entry = ref({
+            id: 0,
+            description: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theEntry) {
+            entry.value = {
+                id: theEntry.id,
+                description: theEntry.description,
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return !entry.value.description || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/daily/${entry.value.id}/edit-description`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    description: entry.value.description,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.entryEdited) {
+                rootElement.value.close();
+                ctx.emit('entry-edited');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
         return {
-            entry: {
-                id: 0,
-                description: '',
-            },
+            showModal, // Used externally.
+            entry,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.entry.description;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Entry</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-entry__block--description">
@@ -37,53 +96,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(entry) {
-            this.entry = {
-                id: entry.id,
-                description: entry.description,
-            };
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch(`/daily/${this.entry.id}/edit-description`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    description: this.entry.description,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.entryEdited) {
-                this.$el.close();
-                this.$emit('entryEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

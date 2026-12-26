@@ -1,29 +1,88 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'add-entry-modal',
-    emits: ['entryAdded'],
-    data() {
+    emits: ['entry-added'],
+    setup(props, ctx) {
         const now = new Date();
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const day = String(now.getDate()).padStart(2, '0');
         const date = `${year}-${month}-${day}`;
 
-        return {
-            entry: {
-                date: date,
-                project: '',
-                category: '',
-                description: '',
-            },
+        const entry = ref({
+            date: date,
+            project: '',
+            category: '',
+            description: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function() {
+            entry.value.description = '';
+
+            rootElement.value.showModal();
         };
-    },
-    computed: {
-        isSaveDisabled() {
-            return !this.entry.date || !this.entry.description;
-        },
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return !entry.value.date || !entry.value.description || isLoading.value;
+        });
+
+        const save = async function () {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch('/daily/add', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    date: entry.value.date,
+                    project: entry.value.project,
+                    category: entry.value.category,
+                    description: entry.value.description,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.entryAdded) {
+                rootElement.value.close();
+                ctx.emit('entry-added');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            entry,
+            isSaveDisabled,
+            save,
+            cancel,
+        }
     },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Add Entry</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-entry__block">
@@ -68,53 +127,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal() {
-            this.entry.description = '';
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch('/daily/add', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    date: this.entry.date,
-                    project: this.entry.project,
-                    category: this.entry.category,
-                    description: this.entry.description,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.entryAdded) {
-                this.$el.close();
-                this.$emit('entryAdded');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };
