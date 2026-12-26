@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, useTemplateRef } = Vue;
 
 import AddTaskModal from './components/tasks/add-task-modal.js';
 import AddSprintTaskModal from './components/tasks/add-sprint-task-modal.js';
@@ -22,91 +22,67 @@ const app = createApp({
         EditDateCompletedModal,
         EditDateRejectedModal,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+	setup() {
+        const isFirstLoadComplete = ref(false);
 
-            tasks: [],
-            sprints: [],
+        const tasks = ref([]);
+        const sprints = ref([]);
 
-            filterProject: '',
-            filterCategory: '',
-            filterDescription: '',
-            sortColumn: 'dateAddedValue',
-            sortDirection: 'desc',
-        };
-    },
-    computed: {
-        filteredTasks() {
-            let filteredTasks = this.tasks;
+        const filterProject = ref('');
+        const filterCategory = ref('');
+        const filterDescription = ref('');
+        const sortColumn = ref('dateAddedValue');
+        const sortDirection = ref('desc');
 
-            const filterProject = this.filterProject.toLowerCase();
-            if (filterProject) {
+        const filteredTasks = computed(() => {
+            let filteredTasks = tasks.value;
+
+            const filterProjectValue = filterProject.value.toLowerCase();
+            if (filterProjectValue) {
                 filteredTasks = filteredTasks.filter(t => {
                     const project = t.project.toLowerCase();
-                    return project.includes(filterProject);
+                    return project.includes(filterProjectValue);
                 });
             }
 
-            const filterCategory = this.filterCategory.toLowerCase();
-            if (filterCategory) {
+            const filterCategoryValue = filterCategory.value.toLowerCase();
+            if (filterCategoryValue) {
                 filteredTasks = filteredTasks.filter(t => {
                     const category = t.category.toLowerCase();
-                    return category.includes(filterCategory);
+                    return category.includes(filterCategoryValue);
                 });
             }
 
-            const filterDescription = this.filterDescription.toLowerCase();
-            if (filterDescription) {
+            const filterDescriptionValue = filterDescription.value.toLowerCase();
+            if (filterDescriptionValue) {
                 filteredTasks = filteredTasks.filter(t => {
                     const description = t.description.toLowerCase();
-                    return description.includes(filterDescription);
+                    return description.includes(filterDescriptionValue);
                 });
             }
 
             return filteredTasks;
-        }
-    },
-    created() {
-        this.loadData();
-    },
-    methods: {
-        async loadData() {
-            const response = await fetch('/data/tasks', {
-                credentials: 'same-origin',
-            })
-            .then(response => response.json());
+        });
 
-            this.isFirstLoadComplete = true;
+        const addTaskModal = useTemplateRef('add-task-modal');
+		function showAddTaskModal() {
+			addTaskModal.value.showModal();
+		}
 
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            this.tasks = data.tasks;
-            this.sprints = data.sprints;
-        },
-
-        showAddTaskModal() {
-            this.$refs.addTaskModal.showModal();
-        },
-
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
+        function sortBy(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
             } else {
                 // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
 
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.tasks.sort((a, b) => {
+            tasks.value.sort((a, b) => {
                 const aValue = sortValueCallback(a);
                 const bValue = sortValueCallback(b);
 
@@ -114,15 +90,16 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        },
+        }
 
-        showAddSprintTaskModal(task) {
+        const addSprintTaskModal = useTemplateRef('add-sprint-task-modal');
+        function showAddSprintTaskModal(task) {
             const st = {
                 taskId: task.id,
             };
 
             const s = [];
-            this.sprints.forEach(sprint => {
+            sprints.value.forEach(sprint => {
                 s.push({
                     id: sprint.id,
                     beginText: sprint.beginText,
@@ -130,68 +107,112 @@ const app = createApp({
                 });
             });
 
-            this.$refs.addSprintTaskModal.showModal(st, s);
-        },
+            addSprintTaskModal.value.showModal(st, s);
+        }
 
-        showEditProjectModal(task) {
-            this.$refs.editProjectModal.showModal({
+        const editProjectModal = useTemplateRef('edit-project-modal');
+        function showEditProjectModal(task) {
+            editProjectModal.value.showModal({
                 id: task.id,
                 project: task.project,
             });
-        },
+        }
 
-        showEditCategoryModal(task) {
-            this.$refs.editCategoryModal.showModal({
+        const editCategoryModal = useTemplateRef('edit-category-modal');
+        function showEditCategoryModal(task) {
+            editCategoryModal.value.showModal({
                 id: task.id,
                 category: task.category,
             });
-        },
+        }
 
-        showEditDescriptionModal(task) {
-            this.$refs.editDescriptionModal.showModal({
+        const editDescriptionModal = useTemplateRef('edit-description-modal');
+        function showEditDescriptionModal(task) {
+            editDescriptionModal.value.showModal({
                 id: task.id,
                 description: task.description,
             });
-        },
+        }
 
-        showEditPointsEstimatedModal(task) {
-            this.$refs.editPointsEstimatedModal.showModal({
+        const editPointsEstimatedModal = useTemplateRef('edit-points-estimated-modal');
+        function showEditPointsEstimatedModal(task) {
+            editPointsEstimatedModal.value.showModal({
                 id: task.id,
                 pointsEstimated: task.pointsEstimated,
             });
-        },
+        }
 
-        showEditNotesModal(task) {
-            this.$refs.editNotesModal.showModal({
+        const editNotesModal = useTemplateRef('edit-notes-modal');
+        function showEditNotesModal(task) {
+            editNotesModal.value.showModal({
                 id: task.id,
                 notesMd: task.notesMd,
             });
-        },
+        }
 
-        mdToHtml(markdown) {
+        function mdToHtml(markdown) {
             const parsed = marked.parse(markdown);
             return DOMPurify.sanitize(parsed);
-        },
+        }
 
-        notesHtml(task) {
-            return this.mdToHtml(task.notesMd);
-        },
+        function notesHtml(task) {
+            return mdToHtml(task.notesMd);
+        }
 
-        showEditDateCompletedModal(task) {
-            const t = {
+        const editDateCompletedModal = useTemplateRef('edit-date-completed-modal');
+        function showEditDateCompletedModal(task) {
+            editDateCompletedModal.value.showModal({
                 id: task.id,
-            };
+            });
+        }
 
-            this.$refs.editDateCompletedModal.showModal(t);
-        },
-
-        showEditDateRejectedModal(task) {
-            const t = {
+        const editDateRejectedModal = useTemplateRef('edit-date-rejected-modal');
+        function showEditDateRejectedModal(task) {
+            editDateRejectedModal.value.showModal({
                 id: task.id,
-            };
+            });
+        }
 
-            this.$refs.editDateRejectedModal.showModal(t);
-        },
+        async function loadData() {
+            const response = await fetch('/data/tasks', {
+                credentials: 'same-origin',
+            })
+                .then(response => response.json());
+
+            isFirstLoadComplete.value = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            tasks.value = data.tasks;
+            sprints.value = data.sprints;
+        }
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            showAddTaskModal,
+            filterProject,
+            filterCategory,
+            filterDescription,
+            sortBy,
+            sortColumn,
+            sortDirection,
+            filteredTasks,
+            showAddSprintTaskModal,
+            showEditProjectModal,
+            showEditCategoryModal,
+            showEditDescriptionModal,
+            showEditPointsEstimatedModal,
+            showEditNotesModal,
+            notesHtml,
+            showEditDateCompletedModal,
+            showEditDateRejectedModal,
+            loadData,
+        };
     },
 });
 
