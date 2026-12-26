@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, useTemplateRef } = Vue;
 
 import AddSprintModal from './components/sprints/add-sprint-modal.js';
 import EditDatesModal from './components/sprints/edit-dates-modal.js';
@@ -12,29 +12,18 @@ const app = createApp({
         EditNotesBeforeModal,
         EditNotesAfterModal,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
-
-            sprints: [],
-            defaultBegin: '',
-            defaultEnd: '',
-
-            sortColumn: 'id',
-            sortDirection: 'desc',
-        };
-    },
-    created() {
-        this.loadData();
-    },
-    methods: {
-        async loadData() {
+    setup() {
+        const isFirstLoadComplete = ref(false);
+        const sprints = ref([]);
+        const defaultBegin = ref('');
+        const defaultEnd = ref('');
+        const loadData = async function() {
             const response = await fetch('/data/sprints', {
                 credentials: 'same-origin',
             })
-            .then(response => response.json());
+                .then(response => response.json());
 
-            this.isFirstLoadComplete = true;
+            isFirstLoadComplete.value = true;
 
             if (!response.data) {
                 return;
@@ -42,32 +31,28 @@ const app = createApp({
 
             const data = response.data;
 
-            this.sprints = data.sprints;
-            this.defaultBegin = data.defaultBegin;
-            this.defaultEnd = data.defaultEnd;
-        },
+            sprints.value = data.sprints;
+            defaultBegin.value = data.defaultBegin;
+            defaultEnd.value = data.defaultEnd;
+        };
+        loadData();
 
-        showAddSprintModal() {
-            this.$refs.addSprintModal.showModal(
-                this.defaultBegin,
-                this.defaultEnd,
-            );
-        },
-
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
+        const sortColumn = ref('id');
+        const sortDirection = ref('desc');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
             } else {
                 // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
 
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.sprints.sort((a, b) => {
+            sprints.value.sort((a, b) => {
                 const aValue = sortValueCallback(a);
                 const bValue = sortValueCallback(b);
 
@@ -75,42 +60,65 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        },
+        };
 
-        showEditDatesModal(sprint) {
-            this.$refs.editDatesModal.showModal({
+        const addSprintModal = useTemplateRef('add-sprint-modal');
+        const showAddSprintModal = function() {
+            addSprintModal.value.showModal(
+                defaultBegin.value,
+                defaultEnd.value,
+            );
+        };
+
+        const editDatesModal = useTemplateRef('edit-dates-modal');
+        const showEditDatesModal = function(sprint) {
+            editDatesModal.value.showModal({
                 id: sprint.id,
                 begin: sprint.beginValue,
                 end: sprint.endValue,
             });
-        },
+        };
 
-        showEditNotesBeforeModal(sprint) {
-            this.$refs.editNotesBeforeModal.showModal({
+        const editNotesBeforeModal = useTemplateRef('edit-notes-before-modal');
+        const showEditNotesBeforeModal = function(sprint) {
+            editNotesBeforeModal.value.showModal({
                 id: sprint.id,
                 notesBeforeMd: sprint.notesBeforeMd,
             });
-        },
+        };
 
-        mdToHtml(markdown) {
-            const parsed = marked.parse(markdown);
-            return DOMPurify.sanitize(parsed);
-        },
-
-        notesBeforeHtml(sprint) {
-            return this.mdToHtml(sprint.notesBeforeMd);
-        },
-
-        showEditNotesAfterModal(sprint) {
-            this.$refs.editNotesAfterModal.showModal({
+        const editNotesAfterModal = useTemplateRef('edit-notes-after-modal');
+        const showEditNotesAfterModal = function(sprint) {
+            editNotesAfterModal.value.showModal({
                 id: sprint.id,
                 notesAfterMd: sprint.notesAfterMd,
             });
-        },
+        };
 
-        notesAfterHtml(sprint) {
-            return this.mdToHtml(sprint.notesAfterMd);
-        },
+        function mdToHtml(markdown) {
+            const parsed = marked.parse(markdown);
+            return DOMPurify.sanitize(parsed);
+        }
+        const notesBeforeHtml = function(sprint) {
+            return mdToHtml(sprint.notesBeforeMd);
+        };
+        const notesAfterHtml = function(sprint) {
+            return mdToHtml(sprint.notesAfterMd);
+        };
+
+        return {
+            isFirstLoadComplete,
+            showAddSprintModal,
+            sortBy,
+            sortColumn,
+            sortDirection,
+            sprints,
+            showEditDatesModal,
+            showEditNotesBeforeModal,
+            showEditNotesAfterModal,
+            notesBeforeHtml,
+            notesAfterHtml,
+        };
     },
 });
 
