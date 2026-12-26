@@ -10,7 +10,7 @@ const app = createApp({
             return !emailAddress.value || !password.value || isLoading.value;
         });
 
-        async function login() {
+        const login = async function() {
             isLoading.value = true;
             const response = await fetch('/login', {
                 method: 'POST',
