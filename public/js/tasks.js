@@ -65,11 +65,11 @@ const app = createApp({
         });
 
         const addTaskModal = useTemplateRef('add-task-modal');
-		function showAddTaskModal() {
+		const showAddTaskModal = function() {
 			addTaskModal.value.showModal();
 		}
 
-        function sortBy(column, defaultDirection, sortValueCallback) {
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
             if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
                 sortColumn.value = column;
@@ -93,7 +93,7 @@ const app = createApp({
         }
 
         const addSprintTaskModal = useTemplateRef('add-sprint-task-modal');
-        function showAddSprintTaskModal(task) {
+        const showAddSprintTaskModal = function(task) {
             const st = {
                 taskId: task.id,
             };
@@ -111,7 +111,7 @@ const app = createApp({
         }
 
         const editProjectModal = useTemplateRef('edit-project-modal');
-        function showEditProjectModal(task) {
+        const showEditProjectModal = function(task) {
             editProjectModal.value.showModal({
                 id: task.id,
                 project: task.project,
@@ -119,7 +119,7 @@ const app = createApp({
         }
 
         const editCategoryModal = useTemplateRef('edit-category-modal');
-        function showEditCategoryModal(task) {
+        const showEditCategoryModal = function(task) {
             editCategoryModal.value.showModal({
                 id: task.id,
                 category: task.category,
@@ -127,7 +127,7 @@ const app = createApp({
         }
 
         const editDescriptionModal = useTemplateRef('edit-description-modal');
-        function showEditDescriptionModal(task) {
+        const showEditDescriptionModal = function(task) {
             editDescriptionModal.value.showModal({
                 id: task.id,
                 description: task.description,
@@ -135,7 +135,7 @@ const app = createApp({
         }
 
         const editPointsEstimatedModal = useTemplateRef('edit-points-estimated-modal');
-        function showEditPointsEstimatedModal(task) {
+        const showEditPointsEstimatedModal = function(task) {
             editPointsEstimatedModal.value.showModal({
                 id: task.id,
                 pointsEstimated: task.pointsEstimated,
@@ -143,37 +143,37 @@ const app = createApp({
         }
 
         const editNotesModal = useTemplateRef('edit-notes-modal');
-        function showEditNotesModal(task) {
+        const showEditNotesModal = function(task) {
             editNotesModal.value.showModal({
                 id: task.id,
                 notesMd: task.notesMd,
             });
         }
 
-        function mdToHtml(markdown) {
+        const mdToHtml = function(markdown) {
             const parsed = marked.parse(markdown);
             return DOMPurify.sanitize(parsed);
         }
 
-        function notesHtml(task) {
+        const notesHtml = function(task) {
             return mdToHtml(task.notesMd);
         }
 
         const editDateCompletedModal = useTemplateRef('edit-date-completed-modal');
-        function showEditDateCompletedModal(task) {
+        const showEditDateCompletedModal = function(task) {
             editDateCompletedModal.value.showModal({
                 id: task.id,
             });
         }
 
         const editDateRejectedModal = useTemplateRef('edit-date-rejected-modal');
-        function showEditDateRejectedModal(task) {
+        const showEditDateRejectedModal = function(task) {
             editDateRejectedModal.value.showModal({
                 id: task.id,
             });
         }
 
-        async function loadData() {
+        const loadData = async function() {
             const response = await fetch('/data/tasks', {
                 credentials: 'same-origin',
             })

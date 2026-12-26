@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, useTemplateRef } = Vue;
 
 import EditProjectModal from './components/tasks/edit-project-modal.js';
 import EditCategoryModal from './components/tasks/edit-category-modal.js';
@@ -14,85 +14,61 @@ const app = createApp({
         EditPointsEstimatedModal,
         EditNotesModal,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            tasks: [],
+        const tasks = ref([]);
 
-            filterProject: '',
-            filterCategory: '',
-            filterDescription: '',
-            sortColumn: 'dateCompletedValue',
-            sortDirection: 'desc',
-        };
-    },
-    computed: {
-        filteredTasks() {
-            let filteredTasks = this.tasks;
+        const filterProject = ref('');
+        const filterCategory = ref('');
+        const filterDescription = ref('');
+        const sortColumn = ref('dateCompletedValue');
+        const sortDirection = ref('desc');
 
-            const filterProject = this.filterProject.toLowerCase();
-            if (filterProject) {
+        const filteredTasks = computed(() => {
+            let filteredTasks = tasks.value;
+
+            const filterProjectValue = filterProject.value.toLowerCase();
+            if (filterProjectValue) {
                 filteredTasks = filteredTasks.filter(t => {
                     const project = t.project.toLowerCase();
-                    return project.includes(filterProject);
+                    return project.includes(filterProjectValue);
                 });
             }
 
-            const filterCategory = this.filterCategory.toLowerCase();
-            if (filterCategory) {
+            const filterCategoryValue = filterCategory.value.toLowerCase();
+            if (filterCategoryValue) {
                 filteredTasks = filteredTasks.filter(t => {
                     const category = t.category.toLowerCase();
-                    return category.includes(filterCategory);
+                    return category.includes(filterCategoryValue);
                 });
             }
 
-            const filterDescription = this.filterDescription.toLowerCase();
-            if (filterDescription) {
+            const filterDescriptionValue = filterDescription.value.toLowerCase();
+            if (filterDescriptionValue) {
                 filteredTasks = filteredTasks.filter(t => {
                     const description = t.description.toLowerCase();
-                    return description.includes(filterDescription);
+                    return description.includes(filterDescriptionValue);
                 });
             }
 
             return filteredTasks;
-        }
-    },
-    created() {
-        this.loadData();
-    },
-    methods: {
-        async loadData() {
-            const response = await fetch('/data/tasks/completed', {
-                credentials: 'same-origin',
-            })
-            .then(response => response.json());
+        });
 
-            this.isFirstLoadComplete = true;
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            this.tasks = data.tasks;
-        },
-
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
             } else {
                 // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
 
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.tasks.sort((a, b) => {
+            tasks.value.sort((a, b) => {
                 const aValue = sortValueCallback(a);
                 const bValue = sortValueCallback(b);
 
@@ -100,51 +76,93 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        },
+        }
 
-        showEditProjectModal(task) {
-            this.$refs.editProjectModal.showModal({
+        const editProjectModal = useTemplateRef('edit-project-modal');
+        const showEditProjectModal = function(task) {
+            editProjectModal.value.showModal({
                 id: task.id,
                 project: task.project,
             });
-        },
+        }
 
-        showEditCategoryModal(task) {
-            this.$refs.editCategoryModal.showModal({
+        const editCategoryModal = useTemplateRef('edit-category-modal');
+        const showEditCategoryModal = function(task) {
+            editCategoryModal.value.showModal({
                 id: task.id,
                 category: task.category,
             });
-        },
+        }
 
-        showEditDescriptionModal(task) {
-            this.$refs.editDescriptionModal.showModal({
+        const editDescriptionModal = useTemplateRef('edit-description-modal');
+        const showEditDescriptionModal = function(task) {
+            editDescriptionModal.value.showModal({
                 id: task.id,
                 description: task.description,
             });
-        },
+        }
 
-        showEditPointsEstimatedModal(task) {
-            this.$refs.editPointsEstimatedModal.showModal({
+        const editPointsEstimatedModal = useTemplateRef('edit-points-estimated-modal');
+        const showEditPointsEstimatedModal = function(task) {
+            editPointsEstimatedModal.value.showModal({
                 id: task.id,
                 pointsEstimated: task.pointsEstimated,
             });
-        },
+        }
 
-        showEditNotesModal(task) {
-            this.$refs.editNotesModal.showModal({
+        const editNotesModal = useTemplateRef('edit-notes-modal');
+        const showEditNotesModal = function(task) {
+            editNotesModal.value.showModal({
                 id: task.id,
                 notesMd: task.notesMd,
             });
-        },
+        }
 
-        mdToHtml(markdown) {
+        const mdToHtml = function(markdown) {
             const parsed = marked.parse(markdown);
             return DOMPurify.sanitize(parsed);
-        },
+        }
 
-        notesHtml(task) {
-            return this.mdToHtml(task.notesMd);
-        },
+        const notesHtml = function(task) {
+            return mdToHtml(task.notesMd);
+        }
+
+        const loadData = async function() {
+            const response = await fetch('/data/tasks/completed', {
+                credentials: 'same-origin',
+            })
+            .then(response => response.json());
+
+            isFirstLoadComplete.value = true;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            tasks.value = data.tasks;
+        }
+
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            filterProject,
+            filterCategory,
+            filterDescription,
+            sortBy,
+            sortColumn,
+            sortDirection,
+            filteredTasks,
+            showEditProjectModal,
+            showEditCategoryModal,
+            showEditDescriptionModal,
+            showEditPointsEstimatedModal,
+            showEditNotesModal,
+            notesHtml,
+            loadData,
+        };
     },
 });
 
