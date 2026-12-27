@@ -11,7 +11,7 @@ export default {
             pointsEstimated: 0,
             notes: '',
         });
-        const pointsDefaults = ref([1, 3, 9]);
+        const pointsDefaults = [1, 3, 9];
 
         const rootElement = useTemplateRef('root');
         const showModal = function() {

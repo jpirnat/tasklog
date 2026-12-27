@@ -8,7 +8,7 @@ export default {
             id: 0,
             pointsEstimated: 0,
         });
-        const pointsDefaults = ref([1, 3, 9]);
+        const pointsDefaults = [1, 3, 9];
 
         const rootElement = useTemplateRef('root');
         const showModal = function(theSprintTask) {

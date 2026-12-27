@@ -31,7 +31,7 @@ const app = createApp({
     setup() {
         const isFirstLoadComplete = ref(false);
         const sprintTasks = ref([]);
-        const sprints = ref([]);
+        let sprints = [];
         const loadData = async function() {
             const response = await fetch('/data/sprint-tasks', {
                 credentials: 'same-origin',
@@ -51,7 +51,7 @@ const app = createApp({
             }
 
             sprintTasks.value = data.sprintTasks;
-            sprints.value = data.sprints;
+            sprints = data.sprints;
         };
         loadData();
 
@@ -121,7 +121,7 @@ const app = createApp({
             };
 
             const s = [];
-            sprints.value.forEach(sprint => {
+            sprints.forEach(sprint => {
                 if (sprint.isAvailable || sprint.id === sprintTask.sprintId) {
                     s.push({
                         id: sprint.id,
@@ -246,6 +246,8 @@ const app = createApp({
             filterCategory,
             filterDescription,
             sortBy,
+            sortColumn,
+            sortDirection,
             filteredSprintTasks,
             showEditSprintModal,
             showEditProjectModal,

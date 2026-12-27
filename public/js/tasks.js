@@ -25,7 +25,7 @@ const app = createApp({
 	setup() {
         const isFirstLoadComplete = ref(false);
         const tasks = ref([]);
-        const sprints = ref([]);
+        let sprints = [];
         const loadData = async function() {
             const response = await fetch('/data/tasks', {
                 credentials: 'same-origin',
@@ -41,7 +41,7 @@ const app = createApp({
             const data = response.data;
 
             tasks.value = data.tasks;
-            sprints.value = data.sprints;
+            sprints = data.sprints;
         }
         loadData();
 
@@ -115,7 +115,7 @@ const app = createApp({
             };
 
             const s = [];
-            sprints.value.forEach(sprint => {
+            sprints.forEach(sprint => {
                 s.push({
                     id: sprint.id,
                     beginText: sprint.beginText,

@@ -15,13 +15,13 @@ const app = createApp({
     setup() {
         const isFirstLoadComplete = ref(false);
         const sprints = ref([]);
-        const defaultBegin = ref('');
-        const defaultEnd = ref('');
+        let defaultBegin = '';
+        let defaultEnd = '';
         const loadData = async function() {
             const response = await fetch('/data/sprints', {
                 credentials: 'same-origin',
             })
-                .then(response => response.json());
+            .then(response => response.json());
 
             isFirstLoadComplete.value = true;
 
@@ -32,8 +32,8 @@ const app = createApp({
             const data = response.data;
 
             sprints.value = data.sprints;
-            defaultBegin.value = data.defaultBegin;
-            defaultEnd.value = data.defaultEnd;
+            defaultBegin = data.defaultBegin;
+            defaultEnd = data.defaultEnd;
         };
         loadData();
 
@@ -65,8 +65,8 @@ const app = createApp({
         const addSprintModal = useTemplateRef('add-sprint-modal');
         const showAddSprintModal = function() {
             addSprintModal.value.showModal(
-                defaultBegin.value,
-                defaultEnd.value,
+                defaultBegin,
+                defaultEnd,
             );
         };
 
