@@ -1,58 +1,47 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-category-modal',
-    emits: ['taskEdited'],
-    data() {
-        return {
-            task: {
-                id: 0,
-                category: '',
-            },
-        };
-    },
-    template: `
-        <dialog class="tasklog-dialog">
-            <div class="tasklog-dialog__title">Edit Task</div>
-            <div class="tasklog-dialog__content">
-                <label class="edit-task__block">
-                    <span class="edit-task__label">Category:</span>
-                    <input type="text" class="edit-task__input" name="category"
-                        maxlength="255"
-                        v-model.trim="task.category"
-                    />
-                </label>
-            </div>
-            <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
-                    Save
-                </button>
-                <button type="button" class="tasklog-button" @click="cancel">
-                    Cancel
-                </button>
-            </div>
-        </dialog>
-    `,
-    methods: {
-        showModal(task) {
-            this.task = {
-                id: task.id,
-                category: task.category,
+    emits: ['task-edited'],
+    setup(props, ctx) {
+        const task = ref({
+            id: 0,
+            category: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theTask) {
+            task.value = {
+                id: theTask.id,
+                category: theTask.category,
             };
 
-            this.$el.showModal();
-        },
+            rootElement.value.showModal();
+        };
 
-        async save() {
-            const response = await fetch(`/tasks/${this.task.id}/edit-category`, {
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/tasks/${task.value.id}/edit-category`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    category: this.task.category,
+                    category: task.value.category,
                 }),
             })
             .then(response => response.json());
+            isLoading.value = false;
 
             if (!response.data) {
                 return;
@@ -67,13 +56,43 @@ export default {
             }
 
             if (data.taskEdited) {
-                this.$el.close();
-                this.$emit('taskEdited');
+                rootElement.value.close();
+                ctx.emit('task-edited');
             }
-        },
+        };
 
-        cancel() {
-            this.$el.close();
-        },
-    }
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            task,
+            isSaveDisabled,
+            save,
+            cancel,
+        };
+    },
+    template: `
+        <dialog class="tasklog-dialog" ref="root">
+            <div class="tasklog-dialog__title">Edit Task</div>
+            <div class="tasklog-dialog__content">
+                <label class="edit-task__block">
+                    <span class="edit-task__label">Category:</span>
+                    <input type="text" class="edit-task__input" name="category"
+                        maxlength="255"
+                        v-model.trim="task.category"
+                    />
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
 };

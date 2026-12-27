@@ -1,25 +1,97 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'add-task-modal',
-    emits: ['taskAdded'],
-    data() {
-        return {
-            task: {
+    emits: ['task-added'],
+    setup(props, ctx) {
+        const task = ref({
+            project: '',
+            category: '',
+            description: '',
+            pointsEstimated: 0,
+            notes: '',
+        });
+        const pointsDefaults = ref([1, 3, 9]);
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function() {
+            task.value = {
                 project: '',
                 category: '',
                 description: '',
                 pointsEstimated: 0,
                 notes: '',
-            },
-            pointsDefaults: [1, 3, 9],
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const setPoints = function(pointsEstimated) {
+            task.value.pointsEstimated = pointsEstimated;
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return !task.value.description || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch('/tasks/add', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    project: task.value.project,
+                    category: task.value.category,
+                    description: task.value.description,
+                    pointsEstimated: task.value.pointsEstimated,
+                    notes: task.value.notes,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.taskAdded) {
+                rootElement.value.close();
+                ctx.emit('task-added');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            task,
+            pointsDefaults,
+            setPoints,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.task.description;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Add Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-task__block">
@@ -77,64 +149,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal() {
-            this.task = {
-                project: '',
-                category: '',
-                description: '',
-                pointsEstimated: 0,
-                notes: '',
-            };
-
-            this.$el.showModal();
-        },
-
-        setPoints(pointsEstimated) {
-            this.task.pointsEstimated = pointsEstimated;
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch('/tasks/add', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    project: this.task.project,
-                    category: this.task.category,
-                    description: this.task.description,
-                    pointsEstimated: this.task.pointsEstimated,
-                    notes: this.task.notes,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.taskAdded) {
-                this.$el.close();
-                this.$emit('taskAdded');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

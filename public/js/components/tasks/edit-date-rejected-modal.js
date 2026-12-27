@@ -1,63 +1,53 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-date-rejected-modal',
-    emits: ['taskEdited'],
-    data() {
-        return {
-            task: {
-                id: 0,
-                dateRejected: '',
-            },
-        };
-    },
-    template: `
-        <dialog class="tasklog-dialog">
-            <div class="tasklog-dialog__title">Edit Task</div>
-            <div class="tasklog-dialog__content">
-                <label class="edit-task__block">
-                    <span class="edit-task__label--date">Date Rejected:</span>
-                    <input type="date" class="edit-task__input--date" name="dateRejected"
-                        v-model="task.dateRejected"
-                    />
-                </label>
-            </div>
-            <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
-                    Save
-                </button>
-                <button type="button" class="tasklog-button" @click="cancel">
-                    Cancel
-                </button>
-            </div>
-        </dialog>
-    `,
-    methods: {
-        showModal(task) {
+    emits: ['task-edited'],
+    setup(props, ctx) {
+        const task = ref({
+            id: 0,
+            dateRejected: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theTask) {
             const now = new Date();
             const year = now.getFullYear();
             const month = String(now.getMonth() + 1).padStart(2, '0');
             const day = String(now.getDate()).padStart(2, '0');
             const date = `${year}-${month}-${day}`;
 
-            this.task = {
-                id: task.id,
+            task.value = {
+                id: theTask.id,
                 dateRejected: date,
             };
 
-            this.$el.showModal();
-        },
+            rootElement.value.showModal();
+        };
 
-        async save() {
-            const response = await fetch(`/tasks/${this.task.id}/edit-date-rejected`, {
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/tasks/${task.value.id}/edit-date-rejected`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    dateRejected: this.task.dateRejected,
+                    dateRejected: task.value.dateRejected,
                 }),
             })
             .then(response => response.json());
+            isLoading.value = false;
 
             if (!response.data) {
                 return;
@@ -72,13 +62,42 @@ export default {
             }
 
             if (data.taskEdited) {
-                this.$el.close();
-                this.$emit('taskEdited');
+                rootElement.value.close();
+                ctx.emit('task-edited');
             }
-        },
+        };
 
-        cancel() {
-            this.$el.close();
-        },
-    }
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            task,
+            isSaveDisabled,
+            save,
+            cancel,
+        };
+    },
+    template: `
+        <dialog class="tasklog-dialog" ref="root">
+            <div class="tasklog-dialog__title">Edit Task</div>
+            <div class="tasklog-dialog__content">
+                <label class="edit-task__block">
+                    <span class="edit-task__label--date">Date Rejected:</span>
+                    <input type="date" class="edit-task__input--date" name="dateRejected"
+                        v-model="task.dateRejected"
+                    />
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
 };

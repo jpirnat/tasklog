@@ -1,22 +1,84 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'add-sprint-task-modal',
-    emits: ['sprintTaskAdded'],
-    data() {
-        return {
-            sprintTask: {
+    emits: ['sprint-task-added'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            sprintId: 0,
+            taskId: 0,
+        });
+        const sprints = ref([]);
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask, theSprints) {
+            sprintTask.value = {
                 sprintId: 0,
-                taskId: 0,
-            },
-            sprints: [],
+                taskId: theSprintTask.taskId,
+            };
+            sprints.value = theSprints;
+
+            rootElement.value.showModal();
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return !sprintTask.value.sprintId || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/add`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    sprintId: sprintTask.value.sprintId,
+                    taskId: sprintTask.value.taskId,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.sprintTaskAdded) {
+                rootElement.value.close();
+                ctx.emit('sprint-task-added');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            sprintTask,
+            sprints,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.sprintTask.sprintId;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Add Sprint Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-task__block">
@@ -41,55 +103,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(sprintTask, sprints) {
-            this.sprintTask = {
-                sprintId: 0,
-                taskId: sprintTask.taskId,
-            };
-            this.sprints = sprints;
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch(`/sprint-tasks/add`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    sprintId: this.sprintTask.sprintId,
-                    taskId: this.sprintTask.taskId,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.sprintTaskAdded) {
-                this.$el.close();
-                this.$emit('sprintTaskAdded');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

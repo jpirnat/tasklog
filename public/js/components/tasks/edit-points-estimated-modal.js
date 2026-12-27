@@ -1,17 +1,87 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-points-estimated-modal',
-    emits: ['taskEdited'],
-    data() {
+    emits: ['task-edited'],
+    setup(props, ctx) {
+        const task = ref({
+            id: 0,
+            pointsEstimated: 0,
+        });
+        const pointsDefaults = ref([1, 3, 9]);
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theTask) {
+            task.value = {
+                id: theTask.id,
+                pointsEstimated: theTask.pointsEstimated,
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const setPoints = function(pointsEstimated) {
+            task.value.pointsEstimated = pointsEstimated;
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/tasks/${task.value.id}/edit-points-estimated`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    pointsEstimated: task.value.pointsEstimated,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.taskEdited) {
+                rootElement.value.close();
+                ctx.emit('task-edited');
+            }
+        }
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
         return {
-            task: {
-                id: 0,
-                pointsEstimated: 0,
-            },
-            pointsDefaults: [1, 3, 9],
+            showModal, // Used externally.
+            task,
+            pointsDefaults,
+            setPoints,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-task__block">
@@ -28,7 +98,7 @@ export default {
                 </label>
             </div>
             <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
                     Save
                 </button>
                 <button type="button" class="tasklog-button" @click="cancel">
@@ -37,53 +107,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(task) {
-            this.task = {
-                id: task.id,
-                pointsEstimated: task.pointsEstimated,
-            };
-
-            this.$el.showModal();
-        },
-
-        setPoints(pointsEstimated) {
-            this.task.pointsEstimated = pointsEstimated;
-        },
-
-        async save() {
-            const response = await fetch(`/tasks/${this.task.id}/edit-points-estimated`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    pointsEstimated: this.task.pointsEstimated,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.taskEdited) {
-                this.$el.close();
-                this.$emit('taskEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

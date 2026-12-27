@@ -1,22 +1,89 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-date-completed-modal',
-    emits: ['taskEdited'],
-    data() {
-        return {
-            task: {
-                id: 0,
-                dateCompleted: '',
+    emits: ['task-edited'],
+    setup(props, ctx) {
+        const task = ref({
+            id: 0,
+            dateCompleted: '',
+            addEntry: true,
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theTask) {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const date = `${year}-${month}-${day}`;
+
+            task.value = {
+                id: theTask.id,
+                dateCompleted: date,
                 addEntry: true,
-            },
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return (!task.value.dateCompleted && task.value.addEntry) || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/tasks/${task.value.id}/edit-date-completed`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    dateCompleted: task.value.dateCompleted,
+                    addEntry: task.value.addEntry,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.taskEdited) {
+                rootElement.value.close();
+                ctx.emit('task-edited');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            task,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.task.dateCompleted && this.task.addEntry;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-task__block">
@@ -43,61 +110,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(task) {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const date = `${year}-${month}-${day}`;
-
-            this.task = {
-                id: task.id,
-                dateCompleted: date,
-                addEntry: true,
-            };
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch(`/tasks/${this.task.id}/edit-date-completed`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    dateCompleted: this.task.dateCompleted,
-                    addEntry: this.task.addEntry,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.taskEdited) {
-                this.$el.close();
-                this.$emit('taskEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };
