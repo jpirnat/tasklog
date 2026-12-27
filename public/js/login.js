@@ -22,12 +22,12 @@ const app = createApp({
                     emailAddress: emailAddress.value,
                     password: password.value,
                 }),
-            })
-            .then(response => response.json());
+            });
+            const json = await response.json();
             isLoading.value = false;
 
-            if (response.error) {
-                const error = response.error;
+            if (json.error) {
+                const error = json.error;
 
                 Swal.fire({
                     icon: 'error',
@@ -36,7 +36,7 @@ const app = createApp({
                 return;
             }
 
-            if (response.data) {
+            if (json.data) {
                 window.location.assign('/');
             }
         }

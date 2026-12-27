@@ -42,15 +42,15 @@ export default {
                     sprintId: sprintTask.value.sprintId,
                     taskId: sprintTask.value.taskId,
                 }),
-            })
-            .then(response => response.json());
+            });
+            const json = await response.json();
             isLoading.value = false;
 
-            if (!response.data) {
+            if (!json.data) {
                 return;
             }
 
-            const data = response.data;
+            const data = json.data;
 
             if (data.message) {
                 await Swal.fire({

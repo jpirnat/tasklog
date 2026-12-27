@@ -20,16 +20,16 @@ const app = createApp({
         const loadData = async function() {
             const response = await fetch('/data/tasks/completed', {
                 credentials: 'same-origin',
-            })
-            .then(response => response.json());
+            });
+            const json = await response.json();
 
             isFirstLoadComplete.value = true;
 
-            if (!response.data) {
+            if (!json.data) {
                 return;
             }
 
-            const data = response.data;
+            const data = json.data;
 
             tasks.value = data.tasks;
         }

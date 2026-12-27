@@ -41,16 +41,16 @@ const app = createApp({
 
             const response = await fetch('/data' + url.pathname, {
                 credentials: 'same-origin',
-            })
-            .then(response => response.json());
+            });
+            const json = await response.json();
 
             isFirstLoadComplete.value = true;
 
-            if (!response.data) {
+            if (!json.data) {
                 return;
             }
 
-            const data = response.data;
+            const data = json.data;
 
             if (data.redirect) {
                 window.location.assign(data.redirect);
@@ -173,14 +173,14 @@ const app = createApp({
                 body: JSON.stringify({
                     isExtra: !sprintTask.isExtra,
                 }),
-            })
-            .then(response => response.json());
+            });
+            const json = await response.json();
 
-            if (!response.data) {
+            if (!json.data) {
                 return;
             }
 
-            const data = response.data;
+            const data = json.data;
 
             if (data.message) {
                 await Swal.fire({
