@@ -1,17 +1,87 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-points-estimated-modal',
-    emits: ['sprintTaskEdited'],
-    data() {
+    emits: ['sprint-task-edited'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            id: 0,
+            pointsEstimated: 0,
+        });
+        const pointsDefaults = ref([1, 3, 9]);
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask) {
+            sprintTask.value = {
+                id: theSprintTask.id,
+                pointsEstimated: theSprintTask.pointsEstimated,
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const setPoints = function(pointsEstimated) {
+            sprintTask.value.pointsEstimated = pointsEstimated;
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-points-estimated`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    pointsEstimated: sprintTask.value.pointsEstimated,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.sprintTaskEdited) {
+                rootElement.value.close();
+                ctx.emit('sprint-task-edited');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
         return {
-            sprintTask: {
-                id: 0,
-                pointsEstimated: 0,
-            },
-            pointsDefaults: [1, 3, 9],
+            showModal, // Used externally.
+            sprintTask,
+            pointsDefaults,
+            setPoints,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Sprint Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-sprint-task__block">
@@ -28,7 +98,7 @@ export default {
                 </label>
             </div>
             <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
                     Save
                 </button>
                 <button type="button" class="tasklog-button" @click="cancel">
@@ -37,53 +107,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(sprintTask) {
-            this.sprintTask = {
-                id: sprintTask.id,
-                pointsEstimated: sprintTask.pointsEstimated,
-            };
-
-            this.$el.showModal();
-        },
-
-        setPoints(pointsEstimated) {
-            this.sprintTask.pointsEstimated = pointsEstimated;
-        },
-
-        async save() {
-            const response = await fetch(`/sprint-tasks/${this.sprintTask.id}/edit-points-estimated`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    pointsEstimated: this.sprintTask.pointsEstimated,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.sprintTaskEdited) {
-                this.$el.close();
-                this.$emit('sprintTaskEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

@@ -1,23 +1,92 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-date-completed-modal',
-    emits: ['sprintTaskEdited'],
-    data() {
+    emits: ['sprint-task-edited'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            id: 0,
+            dateCompleted: '',
+            addEntry: true,
+        });
+        const showAddEntry = ref(true);
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask) {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const date = `${year}-${month}-${day}`;
+
+            sprintTask.value = {
+                id: theSprintTask.id,
+                dateCompleted: theSprintTask.dateCompleted ? theSprintTask.dateCompleted : date,
+                addEntry: !theSprintTask.dateCompleted,
+            };
+            showAddEntry.value = !theSprintTask.dateCompleted;
+
+            rootElement.value.showModal();
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return (!sprintTask.value.dateCompleted && sprintTask.value.addEntry) || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-date-completed`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    dateCompleted: sprintTask.value.dateCompleted,
+                    addEntry: sprintTask.value.addEntry,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.sprintTaskEdited) {
+                rootElement.value.close();
+                ctx.emit('sprint-task-edited');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
         return {
-            sprintTask: {
-                id: 0,
-                dateCompleted: '',
-                addEntry: true,
-            },
-            showAddEntry: true,
+            showModal, // Used externally.
+            sprintTask,
+            showAddEntry,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.sprintTask.dateCompleted && this.sprintTask.addEntry;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Sprint Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-sprint-task__block--date">
@@ -44,62 +113,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(sprintTask) {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const date = `${year}-${month}-${day}`;
-
-            this.sprintTask = {
-                id: sprintTask.id,
-                dateCompleted: sprintTask.dateCompleted ? sprintTask.dateCompleted : date,
-                addEntry: !sprintTask.dateCompleted,
-            };
-            this.showAddEntry = !sprintTask.dateCompleted;
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch(`/sprint-tasks/${this.sprintTask.id}/edit-date-completed`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    dateCompleted: this.sprintTask.dateCompleted,
-                    addEntry: this.sprintTask.addEntry,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.sprintTaskEdited) {
-                this.$el.close();
-                this.$emit('sprintTaskEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

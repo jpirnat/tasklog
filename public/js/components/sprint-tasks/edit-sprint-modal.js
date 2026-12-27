@@ -1,63 +1,49 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-sprint-modal',
-    emits: ['sprintTaskEdited'],
-    data() {
-        return {
-            sprintTask: {
-                id: 0,
-                sprintId: 0,
-            },
-            sprints: [],
-        };
-    },
-    template: `
-        <dialog class="tasklog-dialog">
-            <div class="tasklog-dialog__title">Edit Sprint Task</div>
-            <div class="tasklog-dialog__content">
-                <label class="edit-sprint-task__block">
-                    <span class="edit-sprint-task__label">Sprint:</span>
-                    <select class="edit-sprint-task__input" name="sprintId"
-                        v-model.number="sprintTask.sprintId"
-                    >
-                        <option v-for="s in sprints" :key="s.id" :value="s.id">
-                            Sprint #{{ s.id }} - From {{ s.beginText }} to {{ s.endText }}
-                        </option>
-                    </select>
-                </label>
-            </div>
-            <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
-                    Save
-                </button>
-                <button type="button" class="tasklog-button" @click="cancel">
-                    Cancel
-                </button>
-            </div>
-        </dialog>
-    `,
-    methods: {
-        showModal(sprintTask, sprints) {
-            this.sprintTask = {
-                id: sprintTask.id,
-                sprintId: sprintTask.sprintId,
+    emits: ['sprint-task-edited'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            id: 0,
+            sprintId: 0,
+        });
+        const sprints = ref([]);
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask, theSprints) {
+            sprintTask.value = {
+                id: theSprintTask.id,
+                sprintId: theSprintTask.sprintId,
             };
-            this.sprints = sprints;
+            sprints.value = theSprints;
 
-            this.$el.showModal();
-        },
+            rootElement.value.showModal();
+        };
 
-        async save() {
-            const response = await fetch(`/sprint-tasks/${this.sprintTask.id}/edit-sprint`, {
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-sprint`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    sprintId: this.sprintTask.sprintId,
+                    sprintId: sprintTask.value.sprintId,
                 }),
             })
             .then(response => response.json());
+            isLoading.value = false;
 
             if (!response.data) {
                 return;
@@ -72,13 +58,47 @@ export default {
             }
 
             if (data.sprintTaskEdited) {
-                this.$el.close();
-                this.$emit('sprintTaskEdited');
+                rootElement.value.close();
+                ctx.emit('sprint-task-edited');
             }
-        },
+        };
 
-        cancel() {
-            this.$el.close();
-        },
-    }
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            sprintTask,
+            sprints,
+            isSaveDisabled,
+            save,
+            cancel,
+        };
+    },
+    template: `
+        <dialog class="tasklog-dialog" ref="root">
+            <div class="tasklog-dialog__title">Edit Sprint Task</div>
+            <div class="tasklog-dialog__content">
+                <label class="edit-sprint-task__block">
+                    <span class="edit-sprint-task__label">Sprint:</span>
+                    <select class="edit-sprint-task__input" name="sprintId"
+                        v-model.number="sprintTask.sprintId"
+                    >
+                        <option v-for="s in sprints" :key="s.id" :value="s.id">
+                            Sprint #{{ s.id }} - From {{ s.beginText }} to {{ s.endText }}
+                        </option>
+                    </select>
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
 };

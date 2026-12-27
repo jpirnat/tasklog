@@ -1,57 +1,47 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-notes-before-modal',
-    emits: ['sprintTaskEdited'],
-    data() {
-        return {
-            sprintTask: {
-                id: 0,
-                notesBeforeMd: '',
-            },
-        };
-    },
-    template: `
-        <dialog class="tasklog-dialog">
-            <div class="tasklog-dialog__title">Edit Sprint Task</div>
-            <div class="tasklog-dialog__content">
-                <label class="edit-sprint-task__block--notes">
-                    <span>Notes (Before):</span>
-                    <textarea class="edit-sprint-task__input--notes" name="notesBeforeMd"
-                        v-model.trim="sprintTask.notesBeforeMd"
-                    ></textarea>
-                </label>
-            </div>
-            <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
-                    Save
-                </button>
-                <button type="button" class="tasklog-button" @click="cancel">
-                    Cancel
-                </button>
-            </div>
-        </dialog>
-    `,
-    methods: {
-        showModal(sprintTask) {
-            this.sprintTask = {
-                id: sprintTask.id,
-                notesBeforeMd: sprintTask.notesBeforeMd,
+    emits: ['sprint-task-edited'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            id: 0,
+            notesBeforeMd: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask) {
+            sprintTask.value = {
+                id: theSprintTask.id,
+                notesBeforeMd: theSprintTask.notesBeforeMd,
             };
 
-            this.$el.showModal();
-        },
+            rootElement.value.showModal();
+        };
 
-        async save() {
-            const response = await fetch(`/sprint-tasks/${this.sprintTask.id}/edit-notes-before-md`, {
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-notes-before-md`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    notesBeforeMd: this.sprintTask.notesBeforeMd,
+                    notesBeforeMd: sprintTask.value.notesBeforeMd,
                 }),
             })
             .then(response => response.json());
+            isLoading.value = false;
 
             if (!response.data) {
                 return;
@@ -66,13 +56,42 @@ export default {
             }
 
             if (data.sprintTaskEdited) {
-                this.$el.close();
-                this.$emit('sprintTaskEdited');
+                rootElement.value.close();
+                ctx.emit('sprint-task-edited');
             }
-        },
+        };
 
-        cancel() {
-            this.$el.close();
-        },
-    }
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            sprintTask,
+            isSaveDisabled,
+            save,
+            cancel,
+        };
+    },
+    template: `
+        <dialog class="tasklog-dialog" ref="root">
+            <div class="tasklog-dialog__title">Edit Sprint Task</div>
+            <div class="tasklog-dialog__content">
+                <label class="edit-sprint-task__block--notes">
+                    <span>Notes (Before):</span>
+                    <textarea class="edit-sprint-task__input--notes" name="notesBeforeMd"
+                        v-model.trim="sprintTask.notesBeforeMd"
+                    ></textarea>
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
 };

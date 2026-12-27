@@ -1,58 +1,47 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-category-modal',
-    emits: ['sprintTaskEdited'],
-    data() {
-        return {
-            sprintTask: {
-                id: 0,
-                category: '',
-            },
-        };
-    },
-    template: `
-        <dialog class="tasklog-dialog">
-            <div class="tasklog-dialog__title">Edit Sprint Task</div>
-            <div class="tasklog-dialog__content">
-                <label class="edit-sprint-task__block">
-                    <span class="edit-sprint-task__label">Category:</span>
-                    <input type="text" class="edit-sprint-task__input" name="category"
-                        maxlength="255"
-                        v-model.trim="sprintTask.category"
-                    />
-                </label>
-            </div>
-            <div class="tasklog-dialog__actions">
-                <button type="button" class="tasklog-button" @click="save">
-                    Save
-                </button>
-                <button type="button" class="tasklog-button" @click="cancel">
-                    Cancel
-                </button>
-            </div>
-        </dialog>
-    `,
-    methods: {
-        showModal(sprintTask) {
-            this.sprintTask = {
-                id: sprintTask.id,
-                category: sprintTask.category,
+    emits: ['sprint-task-edited'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            id: 0,
+            category: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask) {
+            sprintTask.value = {
+                id: theSprintTask.id,
+                category: theSprintTask.category,
             };
 
-            this.$el.showModal();
-        },
+            rootElement.value.showModal();
+        };
 
-        async save() {
-            const response = await fetch(`/sprint-tasks/${this.sprintTask.id}/edit-category`, {
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-category`, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    category: this.sprintTask.category,
+                    category: sprintTask.value.category,
                 }),
             })
             .then(response => response.json());
+            isLoading.value = false;
 
             if (!response.data) {
                 return;
@@ -67,13 +56,43 @@ export default {
             }
 
             if (data.sprintTaskEdited) {
-                this.$el.close();
-                this.$emit('sprintTaskEdited');
+                rootElement.value.close();
+                ctx.emit('sprint-task-edited');
             }
-        },
+        };
 
-        cancel() {
-            this.$el.close();
-        },
-    }
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
+        return {
+            showModal, // Used externally.
+            sprintTask,
+            isSaveDisabled,
+            save,
+            cancel,
+        };
+    },
+    template: `
+        <dialog class="tasklog-dialog" ref="root">
+            <div class="tasklog-dialog__title">Edit Sprint Task</div>
+            <div class="tasklog-dialog__content">
+                <label class="edit-sprint-task__block">
+                    <span class="edit-sprint-task__label">Category:</span>
+                    <input type="text" class="edit-sprint-task__input" name="category"
+                        maxlength="255"
+                        v-model.trim="sprintTask.category"
+                    />
+                </label>
+            </div>
+            <div class="tasklog-dialog__actions">
+                <button type="button" class="tasklog-button" @click="save" :disabled="isSaveDisabled">
+                    Save
+                </button>
+                <button type="button" class="tasklog-button" @click="cancel">
+                    Cancel
+                </button>
+            </div>
+        </dialog>
+    `,
 };

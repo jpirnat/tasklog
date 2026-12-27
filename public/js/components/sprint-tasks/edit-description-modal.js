@@ -1,21 +1,80 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-description-modal',
-    emits: ['sprintTaskEdited'],
-    data() {
+    emits: ['sprint-task-edited'],
+    setup(props, ctx) {
+        const sprintTask = ref({
+            id: 0,
+            description: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprintTask) {
+            sprintTask.value = {
+                id: theSprintTask.id,
+                description: theSprintTask.description,
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return !sprintTask.value.description || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-description`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    description: sprintTask.value.description,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.sprintTaskEdited) {
+                rootElement.value.close();
+                ctx.emit('sprint-task-edited');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
         return {
-            sprintTask: {
-                id: 0,
-                description: '',
-            },
+            showModal, // Used externally.
+            sprintTask,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.sprintTask.description;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Sprint Task</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-sprint-task__block--description">
@@ -37,53 +96,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(sprintTask) {
-            this.sprintTask = {
-                id: sprintTask.id,
-                description: sprintTask.description,
-            };
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch(`/sprint-tasks/${this.sprintTask.id}/edit-description`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    description: this.sprintTask.description,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.sprintTaskEdited) {
-                this.$el.close();
-                this.$emit('sprintTaskEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };
