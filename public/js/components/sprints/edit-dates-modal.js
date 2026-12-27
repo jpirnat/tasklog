@@ -1,22 +1,83 @@
+const { ref, computed, useTemplateRef } = Vue;
+
 export default {
     name: 'edit-dates-modal',
-    emits: ['sprintEdited'],
-    data() {
+    emits: ['sprint-edited'],
+    setup(props, ctx) {
+        const sprint = ref({
+            id: 0,
+            begin: '',
+            end: '',
+        });
+
+        const rootElement = useTemplateRef('root');
+        const showModal = function(theSprint) {
+            sprint.value = {
+                id: theSprint.id,
+                begin: theSprint.begin,
+                end: theSprint.end,
+            };
+
+            rootElement.value.showModal();
+        };
+
+        const isLoading = ref(false);
+        const isSaveDisabled = computed(() => {
+            return !sprint.value.begin || !sprint.value.end || isLoading.value;
+        });
+
+        const save = async function() {
+            if (isSaveDisabled.value) {
+                return;
+            }
+
+            isLoading.value = true;
+            const response = await fetch(`/sprints/${sprint.value.id}/edit-dates`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    begin: sprint.value.begin,
+                    end: sprint.value.end,
+                }),
+            })
+            .then(response => response.json());
+            isLoading.value = false;
+
+            if (!response.data) {
+                return;
+            }
+
+            const data = response.data;
+
+            if (data.message) {
+                await Swal.fire({
+                    text: data.message,
+                });
+            }
+
+            if (data.sprintEdited) {
+                rootElement.value.close();
+                ctx.emit('sprint-edited');
+            }
+        };
+
+        const cancel = function() {
+            rootElement.value.close();
+        };
+
         return {
-            sprint: {
-                id: 0,
-                begin: '',
-                end: '',
-            },
+            showModal, // Used externally.
+            sprint,
+            isSaveDisabled,
+            save,
+            cancel,
         };
     },
-    computed: {
-        isSaveDisabled() {
-            return !this.sprint.begin || !this.sprint.end;
-        },
-    },
     template: `
-        <dialog class="tasklog-dialog">
+        <dialog class="tasklog-dialog" ref="root">
             <div class="tasklog-dialog__title">Edit Sprint</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-sprint__block">
@@ -43,55 +104,4 @@ export default {
             </div>
         </dialog>
     `,
-    methods: {
-        showModal(sprint) {
-            this.sprint = {
-                id: sprint.id,
-                begin: sprint.begin,
-                end: sprint.end,
-            };
-
-            this.$el.showModal();
-        },
-
-        async save() {
-            if (this.isSaveDisabled) {
-                return;
-            }
-
-            const response = await fetch(`/sprints/${this.sprint.id}/edit-dates`, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    begin: this.sprint.begin,
-                    end: this.sprint.end,
-                }),
-            })
-            .then(response => response.json());
-
-            if (!response.data) {
-                return;
-            }
-
-            const data = response.data;
-
-            if (data.message) {
-                await Swal.fire({
-                    text: data.message,
-                });
-            }
-
-            if (data.sprintEdited) {
-                this.$el.close();
-                this.$emit('sprintEdited');
-            }
-        },
-
-        cancel() {
-            this.$el.close();
-        },
-    }
 };

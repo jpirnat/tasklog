@@ -118,6 +118,7 @@ const app = createApp({
             showEditNotesAfterModal,
             notesBeforeHtml,
             notesAfterHtml,
+            loadData,
         };
     },
 });
