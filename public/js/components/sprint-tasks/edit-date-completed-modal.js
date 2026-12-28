@@ -7,7 +7,7 @@ export default {
         const sprintTask = ref({
             id: 0,
             dateCompleted: '',
-            addEntry: true,
+            addEntry: false,
         });
         const showAddEntry = ref(true);
 
@@ -22,7 +22,7 @@ export default {
             sprintTask.value = {
                 id: theSprintTask.id,
                 dateCompleted: theSprintTask.dateCompleted ? theSprintTask.dateCompleted : date,
-                addEntry: !theSprintTask.dateCompleted,
+                addEntry: false,
             };
             showAddEntry.value = !theSprintTask.dateCompleted;
 

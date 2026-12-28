@@ -7,7 +7,7 @@ export default {
         const task = ref({
             id: 0,
             dateCompleted: '',
-            addEntry: true,
+            addEntry: false,
         });
 
         const rootElement = useTemplateRef('root');
@@ -21,7 +21,7 @@ export default {
             task.value = {
                 id: theTask.id,
                 dateCompleted: date,
-                addEntry: true,
+                addEntry: false,
             };
 
             rootElement.value.showModal();
