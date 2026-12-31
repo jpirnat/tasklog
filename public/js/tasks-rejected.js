@@ -1,4 +1,4 @@
-const { createApp, ref, computed, useTemplateRef } = Vue;
+import { createApp, ref, computed, useTemplateRef } from 'vue';
 
 import EditProjectModal from './components/tasks/edit-project-modal.js';
 import EditCategoryModal from './components/tasks/edit-category-modal.js';

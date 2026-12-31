@@ -1,4 +1,4 @@
-const { createApp, ref, computed, useTemplateRef } = Vue;
+import { createApp, ref, computed, useTemplateRef } from 'vue';
 
 import AddEntryModal from './components/daily/add-entry-modal.js';
 import EditDateModal from './components/daily/edit-date-modal.js';

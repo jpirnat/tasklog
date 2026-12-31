@@ -1,4 +1,5 @@
-const { createApp, ref, computed, useTemplateRef } = Vue;
+import { createApp, ref, computed, useTemplateRef } from 'vue';
+import Swal from 'sweetalert2';
 
 import EditDatesModal from './components/sprints/edit-dates-modal.js';
 import EditSprintNotesBeforeModal from './components/sprints/edit-notes-before-modal.js';
