@@ -1,4 +1,6 @@
 import { createApp, ref, useTemplateRef } from 'vue';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 
 import AddSprintModal from './components/sprints/add-sprint-modal.js';
 import EditDatesModal from './components/sprints/edit-dates-modal.js';

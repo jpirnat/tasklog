@@ -1,5 +1,7 @@
 import { createApp, ref, computed, useTemplateRef } from 'vue';
 import Swal from 'sweetalert2';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 
 import EditSprintModal from './components/sprint-tasks/edit-sprint-modal.js';
 import EditProjectModal from './components/sprint-tasks/edit-project-modal.js';
@@ -11,8 +13,8 @@ import EditDateCompletedModal from './components/sprint-tasks/edit-date-complete
 import EditNotesBeforeModal from './components/sprint-tasks/edit-notes-before-modal.js';
 import EditNotesAfterModal from './components/sprint-tasks/edit-notes-after-modal.js';
 
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { options, vTooltip } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 const app = createApp({
     components: {

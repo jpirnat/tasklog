@@ -1,4 +1,6 @@
 import { createApp, ref, computed, useTemplateRef } from 'vue';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 
 import EditProjectModal from './components/tasks/edit-project-modal.js';
 import EditCategoryModal from './components/tasks/edit-category-modal.js';

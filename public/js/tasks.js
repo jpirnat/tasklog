@@ -1,4 +1,6 @@
 import { createApp, ref, computed, useTemplateRef } from 'vue';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 
 import AddTaskModal from './components/tasks/add-task-modal.js';
 import AddSprintTaskModal from './components/tasks/add-sprint-task-modal.js';
