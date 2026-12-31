@@ -56,6 +56,7 @@ export default {
             if (data.message) {
                 await Swal.fire({
                     text: data.message,
+                    target: rootElement.value,
                 });
             }
 
