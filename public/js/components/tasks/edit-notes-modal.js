@@ -1,4 +1,5 @@
-const { ref, computed, useTemplateRef } = Vue;
+import { ref, computed, useTemplateRef } from 'vue';
+import Swal from 'sweetalert2';
 
 export default {
     name: 'edit-notes-modal',

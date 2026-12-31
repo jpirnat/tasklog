@@ -1,4 +1,4 @@
-const { createApp, ref, computed, useTemplateRef } = Vue;
+import { createApp, ref, computed, useTemplateRef } from 'vue';
 
 import AddTaskModal from './components/tasks/add-task-modal.js';
 import AddSprintTaskModal from './components/tasks/add-sprint-task-modal.js';
