@@ -97,6 +97,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::ERROR,
     ]],
 
+    ['POST', '/lists/add', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\AddListController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\AddListView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/login', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
@@ -120,6 +128,14 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
     ]],
 
+    ['POST', '/projects/add', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\AddProjectController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\AddProjectView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/sprints', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
@@ -127,6 +143,7 @@ return [
         'viewMethod' => 'sprints',
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
     ]],
+
     ['GET', '/data/sprints', [
         'controllerClass' => \Jp\Tasklog\Application\Controllers\SprintsController::class,
         'controllerMethod' => 'setData',

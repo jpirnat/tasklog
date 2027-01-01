@@ -54,6 +54,33 @@ final readonly class DatabaseListRepository implements ListRepositoryInterface
     }
 
     /**
+     * Get this project's lists.
+     *
+     * @return TaskList[] Indexed by id. Ordered by position in project.
+     */
+    public function getByProject(ProjectId $projectId): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `lists`
+            WHERE `project_id` = :project_id
+            ORDER BY
+                `position_in_project`,
+                `id`'
+        );
+        $stmt->execute();
+
+        $lists = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $lists[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $lists;
+    }
+
+    /**
      * Get lists for the board page.
      *
      * @return TaskList[] Indexed by id. Ordered by project id, then position in project.

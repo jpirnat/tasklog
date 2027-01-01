@@ -1,5 +1,6 @@
 .board__projects {
     display: flex;
+    align-items: flex-start;
     gap: 1rem;
 }
 
@@ -13,6 +14,7 @@
 
 .board__lists {
     display: flex;
+    align-items: flex-start;
     gap: 1rem;
 }
 

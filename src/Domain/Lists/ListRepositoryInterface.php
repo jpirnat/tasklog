@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Jp\Tasklog\Domain\Lists;
 
+use Jp\Tasklog\Domain\Projects\ProjectId;
+
 interface ListRepositoryInterface
 {
     /**
@@ -11,6 +13,13 @@ interface ListRepositoryInterface
      * @throws ListNotFoundException if no list exists with this id.
      */
     public function getById(ListId $listId): TaskList;
+
+    /**
+     * Get this project's lists.
+     *
+     * @return TaskList[] Indexed by id. Ordered by position in project.
+     */
+    public function getByProject(ProjectId $projectId): array;
 
     /**
      * Get lists for the board page.

@@ -20,6 +20,7 @@ final readonly class AddTaskController
         $body = $request->getBody()->getContents();
         $data = json_decode($body, true);
 
+        $listId = (int) ($data['listId'] ?? 0);
         $project = (string) ($data['project'] ?? '');
         $category = (string) ($data['category'] ?? '');
         $description = (string) ($data['description'] ?? '');
@@ -27,6 +28,7 @@ final readonly class AddTaskController
         $notes = (string) ($data['notes'] ?? '');
 
         $this->model->setData(
+            $listId,
             $project,
             $category,
             $description,

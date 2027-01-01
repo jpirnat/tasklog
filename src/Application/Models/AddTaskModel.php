@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Tasklog\Application\Models;
 
 use DateTimeImmutable;
+use Jp\Tasklog\Domain\Lists\ListId;
 use Jp\Tasklog\Domain\Tasks\Task;
 use Jp\Tasklog\Domain\Tasks\TaskId;
 use Jp\Tasklog\Domain\Tasks\TaskRepositoryInterface;
@@ -21,6 +22,7 @@ final class AddTaskModel
      * Add a sprint.
      */
     public function setData(
+        int $listId,
         string $project,
         string $category,
         string $description,
@@ -37,6 +39,8 @@ final class AddTaskModel
 
         $task = new Task(
             new TaskId(),
+            new ListId($listId),
+            1,
             $project,
             $category,
             $description,
