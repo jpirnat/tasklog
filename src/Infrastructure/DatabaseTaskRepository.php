@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Tasklog\Infrastructure;
 
 use DateTimeImmutable;
+use Jp\Tasklog\Domain\Lists\ListId;
 use Jp\Tasklog\Domain\Tasks\Task;
 use Jp\Tasklog\Domain\Tasks\TaskId;
 use Jp\Tasklog\Domain\Tasks\TaskNotFoundException;
@@ -20,6 +21,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
     {
         return new Task(
             new TaskId($result['id']),
+            new ListId($result['list_id']),
+            $result['position_in_list'],
             $result['project'],
             $result['category'],
             $result['description'],
@@ -58,6 +61,47 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
         }
 
         return $this->fromRecord($result);
+    }
+
+    /**
+     * Get tasks for the board page.
+     *
+     * @return Task[] Indexed by id. Ordered by list id, then position in list.
+     */
+    public function getForBoard(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT
+                *
+            FROM `tasks`
+            WHERE `list_id` IN (
+                SELECT
+                    `id`
+                FROM `lists`
+                WHERE `project_id` IN (
+                    SELECT
+                        `id`
+                    FROM `projects`
+                    WHERE `is_active` = 1
+                )
+                AND `is_active` = 1
+            )
+            AND `date_completed` IS NULL
+            AND `date_rejected` IS NULL
+            ORDER BY
+                `list_id`,
+                `position_in_list`,
+                `id`'
+        );
+        $stmt->execute();
+
+        $tasks = [];
+
+        while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $tasks[$result['id']] = $this->fromRecord($result);
+        }
+
+        return $tasks;
     }
 
     /**
@@ -189,6 +233,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
     {
         $stmt = $this->db->prepare(
             'INSERT INTO `tasks` (
+                `list_id`,
+                `position_in_list`,
                 `project`,
                 `category`,
                 `description`,
@@ -198,6 +244,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                 `date_completed`,
                 `date_rejected`
             ) VALUES (
+                :list_id,
+                :position_in_list,
                 :project,
                 :category,
                 :description,
@@ -208,6 +256,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                 :date_rejected
             )'
         );
+        $stmt->bindValue(':list_id', $task->listId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':position_in_list', $task->positionInList, PDO::PARAM_INT);
         $stmt->bindValue(':project', $task->project);
         $stmt->bindValue(':category', $task->category);
         $stmt->bindValue(':description', $task->description);
@@ -228,6 +278,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
     {
         $stmt = $this->db->prepare(
             'UPDATE `tasks` SET
+                `list_id` = :list_id,
+                `position_in_list` = :position_in_list,
                 `project` = :project,
                 `category` = :category,
                 `description` = :description,
@@ -238,6 +290,8 @@ final readonly class DatabaseTaskRepository implements TaskRepositoryInterface
                 `date_rejected` = :date_rejected
             WHERE `id` = :task_id'
         );
+        $stmt->bindValue(':list_id', $task->listId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':position_in_list', $task->positionInList, PDO::PARAM_INT);
         $stmt->bindValue(':project', $task->project);
         $stmt->bindValue(':category', $task->category);
         $stmt->bindValue(':description', $task->description);

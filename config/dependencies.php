@@ -89,12 +89,20 @@ return function(ContainerConfigurator $configurator) {
         \Jp\Tasklog\Infrastructure\DatabaseDailyEntryRepository::class
     );
     $services->alias(
+        \Jp\Tasklog\Domain\Lists\ListRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseListRepository::class
+    );
+    $services->alias(
         \Jp\Tasklog\Domain\LoginTokens\LoginTokenRepositoryInterface::class,
         \Jp\Tasklog\Infrastructure\DatabaseLoginTokenRepository::class
     );
     $services->alias(
         \Jp\Tasklog\Domain\Users\PasswordHashRepositoryInterface::class,
         \Jp\Tasklog\Infrastructure\DatabasePasswordHashRepository::class
+    );
+    $services->alias(
+        \Jp\Tasklog\Domain\Projects\ProjectRepositoryInterface::class,
+        \Jp\Tasklog\Infrastructure\DatabaseProjectRepository::class
     );
     $services->alias(
         \Jp\Tasklog\Domain\Sprints\SprintRepositoryInterface::class,

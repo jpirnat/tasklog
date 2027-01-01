@@ -13,6 +13,13 @@ interface TaskRepositoryInterface
     public function getById(TaskId $taskId): Task;
 
     /**
+     * Get tasks for the board page.
+     *
+     * @return Task[] Indexed by id. Ordered by list id, then position in list.
+     */
+    public function getForBoard(): array;
+
+    /**
      * Get unscheduled tasks.
      *
      * @return Task[] Indexed by id. Ordered by date added desc.

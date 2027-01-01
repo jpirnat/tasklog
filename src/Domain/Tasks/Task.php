@@ -4,14 +4,19 @@ declare(strict_types=1);
 namespace Jp\Tasklog\Domain\Tasks;
 
 use DateTimeImmutable;
+use Jp\Tasklog\Domain\Lists\ListId;
 use function max;
 use function mb_substr;
 use function mb_trim;
-use function min;
 
 final class Task
 {
     private(set) readonly TaskId $id;
+    public ListId $listId;
+
+    public int $positionInList {
+        set(int $positionInList) => max(0, $positionInList);
+    }
 
     public string $project {
         set(string $project) => mb_substr(mb_trim($project), 0, 255);
@@ -36,6 +41,8 @@ final class Task
 
     public function __construct(
         TaskId $id,
+        ListId $listId,
+        int $positionInList,
         string $project,
         string $category,
         string $description,
@@ -46,6 +53,8 @@ final class Task
         ?DateTimeImmutable $dateRejected,
     ) {
         $this->id = $id;
+        $this->listId = $listId;
+        $this->positionInList = $positionInList;
         $this->project = $project;
         $this->category = $category;
         $this->description = $description;
