@@ -37,31 +37,31 @@
             <thead>
                 <tr>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('dateValue', 'desc', e => e.dateValue)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'dateValue' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateValue' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('dateValue', 'desc', columnCallbackDateValue)"
                     >Date</th>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('project', 'asc', e => e.project)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'project' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'project' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('project', 'asc', columnCallbackProject)"
                     >Project</th>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('category', 'asc', e => e.category)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('category', 'asc', columnCallbackCategory)"
                     >Category</th>
                     <th scope="col">Description</th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="e in filteredEntries" :key="e.id">
+                <tr v-for="e in sortedEntries" :key="e.id">
                     <td class="tasklog-table__editable" @click="showEditDateModal(e)">
                         {{ e.dateText }}
                     </td>

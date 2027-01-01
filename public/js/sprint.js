@@ -37,6 +37,7 @@ const app = createApp({
     },
     setup() {
         const isFirstLoadComplete = ref(false);
+
         const sprint = ref({});
         const sprintTasks = ref([]);
         const loadData = async function() {
@@ -47,8 +48,6 @@ const app = createApp({
             });
             const json = await response.json();
 
-            isFirstLoadComplete.value = true;
-
             if (!json.data) {
                 return;
             }
@@ -58,6 +57,8 @@ const app = createApp({
             if (data.redirect) {
                 window.location.assign(data.redirect);
             }
+
+            isFirstLoadComplete.value = true;
 
             sprint.value = data.sprint;
             sprintTasks.value = data.sprintTasks;
@@ -100,30 +101,47 @@ const app = createApp({
             return mdToHtml(sprint.value.notesAfterMd);
         });
 
-        const sortColumn = ref('');
-        const sortDirection = ref('');
-        const sortBy = function(column, defaultDirection, sortValueCallback) {
-            if (sortColumn.value !== column) {
+        const columnCallbackProject = st => st.project;
+        const columnCallbackCategory = st => st.category;
+        const columnCallbackPointsEstimated = st => st.pointsEstimated;
+        const columnCallbackPointsEarned = st => st.pointsEarned;
+        const columnCallbackIsExtra = st => st.isExtra;
+        const columnCallbackDateCompletedValue = st => st.dateCompletedValue;
+
+        const sortColumn = ref('dateCompletedValue');
+        const sortDirection = ref('asc');
+        const sortCallback = ref(columnCallbackDateCompletedValue);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
+            if (sortColumn.value !== columnName) {
                 // If we're not already sorted by this column, sort in its default direction.
-                sortColumn.value = column;
+                sortColumn.value = columnName;
                 sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
             } else {
                 // If we're already sorted by this column, reverse the direction.
                 sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
+        };
+
+        const sortedSprintTasks = computed(function() {
+            const sortingSprintTasks = [...sprintTasks.value];
+            if (!sortCallback.value) {
+                return sortingSprintTasks;
+            }
 
             const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
-            // Do the sort.
-            sprintTasks.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
+            sortingSprintTasks.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
 
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        };
+            return sortingSprintTasks;
+        });
 
         const editProjectModal = useTemplateRef('edit-project-modal');
         const showEditProjectModal = function(sprintTask) {
@@ -238,7 +256,13 @@ const app = createApp({
             sortBy,
             sortColumn,
             sortDirection,
-            sprintTasks,
+            columnCallbackProject,
+            columnCallbackCategory,
+            columnCallbackPointsEstimated,
+            columnCallbackPointsEarned,
+            columnCallbackIsExtra,
+            columnCallbackDateCompletedValue,
+            sortedSprintTasks,
             showEditProjectModal,
             showEditCategoryModal,
             showEditDescriptionModal,

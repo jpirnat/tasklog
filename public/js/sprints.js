@@ -1,4 +1,4 @@
-import { createApp, ref, useTemplateRef } from 'vue';
+import { createApp, ref, computed, useTemplateRef } from 'vue';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 
@@ -16,6 +16,7 @@ const app = createApp({
     },
     setup() {
         const isFirstLoadComplete = ref(false);
+
         const sprints = ref([]);
         let defaultBegin = '';
         let defaultEnd = '';
@@ -25,13 +26,13 @@ const app = createApp({
             });
             const json = await response.json();
 
-            isFirstLoadComplete.value = true;
-
             if (!json.data) {
                 return;
             }
 
             const data = json.data;
+
+            isFirstLoadComplete.value = true;
 
             sprints.value = data.sprints;
             defaultBegin = data.defaultBegin;
@@ -39,30 +40,42 @@ const app = createApp({
         };
         loadData();
 
+        const columnCallbackId = s => s.id;
+        const columnCallbackBeginValue = s => s.beginValue;
+        const columnCallbackEndValue = s => s.endValue;
+        const columnCallbackPointsEstimated = s => s.pointsEstimated;
+        const columnCallbackPointsEarned = s => s.pointsEarned;
+
         const sortColumn = ref('id');
         const sortDirection = ref('desc');
-        const sortBy = function(column, defaultDirection, sortValueCallback) {
-            if (sortColumn.value !== column) {
+        const sortCallback = ref(columnCallbackId);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
+            if (sortColumn.value !== columnName) {
                 // If we're not already sorted by this column, sort in its default direction.
-                sortColumn.value = column;
+                sortColumn.value = columnName;
                 sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
             } else {
                 // If we're already sorted by this column, reverse the direction.
                 sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
+        };
 
+        const sortedSprints = computed(function() {
             const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
-            // Do the sort.
-            sprints.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
+            const sortingSprints = [...sprints.value];
+            sortingSprints.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
 
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        };
+            return sortingSprints;
+        });
 
         const addSprintModal = useTemplateRef('add-sprint-modal');
         const showAddSprintModal = function() {
@@ -111,10 +124,15 @@ const app = createApp({
         return {
             isFirstLoadComplete,
             showAddSprintModal,
-            sortBy,
             sortColumn,
             sortDirection,
-            sprints,
+            sortBy,
+            columnCallbackId,
+            columnCallbackBeginValue,
+            columnCallbackEndValue,
+            columnCallbackPointsEstimated,
+            columnCallbackPointsEarned,
+            sortedSprints,
             showEditDatesModal,
             showEditNotesBeforeModal,
             showEditNotesAfterModal,

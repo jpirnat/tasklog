@@ -26,6 +26,7 @@ const app = createApp({
     },
 	setup() {
         const isFirstLoadComplete = ref(false);
+
         const tasks = ref([]);
         let sprints = [];
         const loadData = async function() {
@@ -34,13 +35,13 @@ const app = createApp({
             });
             const json = await response.json();
 
-            isFirstLoadComplete.value = true;
-
             if (!json.data) {
                 return;
             }
 
             const data = json.data;
+
+            isFirstLoadComplete.value = true;
 
             tasks.value = data.tasks;
             sprints = data.sprints;
@@ -85,30 +86,41 @@ const app = createApp({
 			addTaskModal.value.showModal();
 		}
 
+        const columnCallbackProject = t => t.project;
+        const columnCallbackCategory = t => t.category;
+        const columnCallbackPointsEstimated = t => t.pointsEstimated;
+        const columnCallbackDateAddedValue = t => t.dateAddedValue;
+
         const sortColumn = ref('dateAddedValue');
         const sortDirection = ref('desc');
-        const sortBy = function(column, defaultDirection, sortValueCallback) {
-            if (sortColumn.value !== column) {
+        const sortCallback = ref(columnCallbackDateAddedValue);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
+            if (sortColumn.value !== columnName) {
                 // If we're not already sorted by this column, sort in its default direction.
-                sortColumn.value = column;
+                sortColumn.value = columnName;
                 sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
             } else {
                 // If we're already sorted by this column, reverse the direction.
                 sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
+        };
 
+        const sortedTasks = computed(function() {
             const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
-            // Do the sort.
-            tasks.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
+            const sortingTasks = [...filteredTasks.value];
+            sortingTasks.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
 
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        }
+            return sortingTasks;
+        });
 
         const addSprintTaskModal = useTemplateRef('add-sprint-task-modal');
         const showAddSprintTaskModal = function(task) {
@@ -126,7 +138,7 @@ const app = createApp({
             });
 
             addSprintTaskModal.value.showModal(st, s);
-        }
+        };
 
         const editProjectModal = useTemplateRef('edit-project-modal');
         const showEditProjectModal = function(task) {
@@ -134,7 +146,7 @@ const app = createApp({
                 id: task.id,
                 project: task.project,
             });
-        }
+        };
 
         const editCategoryModal = useTemplateRef('edit-category-modal');
         const showEditCategoryModal = function(task) {
@@ -142,7 +154,7 @@ const app = createApp({
                 id: task.id,
                 category: task.category,
             });
-        }
+        };
 
         const editDescriptionModal = useTemplateRef('edit-description-modal');
         const showEditDescriptionModal = function(task) {
@@ -150,7 +162,7 @@ const app = createApp({
                 id: task.id,
                 description: task.description,
             });
-        }
+        };
 
         const editPointsEstimatedModal = useTemplateRef('edit-points-estimated-modal');
         const showEditPointsEstimatedModal = function(task) {
@@ -158,7 +170,7 @@ const app = createApp({
                 id: task.id,
                 pointsEstimated: task.pointsEstimated,
             });
-        }
+        };
 
         const editNotesModal = useTemplateRef('edit-notes-modal');
         const showEditNotesModal = function(task) {
@@ -166,29 +178,29 @@ const app = createApp({
                 id: task.id,
                 notesMd: task.notesMd,
             });
-        }
+        };
 
         function mdToHtml(markdown) {
             const parsed = marked.parse(markdown);
             return DOMPurify.sanitize(parsed);
-        }
+        };
         const notesHtml = function(task) {
             return mdToHtml(task.notesMd);
-        }
+        };
 
         const editDateCompletedModal = useTemplateRef('edit-date-completed-modal');
         const showEditDateCompletedModal = function(task) {
             editDateCompletedModal.value.showModal({
                 id: task.id,
             });
-        }
+        };
 
         const editDateRejectedModal = useTemplateRef('edit-date-rejected-modal');
         const showEditDateRejectedModal = function(task) {
             editDateRejectedModal.value.showModal({
                 id: task.id,
             });
-        }
+        };
 
         return {
             isFirstLoadComplete,
@@ -196,10 +208,14 @@ const app = createApp({
             filterProject,
             filterCategory,
             filterDescription,
-            sortBy,
             sortColumn,
             sortDirection,
-            filteredTasks,
+            sortBy,
+            columnCallbackProject,
+            columnCallbackCategory,
+            columnCallbackPointsEstimated,
+            columnCallbackDateAddedValue,
+            sortedTasks,
             showAddSprintTaskModal,
             showEditProjectModal,
             showEditCategoryModal,

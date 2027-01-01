@@ -69,54 +69,54 @@
                 </tr>
                 <tr>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('project', 'asc', st => st.project)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'project' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'project' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('project', 'asc', columnCallbackProject)"
                     >Project</th>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('category', 'asc', st => st.category)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('category', 'asc', columnCallbackCategory)"
                     >Category</th>
                     <th scope="col">Description</th>
                     <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
-                        @click="sortBy('pointsEstimated', 'desc', st => st.pointsEstimated)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'pointsEstimated' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'pointsEstimated' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('pointsEstimated', 'desc', columnCallbackPointsEstimated)"
                     >Estimated</th>
                     <th scope="col" class="tasklog-table__number tasklog-table__header--sortable"
-                        @click="sortBy('pointsEarned', 'desc', st => st.pointsEarned)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'pointsEarned' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'pointsEarned' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('pointsEarned', 'desc', columnCallbackPointsEarned)"
                     >Earned</th>
                     <th scope="col" class="tasklog-table__center tasklog-table__header--sortable"
-                        @click="sortBy('isExtra', 'asc', st => st.isExtra)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'isExtra' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'isExtra' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('isExtra', 'asc', columnCallbackIsExtra)"
                     >Extra?</th>
                     <th scope="col" class="tasklog-table__header--sortable"
-                        @click="sortBy('dateCompletedValue', 'asc', t => t.dateCompletedValue)"
                         :class="{
                             'tasklog-table__header--sorted-asc': sortColumn === 'dateCompletedValue' && sortDirection === 'asc',
                             'tasklog-table__header--sorted-desc': sortColumn === 'dateCompletedValue' && sortDirection === 'desc',
                         }"
+                        @click="sortBy('dateCompletedValue', 'asc', columnCallbackDateCompletedValue)"
                     >Done?</th>
                     <th scope="col">Notes (Before)</th>
                     <th scope="col">Notes (After)</th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="st in sprintTasks" :key="st.id">
+                <tr v-for="st in sortedSprintTasks" :key="st.id">
                     <td class="tasklog-table__editable" @click="showEditProjectModal(st)">
                         {{ st.project }}
                     </td>

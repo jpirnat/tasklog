@@ -16,19 +16,21 @@ const app = createApp({
     },
     setup() {
         const isFirstLoadComplete = ref(false);
+
         const entries = ref([]);
         const loadData = async function () {
             const response = await fetch('/data/daily', {
                 credentials: 'same-origin',
             });
             const json = await response.json();
-            isFirstLoadComplete.value = true;
 
             if (!json.data) {
                 return;
             }
 
             const data = json.data;
+
+            isFirstLoadComplete.value = true;
 
             entries.value = data.entries;
         };
@@ -67,30 +69,40 @@ const app = createApp({
             return filteredEntries;
         });
 
+        const columnCallbackDateValue = e => e.dateValue;
+        const columnCallbackProject = e => e.project;
+        const columnCallbackCategory = e => e.category;
+
         const sortColumn = ref('dateValue');
         const sortDirection = ref('desc');
-        const sortBy = function(column, defaultDirection, sortValueCallback) {
-            if (sortColumn.value !== column) {
+        const sortCallback = ref(columnCallbackDateValue);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
+            if (sortColumn.value !== columnName) {
                 // If we're not already sorted by this column, sort in its default direction.
-                sortColumn.value = column;
+                sortColumn.value = columnName;
                 sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
             } else {
                 // If we're already sorted by this column, reverse the direction.
                 sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
+        };
 
+        const sortedEntries = computed(function() {
             const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
-            // Do the sort.
-            entries.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
+            const sortingEntries = [...filteredEntries.value];
+            sortingEntries.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
 
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        };
+            return sortingEntries;
+        });
 
         const addEntryModal = useTemplateRef('add-entry-modal');
         const showAddEntryModal = function() {
@@ -135,10 +147,13 @@ const app = createApp({
             filterProject,
             filterCategory,
             filterDescription,
-            sortBy,
             sortColumn,
             sortDirection,
-            filteredEntries,
+            sortBy,
+            columnCallbackDateValue,
+            columnCallbackProject,
+            columnCallbackCategory,
+            sortedEntries,
             showEditDateModal,
             showEditProjectModal,
             showEditCategoryModal,
