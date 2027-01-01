@@ -41,7 +41,6 @@ export default {
             isLoading.value = true;
             const response = await fetch(`/tasks/${task.value.id}/edit-date-completed`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

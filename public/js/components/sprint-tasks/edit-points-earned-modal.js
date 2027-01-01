@@ -45,7 +45,6 @@ export default {
             isLoading.value = true;
             const response = await fetch(`/sprint-tasks/${sprintTask.value.id}/edit-points-earned`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

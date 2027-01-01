@@ -21,9 +21,7 @@ const app = createApp({
         let defaultBegin = '';
         let defaultEnd = '';
         const loadData = async function() {
-            const response = await fetch('/data/sprints', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/sprints');
             const json = await response.json();
 
             if (!json.data) {

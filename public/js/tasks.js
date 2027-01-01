@@ -30,9 +30,7 @@ const app = createApp({
         const tasks = ref([]);
         let sprints = [];
         const loadData = async function() {
-            const response = await fetch('/data/tasks', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/tasks');
             const json = await response.json();
 
             if (!json.data) {

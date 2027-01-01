@@ -7,9 +7,7 @@ const app = createApp({
         const projects = ref([]);
 
         const loadData = async function() {
-            const response = await fetch('/data/board', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/board');
             const json = await response.json();
 
             if (!json.data) {

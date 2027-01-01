@@ -33,7 +33,6 @@ export default {
             isLoading.value = true;
             const response = await fetch(`/daily/${entry.value.id}/edit-category`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

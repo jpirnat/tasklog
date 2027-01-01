@@ -37,9 +37,7 @@ const app = createApp({
         const sprintTasks = ref([]);
         let sprints = [];
         const loadData = async function() {
-            const response = await fetch('/data/sprint-tasks', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/sprint-tasks');
             const json = await response.json();
 
             if (!json.data) {
@@ -196,7 +194,6 @@ const app = createApp({
         const editExtra = async function(sprintTask) {
             const response = await fetch(`/sprint-tasks/${sprintTask.id}/edit-extra`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

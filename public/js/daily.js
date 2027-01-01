@@ -19,9 +19,7 @@ const app = createApp({
 
         const entries = ref([]);
         const loadData = async function () {
-            const response = await fetch('/data/daily', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/daily');
             const json = await response.json();
 
             if (!json.data) {

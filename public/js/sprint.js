@@ -43,9 +43,7 @@ const app = createApp({
         const loadData = async function() {
             const url = new URL(window.location);
 
-            const response = await fetch('/data' + url.pathname, {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data' + url.pathname);
             const json = await response.json();
 
             if (!json.data) {
@@ -187,7 +185,6 @@ const app = createApp({
         const editExtra = async function(sprintTask) {
             const response = await fetch(`/sprint-tasks/${sprintTask.id}/edit-extra`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

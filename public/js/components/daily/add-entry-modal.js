@@ -38,7 +38,6 @@ export default {
             isLoading.value = true;
             const response = await fetch('/daily/add', {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

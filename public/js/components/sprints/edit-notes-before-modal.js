@@ -33,7 +33,6 @@ export default {
             isLoading.value = true;
             const response = await fetch(`/sprints/${sprint.value.id}/edit-notes-before-md`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

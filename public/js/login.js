@@ -15,7 +15,6 @@ const app = createApp({
             isLoading.value = true;
             const response = await fetch('/login', {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

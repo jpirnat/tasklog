@@ -21,9 +21,7 @@ const app = createApp({
 
         const tasks = ref([]);
         const loadData = async function() {
-            const response = await fetch('/data/tasks/rejected', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/tasks/rejected');
             const json = await response.json();
 
             if (!json.data) {

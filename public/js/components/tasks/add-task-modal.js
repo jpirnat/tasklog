@@ -44,7 +44,6 @@ export default {
             isLoading.value = true;
             const response = await fetch('/tasks/add', {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

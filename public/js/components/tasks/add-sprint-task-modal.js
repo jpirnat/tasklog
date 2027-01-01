@@ -35,7 +35,6 @@ export default {
             isLoading.value = true;
             const response = await fetch(`/sprint-tasks/add`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },

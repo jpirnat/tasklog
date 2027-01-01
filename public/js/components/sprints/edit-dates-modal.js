@@ -35,7 +35,6 @@ export default {
             isLoading.value = true;
             const response = await fetch(`/sprints/${sprint.value.id}/edit-dates`, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                 },
