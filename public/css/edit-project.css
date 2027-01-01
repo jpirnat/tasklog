@@ -1,0 +1,14 @@
+.edit-project__block {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.edit-project__label {
+    width: 5rem;
+}
+
+.edit-project__input {
+    width: 15rem;
+    padding: 0.25rem;
+}

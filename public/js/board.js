@@ -1,6 +1,13 @@
-import { createApp, ref } from 'vue';
+import { createApp, ref, useTemplateRef } from 'vue';
+
+import AddListModal from './components/board/add-list-modal.js';
+import AddProjectModal from './components/board/add-project-modal.js';
 
 const app = createApp({
+    components: {
+        AddListModal,
+        AddProjectModal,
+    },
     setup() {
         const isFirstLoadComplete = ref(false);
 
@@ -22,9 +29,22 @@ const app = createApp({
         };
         loadData();
 
+        const addListModal = useTemplateRef('add-list-modal');
+        const showAddListModal = function(project) {
+            addListModal.value.showModal(project.id);
+        };
+
+        const addProjectModal = useTemplateRef('add-project-modal');
+        const showAddProjectModal = function() {
+            addProjectModal.value.showModal();
+        };
+
         return {
             isFirstLoadComplete,
             projects,
+            showAddListModal,
+            showAddProjectModal,
+            loadData,
         };
     },
 });

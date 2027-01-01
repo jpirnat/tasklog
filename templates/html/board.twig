@@ -2,6 +2,8 @@
 
 {% block styles %}
     <link rel="stylesheet" href="/css/board.css">
+    <link rel="stylesheet" href="/css/edit-list.css">
+    <link rel="stylesheet" href="/css/edit-project.css">
 {% endblock %}
 
 {% block main %}
@@ -9,23 +11,39 @@
 <main id="app" class="main--padded" v-cloak>
     <div class="tasklog-loader" v-if="!isFirstLoadComplete"></div>
 
-    <div class="board__projects" v-if="isFirstLoadComplete">
-        <div class="board__project" v-for="p in projects" :key="p.id">
-            <div>{{ p.name }}</div>
-            <div class="board__lists">
-                <div class="board__list" v-for="l in p.lists" :key="l.id">
-                    <div>{{ l.name }}</div>
-                    <div class="board__tasks">
-                        <div class="board__task" v-for="t in l.tasks" :key="t.id">
-                            {{ t.description }}
+    <div class="board" v-if="isFirstLoadComplete">
+        <div class="board__projects">
+            <div class="board__project" v-for="p in projects" :key="p.id">
+                <div>{{ p.name }}</div>
+                <div class="board__lists">
+                    <div class="board__list" v-for="l in p.lists" :key="l.id">
+                        <div>{{ l.name }}</div>
+                        <div class="board__tasks">
+                            <div class="board__task" v-for="t in l.tasks" :key="t.id">
+                                {{ t.description }}
+                            </div>
                         </div>
                     </div>
+                    <button type="button" class="tasklog-button" @click="showAddListModal(p)">
+                        Add List
+                    </button>
                 </div>
-                <button class="tasklog-button">Add List</button>
             </div>
+            <button type="button" class="tasklog-button" @click="showAddProjectModal">
+                Add Project
+            </button>
         </div>
-        <button class="tasklog-button">Add Project</button>
     </div>
+
+    <add-list-modal
+        ref="add-list-modal"
+        @list-added="loadData"
+    ></add-list-modal>
+
+    <add-project-modal
+        ref="add-project-modal"
+        @project-added="loadData"
+    ></add-project-modal>
 </main>
 {% endverbatim %}
 {% endblock %}

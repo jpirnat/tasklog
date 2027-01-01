@@ -1,0 +1,14 @@
+.edit-list__block {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.edit-list__label {
+    width: 5rem;
+}
+
+.edit-list__input {
+    width: 15rem;
+    padding: 0.25rem;
+}

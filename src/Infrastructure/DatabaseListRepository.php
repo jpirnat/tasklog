@@ -69,6 +69,7 @@ final readonly class DatabaseListRepository implements ListRepositoryInterface
                 `position_in_project`,
                 `id`'
         );
+        $stmt->bindValue(':project_id', $projectId->value, PDO::PARAM_INT);
         $stmt->execute();
 
         $lists = [];
