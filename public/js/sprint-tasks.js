@@ -1,4 +1,5 @@
 import { createApp, ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';

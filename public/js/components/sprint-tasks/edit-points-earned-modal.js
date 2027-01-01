@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -98,6 +99,7 @@ export default {
                         <input type="number" class="edit-sprint-task__input--points" name="pointsEarned"
                             min="0" step="1" max="255"
                             v-model.number="sprintTask.pointsEarned"
+                            @keyup.enter="save"
                         />
                         <button type="button" class="tasklog-button"
                             v-for="p in pointsDefaults" :key="p" @click="setPoints(p)"

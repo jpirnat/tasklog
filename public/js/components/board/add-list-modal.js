@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -24,7 +25,7 @@ export default {
 
         const isLoading = ref(false);
         const isSaveDisabled = computed(() => {
-            return !list.value.name || !list.value.name || isLoading.value;
+            return !list.value.name || !list.value.category || isLoading.value;
         });
 
         const save = async function() {
@@ -39,6 +40,7 @@ export default {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
+                    projectId: list.value.projectId,
                     name: list.value.name,
                     category: list.value.category,
                 }),
@@ -79,13 +81,14 @@ export default {
     },
     template: `
         <dialog class="tasklog-dialog" ref="root">
-            <div class="tasklog-dialog__title">Add Project</div>
+            <div class="tasklog-dialog__title">Add List</div>
             <div class="tasklog-dialog__content">
                 <label class="edit-list__block">
                     <span class="edit-list__label">Name:</span>
                     <input type="text" class="edit-list__input" name="name"
-                        maxlength="255"
+                        maxlength="255" autocomplete="off"
                         v-model.trim="list.name"
+                        @keyup.enter="save"
                     />
                 </label>
 
@@ -94,6 +97,7 @@ export default {
                     <input type="text" class="edit-list__input" name="category"
                         maxlength="255"
                         v-model.trim="list.category"
+                        @keyup.enter="save"
                     />
                 </label>
             </div>

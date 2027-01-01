@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -83,6 +84,7 @@ export default {
                     <input type="text" class="edit-task__input" name="project"
                         maxlength="255"
                         v-model.trim="task.project"
+                        @keyup.enter="save"
                     />
                 </label>
             </div>

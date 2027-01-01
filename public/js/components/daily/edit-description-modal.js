@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -81,9 +82,8 @@ export default {
                 <label class="edit-entry__block--description">
                     <span>Description:</span>
                     <textarea class="edit-entry__input--description" name="description" required
-                        maxlength="255"
+                        maxlength="255" autocomplete="off"
                         v-model.trim="entry.description"
-                        autocomplete="off"
                     ></textarea>
                 </label>
             </div>

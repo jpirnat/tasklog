@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -91,12 +92,14 @@ export default {
                     <span class="edit-task__label--date">Date Completed:</span>
                     <input type="date" class="edit-task__input--date" name="dateCompleted"
                         v-model="task.dateCompleted"
+                        @keyup.enter="save"
                     />
                 </label>
 
                 <label class="edit-task__block--entry">
                     <input type="checkbox" name="addEntry"
                         v-model="task.addEntry"
+                        @keyup.enter="save"
                     />
                     <span>Add Daily Entry</span>
                 </label>

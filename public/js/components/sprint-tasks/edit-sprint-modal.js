@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -85,6 +86,7 @@ export default {
                     <span class="edit-sprint-task__label">Sprint:</span>
                     <select class="edit-sprint-task__input" name="sprintId"
                         v-model.number="sprintTask.sprintId"
+                        @keyup.enter="save"
                     >
                         <option v-for="s in sprints" :key="s.id" :value="s.id">
                             Sprint #{{ s.id }} - From {{ s.beginText }} to {{ s.endText }}

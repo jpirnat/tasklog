@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -84,14 +85,16 @@ export default {
                     <input type="text" class="edit-project__input" name="identifier"
                         maxlength="255"
                         v-model.trim="project.identifier"
+                        @keyup.enter="save"
                     />
                 </label>
 
                 <label class="edit-project__block">
                     <span class="edit-project__label">Name:</span>
                     <input type="text" class="edit-project__input" name="name"
-                        maxlength="255"
+                        maxlength="255" autocomplete="off"
                         v-model.trim="project.name"
+                        @keyup.enter="save"
                     />
                 </label>
             </div>

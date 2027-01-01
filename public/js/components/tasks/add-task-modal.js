@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -100,6 +101,7 @@ export default {
                     <input type="text" class="edit-task__input" name="project"
                         maxlength="255"
                         v-model.trim="task.project"
+                        @keyup.enter="save"
                     />
                 </label>
 
@@ -108,15 +110,15 @@ export default {
                     <input type="text" class="edit-task__input" name="category"
                         maxlength="255"
                         v-model.trim="task.category"
+                        @keyup.enter="save"
                     />
                 </label>
 
                 <label class="edit-task__block--description">
                     <span>Description:</span>
                     <textarea class="edit-task__input--description" name="description" required
-                        maxlength="255"
+                        maxlength="255" autocomplete="off"
                         v-model.trim="task.description"
-                        autocomplete="off"
                     ></textarea>
                 </label>
 
@@ -126,6 +128,7 @@ export default {
                         <input type="number" class="edit-task__input--points" name="pointsEstimated"
                             min="0" step="1" max="255"
                             v-model.number="task.pointsEstimated"
+                            @keyup.enter="save"
                         />
                         <button type="button" class="tasklog-button"
                             v-for="p in pointsDefaults" :key="p" @click="setPoints(p)"

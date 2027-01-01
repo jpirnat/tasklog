@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -94,12 +95,14 @@ export default {
                     <span class="edit-sprint-task__label--date">Date Completed:</span>
                     <input type="date" class="edit-sprint-task__input--date" name="dateCompleted"
                         v-model="sprintTask.dateCompleted"
+                        @keyup.enter="save"
                     />
                 </label>
 
                 <label class="edit-sprint-task__block--entry" v-if="showAddEntry">
                     <input type="checkbox" name="addEntry"
                         v-model="sprintTask.addEntry"
+                        @keyup.enter="save"
                     />
                     <span>Add Daily Entry</span>
                 </label>

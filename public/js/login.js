@@ -1,4 +1,5 @@
 import { createApp, ref, computed } from 'vue';
+
 import Swal from 'sweetalert2';
 
 const app = createApp({

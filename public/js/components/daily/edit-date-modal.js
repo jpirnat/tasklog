@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -82,6 +83,7 @@ export default {
                     <span class="edit-entry__label">Date:</span>
                     <input type="date" class="edit-entry__input--date" name="date" required
                         v-model="entry.date"
+                        @keyup.enter="save"
                     />
                 </label>
             </div>

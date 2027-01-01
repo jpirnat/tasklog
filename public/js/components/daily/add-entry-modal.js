@@ -1,4 +1,5 @@
 import { ref, computed, useTemplateRef } from 'vue';
+
 import Swal from 'sweetalert2';
 
 export default {
@@ -90,6 +91,7 @@ export default {
                     <span class="edit-entry__label">Date:</span>
                     <input type="date" class="edit-entry__input--date" name="date" required
                         v-model="entry.date"
+                        @keyup.enter="save"
                     />
                 </label>
 
@@ -98,6 +100,7 @@ export default {
                     <input type="text" class="edit-entry__input" name="project"
                         maxlength="255"
                         v-model.trim="entry.project"
+                        @keyup.enter="save"
                     />
                 </label>
 
@@ -106,15 +109,16 @@ export default {
                     <input type="text" class="edit-entry__input" name="category"
                         maxlength="255"
                         v-model.trim="entry.category"
+                        @keyup.enter="save"
                     />
                 </label>
 
                 <label class="edit-entry__block--description">
                     <span>Description:</span>
                     <textarea class="edit-entry__input--description" name="description" required
-                        maxlength="255"
+                        maxlength="255" autocomplete="off"
                         v-model.trim="entry.description"
-                        autocomplete="off"
+                        @keyup.enter="save"
                     ></textarea>
                 </label>
             </div>
