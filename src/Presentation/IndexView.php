@@ -13,6 +13,16 @@ final readonly class IndexView
     ) {}
 
     /**
+     * Show the board page.
+     */
+    public function board(): ResponseInterface
+    {
+        $content = $this->renderer->render('html/board.twig');
+
+        return new HtmlResponse($content);
+    }
+
+    /**
      * Show the daily page.
      */
     public function daily(): ResponseInterface

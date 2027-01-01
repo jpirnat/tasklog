@@ -19,6 +19,21 @@ return [
         'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
     ]],
 
+    ['GET', '/board', [
+        'controllerClass' => IndexController::class,
+        'controllerMethod' => 'index',
+        'viewClass' => IndexView::class,
+        'viewMethod' => 'board',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_HTML,
+    ]],
+    ['GET', '/data/board', [
+        'controllerClass' => \Jp\Tasklog\Application\Controllers\BoardController::class,
+        'controllerMethod' => 'setData',
+        'viewClass' => \Jp\Tasklog\Presentation\BoardView::class,
+        'viewMethod' => 'getData',
+        'middlewareClasses' => MiddlewareGroups::REQUIRE_LOGIN_JSON,
+    ]],
+
     ['GET', '/daily', [
         'controllerClass' => IndexController::class,
         'controllerMethod' => 'index',
